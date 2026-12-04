@@ -50,6 +50,16 @@ namespace FaxanaduRando.Randomizer
             return nextAddr;
         }
 
+        // resolves labels for code that runs at baseCpuAddr, returns the bytes and clears the section.
+        // used for code stored in one place and run from another, like SRAM code
+        public byte[] Assemble(int baseCpuAddr)
+        {
+            ResolveLabels(baseCpuAddr);
+            var bytes = Bytes.ToArray();
+            Clear();
+            return bytes;
+        }
+
         // .db
         public void Db(byte value)
         {
@@ -257,6 +267,12 @@ namespace FaxanaduRando.Randomizer
             Dw(addr);
         }
 
+        public void STA_ind_y(byte addr)
+        {
+            Db(OpCode.STAIndirectY);
+            Db(addr);
+        }
+
         public void STX_abs(ushort addr)
         {
             Db(OpCode.STXAbsolute);
@@ -297,6 +313,12 @@ namespace FaxanaduRando.Randomizer
         public void CPY_imm(byte value)
         {
             Db(OpCode.CPY);
+            Db(value);
+        }
+
+        public void CPX_imm(byte value)
+        {
+            Db(OpCode.CPXImmediate);
             Db(value);
         }
 
@@ -387,6 +409,12 @@ namespace FaxanaduRando.Randomizer
             Db(value);
         }
 
+        public void ORA_abs(ushort addr)
+        {
+            Db(OpCode.ORAAbsolute);
+            Dw(addr);
+        }
+
         public void ORA_abs_x(ushort addr)
         {
             Db(OpCode.ORAAbsoluteX);
@@ -468,6 +496,24 @@ namespace FaxanaduRando.Randomizer
         }
 
         // math
+        public void ADC_zp(byte addr)
+        {
+            Db(OpCode.ADCZeroPage);
+            Db(addr);
+        }
+
+        public void ADC_imm(byte value)
+        {
+            Db(OpCode.ADCImmediate);
+            Db(value);
+        }
+
+        public void ADC_ind_y(byte address)
+        {
+            Db(OpCode.ADCIndirectY);
+            Db(address);
+        }
+
         public void INC_abs(ushort addr)
         {
             Db(OpCode.INCAbsolute);
@@ -478,6 +524,24 @@ namespace FaxanaduRando.Randomizer
         {
             Db(OpCode.DECAbsolute);
             Dw(addr);
+        }
+
+        public void DEC_zp(byte addr)
+        {
+            Db(OpCode.DECZeroPage);
+            Db(addr);
+        }
+
+        public void ADC_abs(ushort addr)
+        {
+            Db(OpCode.ADCAbsolute);
+            Dw(addr);
+        }
+
+        public void SBC_imm(byte value)
+        {
+            Db(OpCode.SBCImmediate);
+            Db(value);
         }
 
         // flags
@@ -495,6 +559,12 @@ namespace FaxanaduRando.Randomizer
         {
             Db(OpCode.EORImmediate);
             Db(value);
+        }
+
+        public void EOR_zp(byte addr)
+        {
+            Db(OpCode.EORZeroPage);
+            Db(addr);
         }
 
         // stack
