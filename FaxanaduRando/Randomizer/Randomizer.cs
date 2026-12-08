@@ -316,7 +316,7 @@ namespace FaxanaduRando.Randomizer
             Text.SetAllTitleText(content, titleText, Section.GetOffset(12, ROM.StringTitleScreenCopyright));
 
             var paletteRandomizer = new PaletteRandomizer(random);
-            RandomizeExtras(content, random, doorRandomizer, paletteRandomizer, out bool paletteToMusicLogicReplaced);
+            RandomizeExtras(content, random, doorRandomizer, paletteRandomizer, out bool paletteToMusicLogicReplaced, out List<string> bees);
 
             if (GeneralOptions.ShuffleTowers)
             {
@@ -353,6 +353,8 @@ namespace FaxanaduRando.Randomizer
                 spoilers.Add("Randumizer v0.29 beta 5");
                 spoilers.Add($"Seed {seed}");
                 spoilers.Add($"Flags {flags}");
+                if (bees.Count > 0)
+                    spoilers.Add($"Drawn as bees: {string.Join(", ", bees)}");
 #if DEBUG
                 spoilers.Add($"Randomization attempts: {attempts}");
                 spoilers.Add($"Screen randomization attempts: {screenAttempts}");
@@ -833,7 +835,7 @@ namespace FaxanaduRando.Randomizer
             }
         }
 
-        private void RandomizeExtras(byte[] content, Random random, DoorRandomizer doorRandomizer, PaletteRandomizer paletteRandomizer, out bool paletteToMusicLogicReplaced)
+        private void RandomizeExtras(byte[] content, Random random, DoorRandomizer doorRandomizer, PaletteRandomizer paletteRandomizer, out bool paletteToMusicLogicReplaced, out List<string> bees)
         {
             // tell the caller whether this function replaced the vanilla palette-to-music logic,
             // so tower shuffle does not install another handler over the same code
@@ -890,6 +892,9 @@ namespace FaxanaduRando.Randomizer
                 MusicTrackRandomizer.RandomizeMusicTracks(content, random,
                     ExtraOptions.SoundtrackSetting == Soundtrack.Mix);
             }
+
+            // the spells and projectiles drawn as bees are listed in the spoiler log
+            bees = BeeProjectiles.Install(content, ExtraOptions.BeeProjectiles, random);
         }
 
         public static string GetOutputFilename(string inputFileName, int seed, string flags, string suffix)
