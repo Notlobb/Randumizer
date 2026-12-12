@@ -62,6 +62,16 @@
 
     internal static class ROM
     {
+        // bank 7 vanilla data addresses
+        public const ushort SpriteAppearancesPointer = 0x8006;
+
+        // bank 8 vanilla data addresses
+        public const ushort TilesCommonStartRef = 0x8008;
+
+        // bank 10 vanilla data addresses
+        public const ushort InventoryIconTiles = 0x8500;
+        public const ushort InventoryIconTileTable = 0xB4A0;
+
         // bank 12 vanilla code addresses (hook sites and callable routines)
         public const ushort Scripts_Begin = 0x8241;
         public const ushort Scripts_InvokeNextAction = 0x826E;
@@ -107,6 +117,7 @@
         public const ushort MagicHitWidthTable = 0x8B73;
         public const ushort SpriteStartAnimationFrameTable = 0x8C9F;
         public const ushort SpriteBehaviorShadowEura_MusicIndex = 0xA004;
+        public const ushort Sprite_CastMagic_LDA_PPUOffset = 0xA114;
         public const ushort SpriteBehavior_BattleSuit_CheckForBosses = 0xA379;
         public const ushort SpriteBehavior_BattleHelmet_CheckForBosses = 0xA3A9;
         public const ushort Sprites_RemoveAll = 0xA3B4;
@@ -132,6 +143,9 @@
         public const ushort MagicCostTable = 0xB7A9;
         // bank 14 free space used for hack injection
         public const ushort HackBank14Start = 0xBDC0;
+
+        // bank 15 vanilla data addresses
+        public const ushort SpriteImageBanks = 0xC259;
 
         // bank 15 vanilla code addresses (hook sites and callable routines)
         public const ushort RoomLoad_JSR_SpriteUpload = 0xC2A6;

@@ -132,6 +132,7 @@ namespace FaxanaduRando.RegressionTests
                     AppendSuffix = metaRandom.Next(2) == 0,
                     MusicSetting = RandomEnum<Music>(metaRandom),
                     SoundtrackSetting = RandomEnum<Soundtrack>(metaRandom),
+                    BeeProjectiles = RandomEnum<BeeProjectileMode>(metaRandom),
                 };
 
                 dataset.Tests.Add(test);
@@ -296,6 +297,7 @@ namespace FaxanaduRando.RegressionTests
             public bool RandomizePalettes { get; set; }
             public bool RandomizeSounds { get; set; }
             public bool AppendSuffix { get; set; }
+            public BeeProjectileMode BeeProjectiles { get; set; }
             public Music MusicSetting { get; set; }
             public Soundtrack SoundtrackSetting { get; set; }
 
@@ -313,6 +315,7 @@ namespace FaxanaduRando.RegressionTests
             ExtraOptions.RandomizePalettes = test.RandomizePalettes;
             ExtraOptions.RandomizeSounds = test.RandomizeSounds;
             ExtraOptions.AppendSuffix = test.AppendSuffix;
+            ExtraOptions.BeeProjectiles = test.BeeProjectiles;
             ExtraOptions.MusicSetting = test.MusicSetting;
             ExtraOptions.SoundtrackSetting = test.SoundtrackSetting;
 

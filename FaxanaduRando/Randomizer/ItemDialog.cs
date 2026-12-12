@@ -130,6 +130,17 @@ namespace FaxanaduRando.Randomizer
             { Id.HourGlassGone, new List<string> { "The power of the {0} is gone." } }
         };
 
+        /*
+            Item names to use alongside AlternativeDialogTemplates. When an item's behaviour is
+            replaced, the dialog has to name the item the player actually ends up holding,
+            otherwise the pickup text and the inventory entry get two unrelated random names.
+        */
+        private static readonly Dictionary<Id, Item> AlternativeIdToItemMap = new Dictionary<Id, Item>
+        {
+            // Touching poison puts a black potion in the inventory
+            { Id.PoisonTouched, Item.BlackPotion },
+        };
+
         private static readonly Dictionary<Id, Item> IdToItemMap = new Dictionary<Id, Item>
         {
             { Id.QueenKeyHole, Item.KeyQ },
@@ -146,6 +157,12 @@ namespace FaxanaduRando.Randomizer
             { Id.MattockAcquired, Item.Mattock },
             { Id.WingBootsAcquired, Item.WingBoots },
             { Id.HourGlassAcquired, Item.HourGlass },
+            { Id.BattleSuitAcquired, Item.BattleSuit },
+            { Id.BattleHelmentAcquired, Item.BattleHelmet },
+            { Id.DragonSlayerAcquired, Item.DragonSlayer },
+            { Id.BlackOnyxAcquire, Item.BlackOnix },
+            { Id.PendantAcquired, Item.Pendant },
+            { Id.RodAcquired, Item.Rod },
             { Id.PoisonTouched, Item.Poison },
             { Id.GloveAcquired, Item.Glove },
             { Id.GloveGone, Item.Glove },
@@ -186,7 +203,13 @@ namespace FaxanaduRando.Randomizer
                      in the execution. So we have an AlternativeDialogTemplate which just has that one case for now
                      but could be used in the future for other cases where we change the behaviour of an item.
                 */
-                if (ItemOptions.ReplacePoison && id == Id.PoisonTouched)
+                bool useAlternative = ItemOptions.ReplacePoison && id == Id.PoisonTouched;
+                if (useAlternative && AlternativeIdToItemMap.ContainsKey(id))
+                {
+                    item = AlternativeIdToItemMap[id];
+                }
+
+                if (useAlternative)
                 {
                     template = customTemplates.ContainsKey(id)
                         ? customTemplates[id]

@@ -73,6 +73,7 @@ namespace FaxanaduRando
             addSuffixCheckbox.IsChecked = ExtraOptions.AppendSuffix;
             musicComboBox.SelectedIndex = (int)ExtraOptions.MusicSetting;
             soundtrackComboBox.SelectedIndex = (int)ExtraOptions.SoundtrackSetting;
+            beeProjectilesComboBox.SelectedIndex = (int)ExtraOptions.BeeProjectiles;
         }
 
         private void InitializeGUIElements()
@@ -158,6 +159,7 @@ namespace FaxanaduRando
             _extraComboBoxes = [
                 musicComboBox,
                 soundtrackComboBox,
+                beeProjectilesComboBox,
                 ];
 
             // validate counts for serialized options against schema
@@ -389,6 +391,7 @@ namespace FaxanaduRando
                 // extra options not part of serialization
                 ExtraOptions.MusicSetting = (Music)musicComboBox.SelectedIndex;
                 ExtraOptions.SoundtrackSetting = (Soundtrack)soundtrackComboBox.SelectedIndex;
+                ExtraOptions.BeeProjectiles = (BeeProjectileMode)beeProjectilesComboBox.SelectedIndex;
             }
             else
                 UpdateSetting(comboBox);
