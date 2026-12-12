@@ -18,6 +18,19 @@ namespace FaxanaduRando.Randomizer
         {
         }
 
+        // constructor taking a 16x13 string of non-prefixed hex values (EoE-paste)
+        public ScreenTilemap(string text)
+        {
+            var rows = ParseTilemap(text);
+
+            if (rows.Count != Height || rows[0].Length != Width)
+                throw new FormatException($"Expected a {Width}x{Height} tilemap");
+
+            for (int y = 0; y < Height; ++y)
+                for (int x = 0; x < Width; ++x)
+                    tiles[y, x] = rows[y][x];
+        }
+
         // constructor taking file and file offset, and parses a screen from that point
         public ScreenTilemap(byte[] content, int offset = 0, bool compressed = true)
         {
@@ -45,6 +58,22 @@ namespace FaxanaduRando.Randomizer
 
                 tiles[idx / Width, idx % Width] = tile;
             }
+        }
+
+        // updates a rectangular area at (x, y) with a sub-screen EoE-paste
+        public void UpdateScreen(string text, int x, int y)
+        {
+            var rows = ParseTilemap(text);
+
+            int w = rows[0].Length;
+            int h = rows.Count;
+
+            if (x < 0 || y < 0 || x > Width - w || y > Height - h)
+                throw new ArgumentException("Tilemap section exceeds screen bounds");
+
+            for (int dy = 0; dy < h; ++dy)
+                for (int dx = 0; dx < w; ++dx)
+                    tiles[y + dy, x + dx] = rows[dy][dx];
         }
 
         public byte[] GetBytes(bool compressed = true)
@@ -93,8 +122,7 @@ namespace FaxanaduRando.Randomizer
             return result;
         }
 
-        private static void WriteBits(List<byte> data, ref int bit_offset,
-    int value, int count)
+        private static void WriteBits(List<byte> data, ref int bit_offset, int value, int count)
         {
             for (int i = count - 1; i >= 0; --i)
             {
@@ -113,6 +141,42 @@ namespace FaxanaduRando.Randomizer
         {
             get => tiles[y, x];
             set => tiles[y, x] = value;
+        }
+
+        // helper which parses an EoE tilemap-paste
+        private static List<byte[]> ParseTilemap(string text)
+        {
+            var rows = new List<byte[]>();
+
+            foreach (string line in text.Split('\n'))
+            {
+                string row = line.Trim();
+
+                if (row.Length == 0)
+                    continue;
+
+                if (rows.Count == 0 && row.StartsWith("EOE-TILEMAP"))
+                    continue;
+
+                string[] tokens = row.Split(
+                    new[] { ' ', '\t' },
+                    StringSplitOptions.RemoveEmptyEntries);
+
+                var data = new byte[tokens.Length];
+
+                for (int i = 0; i < tokens.Length; ++i)
+                    data[i] = Convert.ToByte(tokens[i], 16);
+
+                if (rows.Count > 0 && data.Length != rows[0].Length)
+                    throw new FormatException("Inconsistent tilemap row width");
+
+                rows.Add(data);
+            }
+
+            if (rows.Count == 0)
+                throw new FormatException("Empty tilemap");
+
+            return rows;
         }
     }
 
