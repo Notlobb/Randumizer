@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Text.RegularExpressions;
 
 namespace FaxanaduRando.Randomizer
 {
@@ -163,6 +165,57 @@ namespace FaxanaduRando.Randomizer
 
             return result;
         }
+
+#if DEBUG
+
+        public ScreenTilemaps(string folder, bool compressed = false)
+        {
+            for (int world = 0; world < WorldCount; ++world)
+                worlds.Add(new List<ScreenTilemap>());
+
+            string[] files = Directory.GetFiles(folder, "world-*-screen-*.bin");
+            Array.Sort(files, StringComparer.Ordinal);
+
+            foreach (string path in files)
+            {
+                var match = Regex.Match(Path.GetFileName(path),
+                    @"^world-(\d)-screen-(\d{3})\.bin$");
+
+                if (!match.Success)
+                    throw new InvalidOperationException($"Invalid tilemap filename: {path}");
+
+                int world = int.Parse(match.Groups[1].Value);
+                int screen = int.Parse(match.Groups[2].Value);
+
+                if (world >= WorldCount)
+                    throw new InvalidOperationException($"Invalid world index: {path}");
+
+                if (screen != worlds[world].Count)
+                    throw new InvalidOperationException($"Unexpected screen index: {path}");
+
+                byte[] data = File.ReadAllBytes(path);
+
+                if (!compressed && data.Length != ScreenTilemap.Width * ScreenTilemap.Height)
+                    throw new InvalidOperationException($"Invalid tilemap size: {path}");
+
+                worlds[world].Add(new ScreenTilemap(data, compressed: compressed));
+            }
+        }
+
+        public void ExportTilemaps(string folder, bool compressed = false)
+        {
+            Directory.CreateDirectory(folder);
+
+            for (int world = 0; world < worlds.Count; ++world)
+            {
+                for (int screen = 0; screen < worlds[world].Count; ++screen)
+                {
+                    string path = Path.Combine(folder, $"world-{world:D1}-screen-{screen:D3}.bin");
+                    File.WriteAllBytes(path, worlds[world][screen].GetBytes(compressed));
+                }
+            }
+        }
+#endif
 
         public List<ScreenTilemap> this[int world] => worlds[world];
     }
