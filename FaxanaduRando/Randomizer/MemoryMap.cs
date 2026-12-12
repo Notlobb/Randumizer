@@ -205,6 +205,8 @@
         public const ushort Start_Screen_Index = 0xDECB;
         public const ushort Game_LoadCurrentArea_LDX_Stage = 0xDF22;
         public const ushort Game_LoadCurrentArea_LoadPalette = 0xDF1D;
+        public const ushort WorldToTilemapBankTable = 0xDF34;
+        public const ushort WorldToTilemapPtrIndexTable = 0xDF3C;
         public const ushort WorldToPaletteTable = 0xDF4C;
         public const ushort WorldToMusicTable = 0xDF5C;
         public const ushort CheckShowPlayerMenu_BEQ_Return = 0xE01C;
