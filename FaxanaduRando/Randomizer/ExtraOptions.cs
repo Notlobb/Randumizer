@@ -29,6 +29,7 @@ namespace FaxanaduRando.Randomizer
     public class ExtraOptions
     {
         public static bool RandomizePalettes { get; set; } = false;
+        public static bool RandomizeEnemyPalettes { get; set; } = false;
         public static bool RandomizeSounds { get; set; } = false;
         public static bool AppendSuffix { get; set; } = false;
         public static BeeProjectileMode BeeProjectiles { get; set; } = BeeProjectileMode.None;

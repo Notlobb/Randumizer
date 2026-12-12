@@ -133,6 +133,7 @@ namespace FaxanaduRando.RegressionTests
                     MusicSetting = RandomEnum<Music>(metaRandom),
                     SoundtrackSetting = RandomEnum<Soundtrack>(metaRandom),
                     BeeProjectiles = RandomEnum<BeeProjectileMode>(metaRandom),
+                    RandomizeEnemyPalettes = metaRandom.Next(2) == 0,
                 };
 
                 dataset.Tests.Add(test);
@@ -295,6 +296,7 @@ namespace FaxanaduRando.RegressionTests
 
             // randomizer inputs - global state not part of flag serialization
             public bool RandomizePalettes { get; set; }
+            public bool RandomizeEnemyPalettes { get; set; }
             public bool RandomizeSounds { get; set; }
             public bool AppendSuffix { get; set; }
             public BeeProjectileMode BeeProjectiles { get; set; }
@@ -313,6 +315,7 @@ namespace FaxanaduRando.RegressionTests
         private static void ApplySettings(RegressionTest test)
         {
             ExtraOptions.RandomizePalettes = test.RandomizePalettes;
+            ExtraOptions.RandomizeEnemyPalettes = test.RandomizeEnemyPalettes;
             ExtraOptions.RandomizeSounds = test.RandomizeSounds;
             ExtraOptions.AppendSuffix = test.AppendSuffix;
             ExtraOptions.BeeProjectiles = test.BeeProjectiles;

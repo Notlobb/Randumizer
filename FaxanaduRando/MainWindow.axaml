@@ -278,24 +278,28 @@
 
 		<TabItem Header="Extra">
 			<ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-				<Grid Margin="8" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*"
+				<Grid Margin="8" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*"
                       ColumnDefinitions="Auto,10,Auto">
 
 					<CheckBox Name="randomizePalettesCheckbox" Grid.Column="0" Grid.Row="0" Content="Randomize palettes" Margin="0,1"
                               ToolTip.Tip="Randomizes which palettes are used."/>
-					<CheckBox Name="randomizeSoundEffectsCheckbox" Grid.Column="0" Grid.Row="1" Content="Randomize sound effects" Margin="0,1"
+					<CheckBox Name="randomizeEnemyPalettesCheckbox" Grid.Column="0" Grid.Row="1" Content="Randomize enemy palettes" Margin="0,1"
+                              ToolTip.Tip="Randomizes the colors of enemies are drawn with outside. The townspeople and some items drawn with the same palettes change too."/>
+					<CheckBox Name="randomizeSoundEffectsCheckbox" Grid.Column="0" Grid.Row="2" Content="Randomize sound effects" Margin="0,1"
                               ToolTip.Tip="Randomizes the different sound effects."/>
-					<CheckBox Name="addSuffixCheckbox" Grid.Column="0" Grid.Row="2" Content="Append suffix" Margin="0,1"
+					<CheckBox Name="addSuffixCheckbox" Grid.Column="0" Grid.Row="3" Content="Append suffix" Margin="0,1"
                               ToolTip.Tip="Append a random suffix to the filename"/>
 
-					<TextBlock Grid.Column="0" Grid.Row="3" Text="Music Mode:" VerticalAlignment="Center" Margin="0,4,8,1"/>
-					<ComboBox Name="musicComboBox" Grid.Column="2" Grid.Row="3" ItemsSource="{StaticResource musicSettings}" SelectedIndex="2" Margin="0,4,0,1"
+					<TextBlock Grid.Column="0" Grid.Row="4" Text="Music Mode:" VerticalAlignment="Center" Margin="0,4,8,1"/>
+					<ComboBox Name="musicComboBox" Grid.Column="2" Grid.Row="4" ItemsSource="{StaticResource musicSettings}" SelectedIndex="2" Margin="0,4,0,1"
                               ToolTip.Tip="Change how to handle music"/>
-					<TextBlock Grid.Column="0" Grid.Row="4" Text="Soundtrack:" VerticalAlignment="Center" Margin="0,2,8,1"/>
-					<ComboBox Name="soundtrackComboBox" Grid.Column="2" Grid.Row="4" ItemsSource="{StaticResource soundtrackSettings}" SelectedIndex="0" Margin="0,2,0,1" ToolTip.Tip="Choose which soundtrack pool to use"/>
-					<TextBlock Grid.Column="0" Grid.Row="5" Text="Bee projectiles:" VerticalAlignment="Center" Margin="0,2,8,1"/>
-					<ComboBox Name="beeProjectilesComboBox" Grid.Column="2" Grid.Row="5" ItemsSource="{StaticResource beeProjectileSettings}" SelectedIndex="0" Margin="0,2,0,1"
+
+					<TextBlock Grid.Column="0" Grid.Row="5" Text="Soundtrack:" VerticalAlignment="Center" Margin="0,2,8,1"/>
+					<ComboBox Name="soundtrackComboBox" Grid.Column="2" Grid.Row="5" ItemsSource="{StaticResource soundtrackSettings}" SelectedIndex="0" Margin="0,2,0,1" ToolTip.Tip="Choose which soundtrack pool to use"/>
+					<TextBlock Grid.Column="0" Grid.Row="6" Text="Bee projectiles:" VerticalAlignment="Center" Margin="0,2,8,1"/>
+					<ComboBox Name="beeProjectilesComboBox" Grid.Column="2" Grid.Row="6" ItemsSource="{StaticResource beeProjectileSettings}" SelectedIndex="0" Margin="0,2,0,1"
                               ToolTip.Tip="Replace some projectiles graphically with bees (hornets, technically). The chosen spells and enemy projectiles look like bees, and the chosen spells' icons in the menus are bees, picked at random from the seed. Charron's magic shares Deluge's graphics, so it turns into bees whenever Deluge does. Only the cosmetic change: they work just as before"/>
+
 				</Grid>
 			</ScrollViewer>
 		</TabItem>

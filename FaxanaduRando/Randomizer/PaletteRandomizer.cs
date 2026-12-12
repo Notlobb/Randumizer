@@ -161,6 +161,38 @@ namespace FaxanaduRando.Randomizer
             content[Section.GetOffset(15, ROM.GameEndKingsRoomMusicIndex)] = GetRandomMusic(random);
         }
 
+        // randomize the colors of the two sprite sub-palettes enemies use on outside
+        // screens (sub-palettes 2 and 3 of the outside sprite palette in bank 11).
+        // sub-palette 0 (the player) and 1 are left alone, as is the sprite palette used inside buildings.
+        // townspeople and some items are drawn with the same sub-palettes, so their colors change too
+        public static void RandomizeEnemyPalettes(byte[] content, Random random)
+        {
+            int palette = Section.GetOffset(11, ROM.PaletteSpritesOutside);
+            for (int subPalette = 2; subPalette < 4; subPalette++)
+            {
+                int turn = random.Next(1, 12);
+                // the first color of each sub-palette is transparent
+                for (int i = 1; i < 4; i++)
+                {
+                    int offset = palette + subPalette * 4 + i;
+                    content[offset] = TurnHue(content[offset], turn);
+                }
+            }
+        }
+
+        // an NES color with its hue (1-12) turned by the given amount;
+        // grays, black and white are kept
+        public static byte TurnHue(byte color, int turn)
+        {
+            int hue = color & 0x0F;
+            if (hue < 1 || hue > 12)
+            {
+                return color;
+            }
+
+            return (byte)((color & 0x30) | ((hue - 1 + turn) % 12 + 1));
+        }
+
         public byte GetRandomPalette(byte palette)
         {
             if (palettes.ContainsKey(palette))

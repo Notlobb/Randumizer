@@ -72,6 +72,10 @@
         public const ushort InventoryIconTiles = 0x8500;
         public const ushort InventoryIconTileTable = 0xB4A0;
 
+        // bank 11 data: the 16-byte sprite palette used on outside screens
+        // (4 sub-palettes; enemies are drawn with sub-palettes 2 and 3)
+        public const ushort PaletteSpritesOutside = 0x81C0;
+
         // bank 12 vanilla code addresses (hook sites and callable routines)
         public const ushort Scripts_Begin = 0x8241;
         public const ushort Scripts_InvokeNextAction = 0x826E;

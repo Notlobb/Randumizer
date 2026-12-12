@@ -69,6 +69,7 @@ namespace FaxanaduRando
 
             // Cosmetic settings
             randomizePalettesCheckbox.IsChecked = ExtraOptions.RandomizePalettes;
+            randomizeEnemyPalettesCheckbox.IsChecked = ExtraOptions.RandomizeEnemyPalettes;
             randomizeSoundEffectsCheckbox.IsChecked = ExtraOptions.RandomizeSounds;
             addSuffixCheckbox.IsChecked = ExtraOptions.AppendSuffix;
             musicComboBox.SelectedIndex = (int)ExtraOptions.MusicSetting;
@@ -150,6 +151,7 @@ namespace FaxanaduRando
             // order irrelevant as long as they update the corresponding option directly
             _extraCheckBoxes = [
                     randomizePalettesCheckbox,
+                    randomizeEnemyPalettesCheckbox,
                     randomizeSoundEffectsCheckbox,
                     addSuffixCheckbox,
                 ];
@@ -372,6 +374,7 @@ namespace FaxanaduRando
             {
                 // extra options not part of serialization
                 ExtraOptions.RandomizePalettes = randomizePalettesCheckbox.IsChecked == true;
+                ExtraOptions.RandomizeEnemyPalettes = randomizeEnemyPalettesCheckbox.IsChecked == true;
                 ExtraOptions.RandomizeSounds = randomizeSoundEffectsCheckbox.IsChecked == true;
                 ExtraOptions.AppendSuffix = addSuffixCheckbox.IsChecked == true;
             }

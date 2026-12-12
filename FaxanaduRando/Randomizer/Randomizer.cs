@@ -895,6 +895,11 @@ namespace FaxanaduRando.Randomizer
 
             // the spells and projectiles drawn as bees are listed in the spoiler log
             bees = BeeProjectiles.Install(content, ExtraOptions.BeeProjectiles, random);
+
+            if (ExtraOptions.RandomizeEnemyPalettes)
+            {
+                PaletteRandomizer.RandomizeEnemyPalettes(content, random);
+            }
         }
 
         public static string GetOutputFilename(string inputFileName, int seed, string flags, string suffix)
