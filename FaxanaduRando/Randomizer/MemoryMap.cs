@@ -174,6 +174,8 @@
         public const ushort Sprites_FlipRanges = 0xCBA8;
         public const ushort Game_InitMMCAndBank = 0xCBBF;
         public const ushort MMC1_UpdateROMBank = 0xCC1A;
+        public const ushort MMC1_UpdateROMBank_SerialWrite = 0xCC21;
+        public const ushort MMC1_EnsurePRG_FastPath = 0xCCD2;
         public const ushort SpriteUpload = 0xCDB5;
         public const ushort SpriteUpload_SpriteBankSplit = 0xCD93;
         public const ushort SpriteUpload_SpriteBankSubtract = 0xCD97;
