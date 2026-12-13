@@ -418,31 +418,12 @@ namespace FaxanaduRando.Randomizer
         }
 
         // repurposes five vanilla sprite IDs as collectible gift items
-        // installs their pickup logic and graphics, and configures the sprite behavior
-        // category, animation layout, hitbox, tile count, and update handler needed for them to function as world pickups
-        public static int DynamicHackConfigureGiftItemSprites(List<Level> levels, byte[] content, ushort cpu_addr,
-            Table spriteBehaviourScriptTable, bool ignoreWingBootsQuestRequirement)
+        // using the OverworldItemSubsystem
+        public static void ConfigureGiftItemSprites(List<Level> levels,
+            Dictionary<Sprite.SpriteId, OverworldItem> spriteToItem)
         {
-
-            // gift items require the quest check removed; non-unchanged big-item spawning already removes it,
-            // so this check only prevents writing the same patch twice
-            if (ignoreWingBootsQuestRequirement)
-            {
-                StaticHackIgnoreWingBootsQuestRequirement(content);
-            }
-
-            /* ********************************************
-             * Repurposed sprite IDs used for gift items:
-             *
-             * Sprite 18: Rock Snake    -> Joker Key
-             * Sprite 53: Blue Lady     -> Demon's Ring
-             * Sprite 54: Child         -> Ring of Dworf
-             * Sprite 56: Martial Arts  -> Ace Key
-             * Sprite 80: Mattock       -> Ruby Ring
-             * ********************************************/
-
-            // free up sprite IDs that will be repurposed for gift-item sprites
-            // replace any existing uses with equivalent alternate sprite IDs
+            // free up sprite IDs that will be repurposed for gift items
+            // and turn all 4th visit-gloves into always-show gloves (independent of pickups)
             foreach (var level in levels)
             {
                 foreach (var screen in level.Screens)
@@ -465,205 +446,39 @@ namespace FaxanaduRando.Randomizer
                 }
             }
 
-            // give all gift-item sprites the quest Wing Boots behavior script
-            // in vanilla, this script delegates directly to an ASM procedure via a script opcode
-            // allowing the gift items to reach the patched player pickup logic below
-            spriteBehaviourScriptTable.Entries[(int)Sprite.SpriteId.KeyAce] =
-                spriteBehaviourScriptTable.Entries[(int)Sprite.SpriteId.WingbootsBossLocked];
-            spriteBehaviourScriptTable.Entries[(int)Sprite.SpriteId.RingDworf] =
-                spriteBehaviourScriptTable.Entries[(int)Sprite.SpriteId.WingbootsBossLocked];
-            spriteBehaviourScriptTable.Entries[(int)Sprite.SpriteId.RingDemon] =
-                spriteBehaviourScriptTable.Entries[(int)Sprite.SpriteId.WingbootsBossLocked];
-            spriteBehaviourScriptTable.Entries[(int)Sprite.SpriteId.RockSnakeOrJokerKey] =
-                spriteBehaviourScriptTable.Entries[(int)Sprite.SpriteId.WingbootsBossLocked];
-            spriteBehaviourScriptTable.Entries[(int)Sprite.SpriteId.MattockOrRingRuby] =
-                spriteBehaviourScriptTable.Entries[(int)Sprite.SpriteId.WingbootsBossLocked];
+            spriteToItem.Add(Sprite.SpriteId.RockSnakeOrJokerKey,
+                new OverworldItem(ItemId.KeyJo,
+                    ItemInitCondition.Always,
+                    ItemInitFailure.RemoveSelf,
+                    ItemRevealCondition.Always));
 
-            var newSection = new Section();
+            spriteToItem.Add(Sprite.SpriteId.RingDemon,
+                new OverworldItem(ItemId.DemonsRing,
+                    ItemInitCondition.NotOwned,
+                    ItemInitFailure.RemoveSelf,
+                    ItemRevealCondition.Always));
 
-            // add the hook from vanilla item pickup logic into the hack version
-            // add a NOP to be aligned with the next check (we are overwriting the mattock-pickup logic in vanilla)
-            newSection.JMP(cpu_addr);
-            newSection.NOP();
-            newSection.FlushToContent(content, 15, ROM.Player_PickUp);
+            spriteToItem.Add(Sprite.SpriteId.RingDworf,
+                new OverworldItem(ItemId.RingOfDworf,
+                    ItemInitCondition.NotOwned,
+                    ItemInitFailure.RemoveSelf,
+                    ItemRevealCondition.Always));
 
-            // remove the check on glove pickup (static patch)
-            newSection.NOP(4);
-            newSection.FlushToContent(content, 15, ROM.Player_PickUp_checkGlove1);
+            spriteToItem.Add(Sprite.SpriteId.KeyAce,
+                new OverworldItem(ItemId.KeyA,
+                    ItemInitCondition.Always,
+                    ItemInitFailure.RemoveSelf,
+                    ItemRevealCondition.Always));
 
-            // the new pick-up hack routine follows
-            newSection.TAX();
-            newSection.CMP_imm((byte)Sprite.SpriteId.RingDemon);
-            newSection.BNE("@not_demon_ring");
-            newSection.LDA_abs(RAM.SpecialItems);
-            // set bit 4 - demon's ring
-            newSection.ORA_imm(0b00010000);
-            newSection.STA_abs(RAM.SpecialItems);
-            // play sound effect 8 - item pick up
-            newSection.LDA_imm(0x08);
-            newSection.JSR(ROM.Sound_PlayEffect);
-            newSection.TXA();
-
-            newSection.Label("@not_demon_ring");
-            newSection.CMP_imm((byte)Sprite.SpriteId.RingDworf);
-            newSection.BNE("@not_dworf_ring");
-            newSection.LDA_abs(RAM.SpecialItems);
-            // set bit 5 - ring of dworf
-            newSection.ORA_imm(0b00100000);
-            newSection.STA_abs(RAM.SpecialItems);
-            // play sound effect 8 - item pick up
-            newSection.LDA_imm(0x08);
-            newSection.JSR(ROM.Sound_PlayEffect);
-            newSection.TXA();
-
-            newSection.Label("@not_dworf_ring");
-            newSection.CMP_imm((byte)Sprite.SpriteId.KeyAce);
-            newSection.BNE("@not_key_ace");
-            // add item 4 (key ace) to the inventory if there is room
-            newSection.LDA_imm(0x04);
-            newSection.JSR(ROM.Player_PickUpItem);
-            // play sound effect 8 - item pick up
-            newSection.LDA_imm(0x08);
-            newSection.JSR(ROM.Sound_PlayEffect);
-            newSection.TXA();
-
-            newSection.Label("@not_key_ace");
-            newSection.CMP_imm((byte)Sprite.SpriteId.MattockOrRingRuby);
-            newSection.BNE("@not_ring_ruby");
-            newSection.LDA_abs(RAM.SpecialItems);
-            // set bit 6 - ring of ruby
-            newSection.ORA_imm(0b01000000);
-            newSection.STA_abs(RAM.SpecialItems);
-            // play sound effect 8 - item pick up
-            newSection.LDA_imm(0x08);
-            newSection.JSR(ROM.Sound_PlayEffect);
-            newSection.TXA();
-
-            newSection.Label("@not_ring_ruby");
-            newSection.CMP_imm((byte)Sprite.SpriteId.RockSnakeOrJokerKey);
-            newSection.BNE("@not_joker_key");
-            // play sound effect 8 - item pick up
-            newSection.LDA_imm(0x08);
-            newSection.JSR(ROM.Sound_PlayEffect);
-            // add item 8 (key jo) to the inventory if there is room
-            newSection.LDA_imm(0x08);
-            newSection.JMP(ROM.Player_PickUpItem);
-
-            newSection.Label("@not_joker_key");
-            newSection.TXA();
-            // continue with vanilla logic from where we left off
-            newSection.JMP(ROM.Player_PickUp_CheckMagicalRod);
-
-            int next_cpu_addr = newSection.FlushToContent(content, 15, cpu_addr);
-
-            var spriteTypeTable = new Table(Section.GetOffset(14, ROM.SpriteCategoryTable), 100, 1, content);
-            // set the following sprites to have category 5 - item (Mattock already has this category)
-            spriteTypeTable.Entries[(int)Sprite.SpriteId.RockSnakeOrJokerKey][0] = 5;
-            spriteTypeTable.Entries[(int)Sprite.SpriteId.RingDemon][0] = 5;
-            spriteTypeTable.Entries[(int)Sprite.SpriteId.RingDworf][0] = 5;
-            spriteTypeTable.Entries[(int)Sprite.SpriteId.KeyAce][0] = 5;
-            spriteTypeTable.AddToContent(content);
-
-            var phaseIndexTable = new Table(Section.GetOffset(14, ROM.SpriteStartAnimationFrameTable, 0x8000), 100, 1, content);
-            var index = phaseIndexTable.Entries[(int)Sprite.SpriteId.RingDemon][0];
-
-            int bank7Offset = Section.GetOffset(7, 0x8000, 0x8000);
-            int animationPointerOffset = bank7Offset + Util.GetPointer(content, bank7Offset + 6);
-            int animationOffset = bank7Offset + Util.GetPointer(content, animationPointerOffset + index * 2);
-
-            // first byte of any animation frame is (h-1)*16+(w-1), so 0x11 is a frame of 2x2 chr-tiles
-            content[animationOffset] = 0x11;
-
-            int bank6Offset = Section.GetOffset(6, 0x8000, 0x8000);
-            int bank10Offset = Section.GetOffset(10, 0x8000, 0x8000);
-            int spritePointer1 = Util.GetPointer(content, bank6Offset);
-            int spritePointer2 = Util.GetPointer(content, bank7Offset);
-
-            // locate the sprite CHR pointer tables in banks 6 and 7
-            // sprite IDs below $37 use the bank 6 table; IDs $37 and above use bank 7
-            int spriteDataPointerOffset1 = bank6Offset + spritePointer1 + ((int)Sprite.SpriteId.RingDemon) * 2;
-            int spriteDataPointerOffset2 = bank6Offset + spritePointer1 + ((int)Sprite.SpriteId.RingDworf) * 2;
-            int spriteDataPointerOffset3 = bank7Offset + spritePointer2 + ((int)Sprite.SpriteId.KeyAce - 0x37) * 2;
-            int spriteDataPointerOffset4 = bank7Offset + spritePointer2 + ((int)Sprite.SpriteId.MattockOrRingRuby - 0x37) * 2;
-            int spriteDataPointerOffset5 = bank6Offset + spritePointer1 + ((int)Sprite.SpriteId.RockSnakeOrJokerKey) * 2;
-            var pointer = Util.GetPointer(content, spriteDataPointerOffset3);
-            pointer += 64;
-            var bytes = BitConverter.GetBytes(pointer);
-            content[spriteDataPointerOffset4] = bytes[0];
-            content[spriteDataPointerOffset4 + 1] = bytes[1];
-            int spriteDataOffset1 = bank6Offset + Util.GetPointer(content, spriteDataPointerOffset1);
-            int spriteDataOffset2 = bank6Offset + Util.GetPointer(content, spriteDataPointerOffset2);
-            int spriteDataOffset3 = bank7Offset + Util.GetPointer(content, spriteDataPointerOffset3);
-            int spriteDataOffset4 = bank7Offset + Util.GetPointer(content, spriteDataPointerOffset4);
-            int spriteDataOffset5 = bank6Offset + Util.GetPointer(content, spriteDataPointerOffset5);
-
-            // install 2x2 CHR graphics as sprite-gfx for Demon Ring, Ring of Dworf,
-            // Key Ace, and Ring of Ruby from source tiles (background-gfx) in bank 10
-            for (int i = 0; i < 32; i++)
-            {
-                content[spriteDataOffset1 + i] = content[bank10Offset + 84 * 16 + i];
-                content[spriteDataOffset1 + 32 + i] = content[bank10Offset + 92 * 16 + i];
-                content[spriteDataOffset2 + i] = content[bank10Offset + 86 * 16 + i];
-                content[spriteDataOffset2 + 32 + i] = content[bank10Offset + 92 * 16 + i];
-                content[spriteDataOffset3 + i] = content[bank10Offset + 118 * 16 + i];
-                content[spriteDataOffset3 + 32 + i] = content[bank10Offset + 120 * 16 + i];
-                content[spriteDataOffset4 + i] = content[bank10Offset + 88 * 16 + i];
-                content[spriteDataOffset4 + 32 + i] = content[bank10Offset + 92 * 16 + i];
-            }
-
-            for (int i = 0; i < 16; i++)
-            {
-                content[spriteDataOffset5 + i] = content[bank10Offset + 197 * 16 + i];
-                content[spriteDataOffset5 + 16 + i] = content[bank10Offset + 119 * 16 + i];
-            }
-
-            for (int i = 0; i < 16; i++)
-            {
-                content[spriteDataOffset5 + 32 + i] = content[bank10Offset + 198 * 16 + i];
-                content[spriteDataOffset5 + 32 + 16 + i] = content[bank10Offset + 121 * 16 + i];
-            }
-
-            var tilesTable = new Table(Section.GetOffset(15, ROM.SpritesChrTileCountTable, 0xC000), 100, 1, content);
-            var sizeTable = new Table(Section.GetOffset(14, ROM.SpriteHitBoxTable, 0x8000), 100, 1, content);
-            var subBehaviourTable = new Table(Section.GetOffset(14, ROM.SpriteUpdateHandlerTable, 0x8000), 100, 2, content);
-
-            // give all gift items the Demon Ring's start animation frame, which uses a common 2x2 tile layout
-            // each sprite still renders its own CHR tiles; only the frame layout is shared
-            // they will also remain on this single frame because they use the Glove's 1-frame update handler
-            phaseIndexTable.Entries[(int)Sprite.SpriteId.RingDworf][0] = phaseIndexTable.Entries[(int)Sprite.SpriteId.RingDemon][0];
-            phaseIndexTable.Entries[(int)Sprite.SpriteId.KeyAce][0] = phaseIndexTable.Entries[(int)Sprite.SpriteId.RingDemon][0];
-            phaseIndexTable.Entries[(int)Sprite.SpriteId.MattockOrRingRuby][0] = phaseIndexTable.Entries[(int)Sprite.SpriteId.RingDemon][0];
-            phaseIndexTable.Entries[(int)Sprite.SpriteId.RockSnakeOrJokerKey][0] = phaseIndexTable.Entries[(int)Sprite.SpriteId.RingDemon][0];
-
-            // set all items' hitboxes to index 0 - which is 15x15 px
-            sizeTable.Entries[(int)Sprite.SpriteId.RingDemon][0] = 0;
-            sizeTable.Entries[(int)Sprite.SpriteId.RingDworf][0] = 0;
-            sizeTable.Entries[(int)Sprite.SpriteId.KeyAce][0] = 0;
-            sizeTable.Entries[(int)Sprite.SpriteId.MattockOrRingRuby][0] = 0;
-            sizeTable.Entries[(int)Sprite.SpriteId.RockSnakeOrJokerKey][0] = 0;
-
-            // all items - as sprites - will use 4 chr-tiles (2x2)
-            tilesTable.Entries[(int)Sprite.SpriteId.RingDemon][0] = 4;
-            tilesTable.Entries[(int)Sprite.SpriteId.RingDworf][0] = 4;
-            tilesTable.Entries[(int)Sprite.SpriteId.KeyAce][0] = 4;
-            tilesTable.Entries[(int)Sprite.SpriteId.MattockOrRingRuby][0] = 4;
-            tilesTable.Entries[(int)Sprite.SpriteId.RockSnakeOrJokerKey][0] = 4;
-
-            // make all the items use the same sprite update handler as the glove
-            subBehaviourTable.Entries[(int)Sprite.SpriteId.RingDemon] = subBehaviourTable.Entries[(int)Sprite.SpriteId.Glove];
-            subBehaviourTable.Entries[(int)Sprite.SpriteId.RingDworf] = subBehaviourTable.Entries[(int)Sprite.SpriteId.Glove];
-            subBehaviourTable.Entries[(int)Sprite.SpriteId.KeyAce] = subBehaviourTable.Entries[(int)Sprite.SpriteId.Glove];
-            subBehaviourTable.Entries[(int)Sprite.SpriteId.MattockOrRingRuby] = subBehaviourTable.Entries[(int)Sprite.SpriteId.Glove];
-            subBehaviourTable.Entries[(int)Sprite.SpriteId.RockSnakeOrJokerKey] = subBehaviourTable.Entries[(int)Sprite.SpriteId.Glove];
-
-            phaseIndexTable.AddToContent(content);
-            tilesTable.AddToContent(content);
-            sizeTable.AddToContent(content);
-            subBehaviourTable.AddToContent(content);
-
-            return next_cpu_addr;
+            spriteToItem.Add(Sprite.SpriteId.MattockOrRingRuby,
+                new OverworldItem(ItemId.RingOfRuby,
+                    ItemInitCondition.NotOwned,
+                    ItemInitFailure.RemoveSelf,
+                    ItemRevealCondition.Always));
         }
 
+        // this hack updates the use-logic for the black potion
+        // OverworldItemSubsystem will take care of the pickup-logic elsewhere 
         public static int DynamicHackPoisonAsManaPotion(byte[] content, ushort cpu_addr)
         {
             var jumpSection = new Section();
@@ -682,18 +497,6 @@ namespace FaxanaduRando.Randomizer
             manaPotionSection.RTS();
 
             int next_cpu_addr = manaPotionSection.FlushToContent(content, 15, cpu_addr);
-
-            var convertPoisonSection = new Section();
-
-            // play sound effect 8 - item picked up
-            convertPoisonSection.Db(0x08);
-            convertPoisonSection.JSR(ROM.Sound_PlayEffect);
-            // place poison (black potion) in inventory
-            convertPoisonSection.LDA_imm(0x11);
-            convertPoisonSection.JSR(ROM.Player_PickUpItem);
-            convertPoisonSection.RTS();
-
-            convertPoisonSection.FlushToContent(content, 15, ROM.Player_PickUpPoison_DamageSoundIndex);
 
             return next_cpu_addr;
         }

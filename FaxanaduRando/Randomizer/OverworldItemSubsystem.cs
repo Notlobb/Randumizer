@@ -159,6 +159,29 @@ namespace FaxanaduRando.Randomizer
         private const int ItemTileCount = 4;
         private const int ItemChrSize = ChrTileSize * ItemTileCount;
 
+        // graphics which we leave alone - no copying from bg CHR to sprite CHR
+        // typically items that are already overworld items in the original game
+        // note that this will not prevent you from overriding the gfx with **another** item
+        // as it considers the combination of sprite id AND item id
+        private static readonly Dictionary<Sprite.SpriteId, ItemId> VanillaItemGraphics = new()
+            {
+                { Sprite.SpriteId.Dragonslayer, ItemId.DragonSlayer },
+                { Sprite.SpriteId.Battlesuit, ItemId.BattleSuit },
+                { Sprite.SpriteId.Battlehelmet, ItemId.BattleHelmet },
+                { Sprite.SpriteId.Poison, ItemId.BlackPotion },
+                { Sprite.SpriteId.Poison2, ItemId.BlackPotion },
+                { Sprite.SpriteId.MattockOrRingRuby, ItemId.Mattock },
+                { Sprite.SpriteId.MattockBossLocked, ItemId.Mattock },
+                { Sprite.SpriteId.Rod, ItemId.MagicalRod },
+                { Sprite.SpriteId.Wingboots, ItemId.WingBoots },
+                { Sprite.SpriteId.WingbootsBossLocked, ItemId.WingBoots },
+                { Sprite.SpriteId.Hourglass, ItemId.HourGlass },
+                { Sprite.SpriteId.RedPotion, ItemId.RedPotion },
+                { Sprite.SpriteId.Elixir, ItemId.Elixir },
+                { Sprite.SpriteId.Pendant, ItemId.Pendant },
+                { Sprite.SpriteId.BlackOnyx, ItemId.BlackOnyx }
+            };
+
         private static readonly Dictionary<ItemId, ItemIcons> ItemIconMap = new Dictionary<ItemId, ItemIcons>
         {
             { ItemId.HandDagger, ItemIcons.HandDagger },
@@ -272,6 +295,9 @@ namespace FaxanaduRando.Randomizer
 
             foreach (var entry in spriteToItem)
             {
+                if (HasVanillaItemGraphics(entry.Key, entry.Value.Item))
+                    continue;
+
                 int id = (int)entry.Key;
 
                 var (bank, pointerOffset) =
@@ -357,11 +383,14 @@ namespace FaxanaduRando.Randomizer
             foreach (var entry in spriteToItem)
             {
                 int id = (int)entry.Key;
-
+                if (!HasVanillaItemGraphics(entry.Key, entry.Value.Item))
+                {
+                    phaseIndexTable.Entries[id][0] = ItemAnimationFrame;
+                    updateHandlerTable.Entries[id] = updateHandler;
+                }
                 spriteTypeTable.Entries[id][0] = (byte)SpriteCategory.Item;
-                phaseIndexTable.Entries[id][0] = ItemAnimationFrame;
                 sizeTable.Entries[id][0] = 0; // hitbox type 0: 15x15 px; though this probably does not matter for items
-                updateHandlerTable.Entries[id] = updateHandler;
+
 
                 // set a 16x16 interaction box with no offset
                 int boxOffset = Section.GetOffset(14, ROM.SpriteInteractionBoxTable + id * 4);
@@ -789,6 +818,12 @@ namespace FaxanaduRando.Randomizer
 
             return cutoff;
         }
+
+        private static bool HasVanillaItemGraphics(Sprite.SpriteId spriteId, ItemId itemId)
+        {
+            return VanillaItemGraphics.TryGetValue(spriteId, out var vanillaItem) && vanillaItem == itemId;
+        }
+
     }
 
 }

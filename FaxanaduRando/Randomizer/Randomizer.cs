@@ -102,14 +102,33 @@ namespace FaxanaduRando.Randomizer
             doorRandomizer.UpdateBuildings(giftRandomizer, shopRandomizer);
             doorRandomizer.LimitKeys(random);
 
-            var spriteBehaviourTable = new Table(Section.GetOffset(14, ROM.SpriteBehaviorScriptTable), 100, 2, content);
+            var spriteToItem = new Dictionary<Sprite.SpriteId, OverworldItem>();
 
             if (ItemOptions.ShuffleItems == ItemOptions.ItemShuffle.Mixed)
             {
-                alloc.SetAddress(15, AsmHacks.DynamicHackConfigureGiftItemSprites(levels, content,
-                    alloc.GetAddress(15), spriteBehaviourTable,
-                    ItemOptions.BigItemSpawns == ItemOptions.BigItemSpawning.Unchanged));
+                AsmHacks.ConfigureGiftItemSprites(levels, spriteToItem);
             }
+            if (ItemOptions.ReplacePoison)
+            {
+                spriteToItem.Add(Sprite.SpriteId.Poison,
+                    new OverworldItem(ItemId.BlackPotion,
+                        ItemInitCondition.Always,
+                        ItemInitFailure.RemoveSelf,
+                        ItemRevealCondition.Always));
+                spriteToItem.Add(Sprite.SpriteId.Poison2,
+                new OverworldItem(ItemId.BlackPotion,
+                    ItemInitCondition.Always,
+                    ItemInitFailure.RemoveSelf,
+                    ItemRevealCondition.Always));
+            }
+
+            // OverworldItemSubsystem should be called only once
+            if (spriteToItem.Count > 0)
+            {
+                OverworldItemSubsystem.Apply(content, alloc, spriteToItem);
+            }
+
+            var spriteBehaviourTable = new Table(Section.GetOffset(14, ROM.SpriteBehaviorScriptTable), 100, 2, content);
 
             var itemRandomizer = new ItemRandomizer(random);
             if (!itemRandomizer.ShuffleItems(levels, shopRandomizer, giftRandomizer, doorRandomizer, segmentRandomizer, content, out uint attempts))
