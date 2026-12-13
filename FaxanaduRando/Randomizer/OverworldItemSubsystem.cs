@@ -105,6 +105,47 @@ namespace FaxanaduRando.Randomizer
         FireCrystal = 0x95
     }
 
+    public enum ItemInitCondition : byte
+    {
+        Always,
+        CanAcquire,
+        NotOwned,
+        Random
+    }
+
+    public enum ItemInitFailure : byte
+    {
+        RemoveSelf,
+        RemoveAllSprites
+    }
+
+    public enum ItemRevealCondition : byte
+    {
+        Always,
+        NoEnemies,
+        NoBosses,
+        NoEnemiesOrBosses
+    }
+
+    public class OverworldItem
+    {
+        public ItemId Item { get; }
+        public ItemInitCondition InitCondition { get; }
+        public ItemInitFailure InitFailure { get; }
+        public ItemRevealCondition RevealCondition { get; }
+
+        public OverworldItem(ItemId item,
+            ItemInitCondition initCondition,
+            ItemInitFailure initFailure,
+            ItemRevealCondition revealCondition)
+        {
+            Item = item;
+            InitCondition = initCondition;
+            InitFailure = initFailure;
+            RevealCondition = revealCondition;
+        }
+    }
+
     public static class OverworldItemSubsystem
     {
         private const int SpriteCount = 101;
@@ -113,6 +154,7 @@ namespace FaxanaduRando.Randomizer
         private const int ItemAnimationSubPalette = 3;
         private const byte PickupSoundIndex = 8;
         private const byte ErrorSoundIndex = 13;
+        private const ushort SpriteBehaviorOverrideIndex = 5;
         private const int ChrTileSize = 16;
         private const int ItemTileCount = 4;
         private const int ItemChrSize = ChrTileSize * ItemTileCount;
@@ -165,7 +207,7 @@ namespace FaxanaduRando.Randomizer
         };
 
         public static void Apply(byte[] content, BankAddressAllocator allocator,
-            IReadOnlyDictionary<Sprite.SpriteId, ItemId> spriteToItem)
+            IReadOnlyDictionary<Sprite.SpriteId, OverworldItem> spriteToItem)
         {
             if (spriteToItem.Count == 0)
                 return;
@@ -174,10 +216,11 @@ namespace FaxanaduRando.Randomizer
             InstallItemAnimationFrame(content, allocator, ItemAnimationFrame, ItemAnimationSubPalette);
             PatchSpriteMetadata(content, spriteToItem);
 
-            ushort giveItemAddr = InstallDynamicHackGiveItem(content, allocator);
-            ushort lookupAddr = InstallDynamicHackItemPickup(content, allocator, spriteToItem, giveItemAddr);
+            var (giveItemAddr, canAcquireAddr, notOwnedAddr) = InstallDynamicHackGiveItem(content, allocator);
+            var tables = InstallDynamicHackItemPickup(content, allocator, spriteToItem, giveItemAddr);
 
-            // cpu_addr = PatchSpriteBehavior(content, cpu_addr, spriteToItem);
+            InstallDynamicHackItemBehavior(content, allocator, canAcquireAddr, notOwnedAddr, tables);
+            PatchSpriteBehavior(content, allocator, spriteToItem);
         }
 
         // given an item, get its four background-chr tiles in order
@@ -205,7 +248,7 @@ namespace FaxanaduRando.Randomizer
         // takes a sprite ID and updates its sprite chr data
         // allocates new data if the old chr count < 4 or chr is shared with another sprite
         private static void PatchGraphics(byte[] content, BankAddressAllocator allocator,
-            IReadOnlyDictionary<Sprite.SpriteId, ItemId> spriteToItem)
+            IReadOnlyDictionary<Sprite.SpriteId, OverworldItem> spriteToItem)
         {
             int cutoff = GetSpriteChrCutoff(content);
 
@@ -237,7 +280,7 @@ namespace FaxanaduRando.Randomizer
                 int bankOffset = Section.GetOffset(bank, 0x8000, 0x8000);
                 int chrOffset = bankOffset + Util.GetPointer(content, pointerOffset);
 
-                byte[] chr = GetItemChr(content, entry.Value);
+                byte[] chr = GetItemChr(content, entry.Value.Item);
 
                 // allocate new storage if the original CHR data is too small
                 // or shared with another sprite
@@ -301,7 +344,7 @@ namespace FaxanaduRando.Randomizer
         }
 
         private static void PatchSpriteMetadata(byte[] content,
-            IReadOnlyDictionary<Sprite.SpriteId, ItemId> spriteToItem)
+            IReadOnlyDictionary<Sprite.SpriteId, OverworldItem> spriteToItem)
         {
             var spriteTypeTable = new Table(Section.GetOffset(14, ROM.SpriteCategoryTable), SpriteCount, 1, content);
             var phaseIndexTable = new Table(Section.GetOffset(14, ROM.SpriteStartAnimationFrameTable), SpriteCount, 1, content);
@@ -327,14 +370,10 @@ namespace FaxanaduRando.Randomizer
             updateHandlerTable.AddToContent(content);
         }
 
-        private static ushort PatchSpriteBehavior(byte[] content, ushort cpu_addr,
-            IReadOnlyDictionary<Sprite.SpriteId, ItemId> spriteToItem)
-        {
-            throw new NotImplementedException();
-        }
-
-        private static ushort InstallDynamicHackItemPickup(byte[] content, BankAddressAllocator allocator,
-            IReadOnlyDictionary<Sprite.SpriteId, ItemId> spriteToItem, ushort giveItemAddr)
+        private static (ushort LookupAddr, ushort InitConditionAddr,
+            ushort InitFailureAddr, ushort RevealConditionAddr)
+            InstallDynamicHackItemPickup(byte[] content, BankAddressAllocator allocator,
+            IReadOnlyDictionary<Sprite.SpriteId, OverworldItem> spriteToItem, ushort giveItemAddr)
         {
             ushort address = allocator.GetAddress(14);
 
@@ -358,44 +397,63 @@ namespace FaxanaduRando.Randomizer
             code.Dw((ushort)(giveItemAddr - 1));
             code.JMP(ROM.Player_HandleTouchItem_ClearSprite);
 
-            // sprite ID / item ID pairs, terminated by $ff
-            // if the sprite is not in this table, jump to vanilla handler
-            code.Label("ItemTable");
-
+            // sprite IDs, terminated by $ff.
+            code.Label("SpriteTable");
             foreach (var entry in spriteToItem)
-            {
                 code.Db((byte)entry.Key);
-                code.Db((byte)entry.Value);
-            }
-            // data table terminator
             code.Db(0xff);
 
-            ushort tableAddr = code.GetLabelAddress("ItemTable", address);
+            // item IDs, in the same order
+            code.Label("ItemTable");
+            foreach (var entry in spriteToItem)
+                code.Db((byte)entry.Value.Item);
+
+            // init conditions, in the same order
+            code.Label("InitConditionTable");
+            foreach (var entry in spriteToItem)
+                code.Db((byte)entry.Value.InitCondition);
+
+            // init failure actions, in the same order
+            code.Label("InitFailureTable");
+            foreach (var entry in spriteToItem)
+                code.Db((byte)entry.Value.InitFailure);
+
+            // continuous check conditions, in the same order
+            code.Label("RevealConditionTable");
+            foreach (var entry in spriteToItem)
+                code.Db((byte)entry.Value.RevealCondition);
 
             // A = sprite ID
-            // returns A = item ID or $ff
-            // clobbers X and Y
+            // Returns A = item ID ($ff if not found)
+            // X = index into the tables
             code.Label("LookupItem");
             code.LDX_imm(0);
 
             code.Label("@lookup");
-            code.CMP_abs_x(tableAddr);
-            code.BEQ("@found");
-            code.INX();
-            code.INX();
-            code.LDY_abs_x(tableAddr);
-            code.BPL("@lookup");
+            code.LDY_abs_x(code.GetLabelAddress("SpriteTable", address));
+            code.BMI("@notFound");
 
+            code.CMP_abs_x(code.GetLabelAddress("SpriteTable", address));
+            code.BEQ("@found");
+
+            code.INX();
+            code.JMP("@lookup");
+
+            code.Label("@notFound");
             code.LDA_imm(0xff);
             code.RTS();
 
             code.Label("@found");
-            code.LDA_abs_x((ushort)(tableAddr + 1));
+            code.LDA_abs_x("ItemTable");
             code.RTS();
 
-            // retain the lookup address, because we will also need it in our custom
-            // aggregate sprite behavior
-            ushort lookupAddr = code.GetLabelAddress("LookupItem", address);
+            // retain the table addresses for the aggregate sprite behavior logic later
+            var result = (
+                code.GetLabelAddress("LookupItem", address),
+                code.GetLabelAddress("InitConditionTable", address),
+                code.GetLabelAddress("InitFailureTable", address),
+                code.GetLabelAddress("RevealConditionTable", address)
+                );
 
             // install code and data
             allocator.SetAddress(14, address + code.Size());
@@ -407,18 +465,38 @@ namespace FaxanaduRando.Randomizer
             patch.AddToContent(content,
                 Section.GetOffset(14, ROM.SpriteCollisionHandlerJumpTable + (byte)SpriteCategory.Item * 2));
 
-            return lookupAddr;
+            return result;
         }
 
         // A = item ID
         // attempts to give the item using vanilla shop restrictions
         // plays a pickup sound on success, an error sound on failure
         // installed in bank 12 to reuse vanilla shop and inventory routines
-        private static ushort InstallDynamicHackGiveItem(byte[] content, BankAddressAllocator allocator)
+        // return the give-item address since it will be used by the custom item pickup-code later
+        // return the can-acquire address since it can be used by the custom sprite behavior later
+        private static (ushort GiveItemAddr, ushort CanAcquireAddr, ushort NotOwnedAddr)
+            InstallDynamicHackGiveItem(byte[] content, BankAddressAllocator allocator)
         {
             ushort address = allocator.GetAddress(12);
 
             var code = new Section();
+
+            // give the item if acquisition is allowed
+            code.JSR("CanAcquire");
+            code.BCS("@error");
+
+            code.JSR(ROM.AddToInventory);
+            code.LDA_imm(PickupSoundIndex);
+            code.JMP(ROM.Sound_PlayEffect);
+
+            code.Label("@error");
+            code.LDA_imm(ErrorSoundIndex);
+            code.JMP(ROM.Sound_PlayEffect);
+
+            // A = item ID
+            // preserves A
+            // carry clear = allowed, carry set = denied
+            code.Label("CanAcquire");
 
             // ownership check
             code.PHA();
@@ -445,24 +523,150 @@ namespace FaxanaduRando.Randomizer
             code.BEQ("@full");
             code.PLA();
 
-            // give the item and play pickup sound
+            // also return the result in Y since carry does not survive a bank switch
             code.Label("@allowed");
-            code.JSR(ROM.AddToInventory);
-            code.LDA_imm(PickupSoundIndex);
-            code.JMP(ROM.Sound_PlayEffect);
+            code.LDY_imm(0);
+            code.CLC();
+            code.RTS();
 
             code.Label("@full");
             code.PLA();
 
-            // play error sound (the sprite will be removed from the screen on return)
             code.Label("@denied");
-            code.LDA_imm(ErrorSoundIndex);
-            code.JMP(ROM.Sound_PlayEffect);
+            code.LDY_imm(1);
+            code.SEC();
+            code.RTS();
+
+            // A = item ID
+            // Y = 0 if not owned, 1 if owned
+            // this routine is only used by the custom behavior
+            code.Label("NotOwned");
+            code.JSR(ROM.Player_LacksItem);
+            code.LDY_imm(0);
+            code.BCS("@notOwned");
+            code.INY();
+            code.Label("@notOwned");
+            code.RTS();
+
+            ushort canAcquireAddr = code.GetLabelAddress("CanAcquire", address);
+            ushort notOwnedAddr = code.GetLabelAddress("NotOwned", address);
 
             allocator.SetAddress(12, address + code.Size());
             code.FlushToContent(content, 12, address);
 
-            return address;
+            return (address, canAcquireAddr, notOwnedAddr);
+        }
+
+        private static void InstallDynamicHackItemBehavior(byte[] content, BankAddressAllocator allocator,
+            ushort canAcquireAddr, ushort notOwnedAddr,
+            (ushort LookupAddr, ushort InitConditionAddr, ushort InitFailureAddr, ushort RevealConditionAddr) tables)
+        {
+            ushort address = allocator.GetAddress(14);
+
+            var code = new Section();
+            code.JSR(ROM.Sprite_IsBehaviorPendingReady);
+            code.BNE("@continuous");
+
+            // look up the item's configuration
+            code.LDA_abs_x(RAM.SpritesOnScreen);
+            code.JSR(tables.LookupAddr);
+            code.LDA_abs_x(tables.InitConditionAddr);
+
+            // restore current sprite slot
+            code.LDX_abs(RAM.RoomSpriteIndex);
+
+            // check init condition
+            code.CMP_imm((byte)ItemInitCondition.Random);
+            code.BEQ("@initRandom");
+            code.CMP_imm((byte)ItemInitCondition.CanAcquire);
+            code.BEQ("@initCanAcquire");
+            code.CMP_imm((byte)ItemInitCondition.NotOwned);
+            code.BEQ("@initNotOwned");
+            // default: always show
+            code.JMP("@initSuccess");
+
+            // vanilla visit-based condition (every 4th visit)
+            code.Label("@initRandom");
+            code.JSR(ROM.Screen_Is3Of4Visits);
+            code.BCC("@initSuccess");
+
+            // init failed
+            code.JMP(ROM.Sprite_Remove);
+
+            code.Label("@initCanAcquire");
+
+            // look up the item ID again
+            code.LDA_abs_x(RAM.SpritesOnScreen);
+            code.JSR(tables.LookupAddr);
+
+            // check whether the player can acquire the item
+            code.JSR(ROM.MMC1_LoadBankAndJump);
+            code.Db(12);
+            code.Dw((ushort)(canAcquireAddr - 1));
+
+            // restore the current sprite slot
+            code.LDX_abs(RAM.RoomSpriteIndex);
+
+            // Y contains the result of the acquisition check
+            code.CPY_imm(0);
+            code.BEQ("@initSuccess");
+            code.JMP(ROM.Sprite_Remove);
+
+            code.Label("@initNotOwned");
+
+            code.LDA_abs_x(RAM.SpritesOnScreen);
+            code.JSR(tables.LookupAddr);
+
+            code.JSR(ROM.MMC1_LoadBankAndJump);
+            code.Db(12);
+            code.Dw((ushort)(notOwnedAddr - 1));
+
+            code.LDX_abs(RAM.RoomSpriteIndex);
+            code.CPY_imm(0);
+            code.BEQ("@initSuccess");
+            code.JMP(ROM.Sprite_Remove);
+
+            // init ok - start continuous check
+            code.Label("@initSuccess");
+            code.JSR(ROM.Sprites_MaybeResetPhaseAndEnable);
+
+            // unconditional visibility
+            code.Label("@continuous");
+            code.JMP(ROM.Sprite_SetVisible);
+
+            allocator.SetAddress(14, address + code.Size());
+            code.FlushToContent(content, 14, address);
+
+            // redirect unused behavior entry to our shared item behavior
+            var patch = new Section();
+            patch.Dw((ushort)(address - 1));
+            patch.AddToContent(content, Section.GetOffset(14,
+                ROM.SpriteBehaviorJumpTable + SpriteBehaviorOverrideIndex * 2));
+        }
+
+        private static void PatchSpriteBehavior(byte[] content, BankAddressAllocator allocator,
+            IReadOnlyDictionary<Sprite.SpriteId, OverworldItem> spriteToItem)
+        {
+            ushort address = allocator.GetAddress(14);
+
+            var script = new Section();
+
+            script.Db(0x00); // SPRITE_OP_SWITCH_BEHAVIOR
+            script.Db((byte)SpriteBehaviorOverrideIndex); // custom item behavior
+            script.Db(0x00); // behavior argument
+            script.Db(0xff); // SPRITE_OP_END_SCRIPT
+
+            allocator.SetAddress(14, address + script.Size());
+            script.FlushToContent(content, 14, address);
+
+            // redirect behavior script pointers for all custom item sprites
+            foreach (var entry in spriteToItem)
+            {
+                var patch = new Section();
+                patch.Dw(address);
+                patch.AddToContent(content, Section.GetOffset(14,
+                    ROM.SpriteBehaviorScriptTable + (int)entry.Key * 2));
+            }
         }
 
         // get the bank and ROM offset of the chr data ptr for a given sprite ID

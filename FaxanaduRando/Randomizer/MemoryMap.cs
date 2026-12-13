@@ -97,6 +97,7 @@
         public const ushort FindSellMenuEntry_TAX = 0x8716;
         public const ushort ScriptActionShowMantra = 0x8737;
         public const ushort PlayerMenu_HandleInventoryMenuInput_CMP_WorldNo = 0x8B87;
+        public const ushort Player_LacksItem = 0x8CF7;
         public const ushort MantraLoad = 0x95E9;
         public const ushort StringTitleScreenCopyright = 0x9DCC;
         public const ushort StringTitleLicensedTerminator = 0x9E0D;
@@ -144,7 +145,13 @@
         public const ushort SpriteBehavior_Pendant_CheckForBosses = 0xA474;
         public const ushort SpriteBehavior_WingBootsDroppedByZorugeriru_LDA_QuestFlags = 0xA418;
         public const ushort ItemWingBootsRandom_JMP_Sprites_Remove = 0xA506;
+        public const ushort Sprites_MaybeResetPhaseAndEnable = 0xA51B;
         public const ushort Sprite_Remove = 0xA523;
+        public const ushort Screen_Is3Of4Visits = 0xA529;
+        public const ushort SpriteBehaviorJumpTable = 0xA5E7;
+        public const ushort Sprite_IsBehaviorPendingReady = 0xA885;
+        public const ushort Sprites_HideSprite = 0xA8BF;
+        public const ushort Sprite_SetVisible = 0xA8CE;
         public const ushort SpriteDropValueTable = 0xACED;
         public const ushort SpriteBehaviorScriptTable = 0xAD2D;
         public const ushort SpriteHitBoxTable = 0xB4DF;
