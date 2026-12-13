@@ -36,6 +36,7 @@
         public const ushort EquippedWeapon = 0x03BD;
         public const ushort EquippedShield = 0x03BF;
         public const ushort SelectedItem = 0x03C1;
+        public const ushort InventoryCounts = 0x03C2;
         public const ushort World_DefaultMusic = 0x03D1;
         public const ushort DurationOintment = 0x0427;
         public const ushort CurrentDoor_KeyRequirement = 0x042b;
@@ -85,6 +86,10 @@
         public const ushort Scripts_InvokeNextAction = 0x826E;
         public const ushort ScriptActionShowMessage_JSR_MsgLoad = 0x82DC;
         public const ushort ScriptActionSetSpawnPoint_CMP_Current = 0x8394;
+        public const ushort Shop_CheckItemOwnership = 0x8488;
+        public const ushort InventoryCapacities = 0x847D;
+        public const ushort Item_SpecialIdTable = 0x9ADD;
+        public const ushort AddToInventory = 0x9AF7;
         public const ushort ShowSellMenu_LDX_StringCount = 0x8696;
         public const ushort ShowSellMenu_STA_CostHi = 0x86A9;
         public const ushort ShowSellMenu_JSR_FindSellMenuEntry = 0x8691;
@@ -119,6 +124,9 @@
         public const ushort Player_HandleHitByMagic_LSR_A = 0x87E8;
         public const ushort PendantCheckOffset = 0x8879;
         public const ushort GloveAddStrengthTable = 0x88C7;
+        public const ushort Player_HandleTouchItem = 0x88FB;
+        public const ushort Player_HandleTouchItem_ClearSprite = 0x8901;
+        public const ushort SpriteCollisionHandlerJumpTable = 0x8958;
         public const ushort ArmorDefMultTable = 0x8AD8;
         public const ushort Sprite_CheckHitByCastMagic_LDA_HitWidth = 0x8AFF;
         public const ushort Sprite_CheckHitByCastMagic_STA_Temp01 = 0x8B02;
@@ -283,6 +291,7 @@
         public const ushort TextBox_DisplayMessage = 0xf4a2;
         public const ushort TextBox_DisplayMessage_BEQ_TextBox_ShowMessage = 0xf4a5;
         public const ushort TextBox_ShowMessage_RTS = 0xf557;
+        public const ushort Item_DecodeCategory = 0xF785;
         public const ushort MMC1_LoadBankAndJump = 0xf859;
         public const ushort PPU_WriteTilesFromCHRRAM = 0xF89E;
         public const ushort MantraMusicIndex = 0xfc81;
