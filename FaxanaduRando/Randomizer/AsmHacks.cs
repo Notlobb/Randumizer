@@ -898,5 +898,91 @@ namespace FaxanaduRando.Randomizer
             }
         }
 
+        // Expands the ROM from 16 to 32 banks (SUROM)
+        // SUROM switches between two 16-bank ROM regions, each with its
+        // own fixed bank (15 and 31, respectively)
+        // Bank 15 must therefore be duplicated into bank 31
+        // so that the fixed-bank code and interrupt
+        // vectors remain available regardless of which region is selected
+        //
+        // Unless duplicate_static_bank is true, duplication is deferred.
+        // DuplicateStaticBank must be called after all ROM patching is complete
+        // to ensure that both fixed banks contain identical code and data
+        public static int DynamicHackSuromExpansion(ref byte[] content, ushort cpu_addr,
+            bool duplicate_static_bank = false)
+        {
+            const int bank_size = 0x4000;
+            const int header_size = 0x10;
+
+            if (content.Length != header_size + 16 * bank_size || content[4] != 16)
+                throw new InvalidOperationException("ROM not eligible for expansion");
+
+            var section = new Section();
+
+            section.TXA();
+            section.AND_imm(0x10);
+            section.STA_abs(0xbfff);
+
+            for (int i = 0; i < 4; ++i)
+            {
+                section.LSR();
+                section.STA_abs(0xbfff);
+            }
+
+            section.TXA();
+            section.AND_imm(0x0f);
+            section.STA_abs(0xffff);
+
+            for (int i = 0; i < 4; ++i)
+            {
+                section.LSR();
+                section.STA_abs(0xffff);
+            }
+
+            section.RTS();
+
+            int next_addr = section.FlushToContent(content, 15, cpu_addr);
+
+            // call site 1
+            section = new Section();
+            section.JSR(cpu_addr);
+
+            for (int i = 0; i < 17; ++i)
+                section.NOP();
+
+            section.FlushToContent(content, 15, ROM.MMC1_UpdateROMBank_SerialWrite);
+
+            // call site 2
+            section = new Section();
+            section.JMP(cpu_addr);
+            section.FlushToContent(content, 15, ROM.MMC1_EnsurePRG_FastPath);
+
+            // expand PRG-ROM to 32 banks
+            int old_size = content.Length;
+            Array.Resize(ref content, old_size + 16 * bank_size);
+            Array.Fill(content, (byte)0xff, old_size, 16 * bank_size);
+
+            if (duplicate_static_bank)
+                DuplicateStaticBank(content);
+
+            // Update PRG-ROM bank count in header
+            content[4] = 32;
+
+            return next_addr;
+        }
+
+        // if SUROM expansion is installed, make sure to call this procedure after
+        // all other ROM patching has taken place
+        public static void DuplicateStaticBank(byte[] content)
+        {
+            const int bank_size = 0x4000;
+            const int header_size = 0x10;
+
+            int bank15_start = header_size + 15 * bank_size;
+            int bank31_start = header_size + 31 * bank_size;
+
+            Array.Copy(content, bank15_start, content, bank31_start, bank_size);
+        }
+
     }
 }
