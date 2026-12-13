@@ -591,7 +591,7 @@ namespace FaxanaduRando.Randomizer
             code.BCC("@initSuccess");
 
             // init failed
-            code.JMP(ROM.Sprite_Remove);
+            code.JMP("@initFailure");
 
             code.Label("@initCanAcquire");
 
@@ -610,7 +610,7 @@ namespace FaxanaduRando.Randomizer
             // Y contains the result of the acquisition check
             code.CPY_imm(0);
             code.BEQ("@initSuccess");
-            code.JMP(ROM.Sprite_Remove);
+            code.JMP("@initFailure");
 
             code.Label("@initNotOwned");
 
@@ -624,7 +624,7 @@ namespace FaxanaduRando.Randomizer
             code.LDX_abs(RAM.RoomSpriteIndex);
             code.CPY_imm(0);
             code.BEQ("@initSuccess");
-            code.JMP(ROM.Sprite_Remove);
+            code.JMP("@initFailure");
 
             // init ok - start continuous check
             code.Label("@initSuccess");
@@ -633,6 +633,21 @@ namespace FaxanaduRando.Randomizer
             // unconditional visibility
             code.Label("@continuous");
             code.JMP(ROM.Sprite_SetVisible);
+
+            // initialization failed - look up the configured failure action
+            code.Label("@initFailure");
+            code.LDA_abs_x(RAM.SpritesOnScreen);
+            code.JSR(tables.LookupAddr);
+            code.LDA_abs_x(tables.InitFailureAddr);
+
+            // restore current sprite slot
+            code.LDX_abs(RAM.RoomSpriteIndex);
+
+            code.CMP_imm((byte)ItemInitFailure.RemoveAllSprites);
+            code.BEQ("@removeAllSprites");
+            code.JMP(ROM.Sprite_Remove);
+            code.Label("@removeAllSprites");
+            code.JMP(ROM.Sprites_RemoveAll);
 
             allocator.SetAddress(14, address + code.Size());
             code.FlushToContent(content, 14, address);
