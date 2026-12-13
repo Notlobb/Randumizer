@@ -362,6 +362,13 @@ namespace FaxanaduRando.Randomizer
                 phaseIndexTable.Entries[id][0] = ItemAnimationFrame;
                 sizeTable.Entries[id][0] = 0; // hitbox type 0: 15x15 px; though this probably does not matter for items
                 updateHandlerTable.Entries[id] = updateHandler;
+
+                // set a 16x16 interaction box with no offset
+                int boxOffset = Section.GetOffset(14, ROM.SpriteInteractionBoxTable + id * 4);
+                content[boxOffset] = 0;
+                content[boxOffset + 1] = 0;
+                content[boxOffset + 2] = 16;
+                content[boxOffset + 3] = 16;
             }
 
             spriteTypeTable.AddToContent(content);
@@ -567,6 +574,8 @@ namespace FaxanaduRando.Randomizer
             code.JSR(ROM.Sprite_IsBehaviorPendingReady);
             code.BNE("@continuous");
 
+            // INIT CHECK - START
+
             // look up the item's configuration
             code.LDA_abs_x(RAM.SpritesOnScreen);
             code.JSR(tables.LookupAddr);
@@ -630,9 +639,46 @@ namespace FaxanaduRando.Randomizer
             code.Label("@initSuccess");
             code.JSR(ROM.Sprites_MaybeResetPhaseAndEnable);
 
-            // unconditional visibility
+            // CONTINUOUS CHECK - BEGIN
+
+            // look up the reveal condition
             code.Label("@continuous");
+            code.LDA_abs_x(RAM.SpritesOnScreen);
+            code.JSR(tables.LookupAddr);
+            code.LDA_abs_x(tables.RevealConditionAddr);
+
+            // restore current sprite slot
+            code.LDX_abs(RAM.RoomSpriteIndex);
+
+            code.CMP_imm((byte)ItemRevealCondition.NoEnemies);
+            code.BEQ("@noEnemies");
+            code.CMP_imm((byte)ItemRevealCondition.NoBosses);
+            code.BEQ("@noBosses");
+            code.CMP_imm((byte)ItemRevealCondition.NoEnemiesOrBosses);
+            code.BEQ("@noEnemiesOrBosses");
+
+            // default: unconditional visibility
             code.JMP(ROM.Sprite_SetVisible);
+
+            code.Label("@noEnemies");
+            code.JSR(ROM.Sprites_HasAnyEnemyOnScreen);
+            code.BCS("@hide");
+            code.JMP(ROM.Sprite_SetVisible);
+
+            code.Label("@noEnemiesOrBosses");
+            code.JSR(ROM.Sprites_HasAnyEnemyOnScreen);
+            code.BCS("@hide");
+
+            // fall through to the boss check
+            code.Label("@noBosses");
+            code.JSR("HasAnyBoss");
+            code.BCS("@hide");
+            code.JMP(ROM.Sprite_SetVisible);
+
+            code.Label("@hide");
+            code.JMP(ROM.Sprites_HideSprite);
+
+            // INIT FAILED - START
 
             // initialization failed - look up the configured failure action
             code.Label("@initFailure");
@@ -648,6 +694,37 @@ namespace FaxanaduRando.Randomizer
             code.JMP(ROM.Sprite_Remove);
             code.Label("@removeAllSprites");
             code.JMP(ROM.Sprites_RemoveAll);
+
+            // helper to check for any bosses on screen
+            // carry set if any boss is present
+            // restores X to the current sprite slot
+            // basically the same as ROM.Sprites_HasAnyEnemyOnScreen
+            // but for sprite type 7 instead of 0
+            code.Label("HasAnyBoss");
+            code.LDY_imm(7);
+
+            code.Label("@bossLoop");
+            code.LDA_abs_y(RAM.SpritesOnScreen);
+            code.CMP_imm(0xff);
+            code.BEQ("@nextBoss");
+
+            code.TAX();
+            code.LDA_abs_x(ROM.SpriteCategoryTable);
+            code.CMP_imm((byte)SpriteCategory.Boss);
+            code.BEQ("@bossFound");
+
+            code.Label("@nextBoss");
+            code.DEY();
+            code.BPL("@bossLoop");
+
+            code.LDX_abs(RAM.RoomSpriteIndex);
+            code.CLC();
+            code.RTS();
+
+            code.Label("@bossFound");
+            code.LDX_abs(RAM.RoomSpriteIndex);
+            code.SEC();
+            code.RTS();
 
             allocator.SetAddress(14, address + code.Size());
             code.FlushToContent(content, 14, address);

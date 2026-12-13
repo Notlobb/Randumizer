@@ -148,12 +148,14 @@
         public const ushort Sprites_MaybeResetPhaseAndEnable = 0xA51B;
         public const ushort Sprite_Remove = 0xA523;
         public const ushort Screen_Is3Of4Visits = 0xA529;
+        public const ushort Sprites_HasAnyEnemyOnScreen = 0xA53C;
         public const ushort SpriteBehaviorJumpTable = 0xA5E7;
         public const ushort Sprite_IsBehaviorPendingReady = 0xA885;
         public const ushort Sprites_HideSprite = 0xA8BF;
         public const ushort Sprite_SetVisible = 0xA8CE;
         public const ushort SpriteDropValueTable = 0xACED;
         public const ushort SpriteBehaviorScriptTable = 0xAD2D;
+        public const ushort SpriteInteractionBoxTable = 0xB273;
         public const ushort SpriteHitBoxTable = 0xB4DF;
         public const ushort SpriteCategoryTable = 0xB544;
         public const ushort SpriteHPTable = 0xB5A9;
