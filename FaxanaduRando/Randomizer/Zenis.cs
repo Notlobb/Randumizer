@@ -9,9 +9,16 @@ namespace FaxanaduRando.Randomizer
         public const byte FinalDoorRoom = 1;
         public const byte EvilOnesRoom = 0;
 
+        // the ROM, for Update screens: the lair's block properties and doors
+        private readonly byte[] content;
+
         public Zenis(WorldNumber number, byte[] content) : base(number, content)
         {
-            if (ShouldRandomizeScreens())
+            this.content = content;
+
+            // the entrance screen gets boss-locked Wing Boots of its own (not shuffled), for flying through the
+            // lair. with Update screens the lair can be walked through (UpdatedScreens), and the screen keeps no sprites
+            if (ShouldRandomizeScreens() && !GeneralOptions.UpdateScreens)
             {
                 int pointerOffset = Section.GetOffset(11, 0x89CC, 0x8000);
                 content[pointerOffset] = 0xE0;
@@ -41,7 +48,7 @@ namespace FaxanaduRando.Randomizer
 
         public override bool ShouldRandomizeScreens()
         {
-            return Util.AllEndWorldScreensRandomized();
+            return Util.ZenisScreensRandomized();
         }
 
         public override bool CreateSublevels(List<Screen> startScreens, List<Screen> endScreens, List<Screen> candidates, List<Screen> specialScreens, Random random, uint attempts)
@@ -440,6 +447,19 @@ namespace FaxanaduRando.Randomizer
             Screens[19].OpenTilesDown.Add(7);
             Screens[19].OpenTilesDown.Add(8);
             Screens[19].OpenTilesDown.Add(9);
+
+            // with Update screens the lair has its ladders (UpdatedScreens, put in before this), and its screens connect
+            // by what the hero can walk, climb and jump between, worked out from their tiles, instead of by the tiles
+            // above, which assume the Wing Boots: each screen's edges that all reach each other (and its door)
+            if (GeneralOptions.UpdateScreens && ScreenUpdates.Tilemaps != null)
+            {
+                var prg = ScreenTables.Prg(content);
+                for (int s = 1; s < Screens.Count; s++)
+                {
+                    ScreenReach.Connected(ScreenText.Rows(ScreenUpdates.Tilemaps[ScreenTables.AreaEvilOnesLair][s], prg, ScreenTables.AreaEvilOnesLair),
+                        ScreenText.Door(prg, ScreenTables.AreaEvilOnesLair, s)).ApplyTo(Screens[s]);
+                }
+            }
         }
     }
 }

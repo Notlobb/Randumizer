@@ -44,7 +44,10 @@ namespace FaxanaduRando.Randomizer
                      "a8a5263926f2f006a50109208501a5019d0007e8a5009d00072028f268a8"),
             (0xf161, "c8c8e642c640108f688540e643c64130034cf1f068aa201acca9008533852660"),
             (0xf215, "c8c8c6421091e643c64110874c75f101020201a525492085252920d00ae625a525c9209002e63960"),
-            (0xcc1a, "8e0001a90185128a8dffff4a8dffff4a8dffff4a8dffff4a8dffffa512c901f047"),
+            // MMC1_UpdateROMBank. its PRG bank write ($cc21) is checked separately below,
+            // since the SUROM expansion replaces it with a JSR to a block-aware switcher
+            (0xcc1a, "8e0001a9018512"),
+            (0xcc35, "a512c901f047"),
             (0xcc7f, "4c1dccc61260"),
             (0xcf5b, "a9d08522a9068521"),
             (0xcf63, "a61fe420f04aa50a29fba8bd00051006297fc8c8c8c88c0020bd0005297f" +
@@ -67,10 +70,19 @@ namespace FaxanaduRando.Randomizer
                      "a5961869108596a59769008597a5981869108598a59969008599c69bd0b760"),
         };
 
+        // MMC1_UpdateROMBank's PRG bank write, as in the original game, or as the SUROM expansion
+        // (AsmHacks.DynamicHackSuromExpansion) leaves it: JSR to the block-aware switcher, then NOPs
+        private const ushort UpdateROMBank_PrgWrite = 0xcc21;
+        private const string PrgWriteVanilla = "8a8dffff4a8dffff4a8dffff4a8dffff4a8dffff";
+        private const string PrgWriteExpanded = "20????eaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaea";
+
         public static void Install(byte[] content, SramCode sram)
         {
             foreach (var (address, hex) in RequiredCode)
                 RequireCode(content, address, hex);
+
+            if (!MatchesCode(content, UpdateROMBank_PrgWrite, PrgWriteVanilla))
+                RequireCode(content, UpdateROMBank_PrgWrite, PrgWriteExpanded);
 
             // the sprite bank split's selector, comparison and subtraction must agree
             byte split = content[Section.GetOffset(15, ROM.RoomLoad_SpriteBankSplit)];
@@ -254,6 +266,21 @@ namespace FaxanaduRando.Randomizer
             }
 
             return best;
+        }
+
+        private static bool MatchesCode(byte[] content, ushort address, string hex)
+        {
+            int offset = Section.GetOffset(15, address);
+
+            for (int i = 0; i < hex.Length / 2; i++)
+            {
+                string value = hex.Substring(2 * i, 2);
+
+                if (value != "??" && content[offset + i] != Convert.ToByte(value, 16))
+                    return false;
+            }
+
+            return true;
         }
 
         private static void RequireCode(byte[] content, ushort address, string hex)

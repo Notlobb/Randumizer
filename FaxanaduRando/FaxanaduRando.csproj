@@ -47,6 +47,8 @@
     <EmbeddedResource Include="Resources\MusicModules\JessicaRobot\ultima-3-wanderer.json" />
     <EmbeddedResource Include="Resources\MusicModules\JessicaRobot\ys-first-step-towards-wars.json" />
     <EmbeddedResource Include="Resources\MusicModules\JessicaRobot\zelda-2-temple.json" />
+    <!-- Update screens: the edited screens, in Echoes of Eolis tilemap format -->
+    <EmbeddedResource Include="Resources\UpdatedScreens.txt" LogicalName="UpdatedScreens.txt" />
   </ItemGroup>
 
   <ItemGroup>

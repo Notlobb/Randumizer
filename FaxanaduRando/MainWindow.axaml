@@ -123,6 +123,8 @@
 							  ToolTip.Tip="Key-locked doors stay permanently unlocked after being opened once."/>
 					<CheckBox Name="smoothRoomCheckBox" Grid.Column="6" Grid.Row="7" Content="Less slowdown" Margin="0,1"
 							  ToolTip.Tip="Faster sprite, graphics and message box code in SRAM, for less slowdown. Gameplay is unchanged."/>
+					<CheckBox Name="updateScreensCheckBox" Grid.Column="6" Grid.Row="8" Content="Update screens" Margin="0,1"
+							  ToolTip.Tip="Update screens, for example some ladders will be added for the screen shuffle."/>
 
 					<!-- Combobox settings -->
 					<TextBlock Grid.Column="3" Grid.Row="12" Text="Hints:" VerticalAlignment="Center" Margin="0,4,8,1"/>
@@ -284,7 +286,7 @@
 					<CheckBox Name="randomizePalettesCheckbox" Grid.Column="0" Grid.Row="0" Content="Randomize palettes" Margin="0,1"
                               ToolTip.Tip="Randomizes which palettes are used."/>
 					<CheckBox Name="randomizeEnemyPalettesCheckbox" Grid.Column="0" Grid.Row="1" Content="Randomize enemy palettes" Margin="0,1"
-                              ToolTip.Tip="Randomizes the colors of enemies are drawn with outside. The townspeople and some items drawn with the same palettes change too."/>
+                              ToolTip.Tip="Randomizes the colors enemies and NPCs are drawn with, outside and inside buildings. Each palette's hues are turned by a random amount, so light and dark parts stay light and dark. Enemies that share a palette still share their colors, and some items drawn with the same palettes change too."/>
 					<CheckBox Name="randomizeSoundEffectsCheckbox" Grid.Column="0" Grid.Row="2" Content="Randomize sound effects" Margin="0,1"
                               ToolTip.Tip="Randomizes the different sound effects."/>
 					<CheckBox Name="addSuffixCheckbox" Grid.Column="0" Grid.Row="3" Content="Append suffix" Margin="0,1"

@@ -45,13 +45,41 @@ namespace FaxanaduRando.Randomizer
 #endif
 
             byte[] content = (byte[])inputFileContents.Clone();
+
+            // the output is a 512 KB (SUROM) ROM: expanded first, before any other patch. bank 15 is
+            // copied to bank 31 at the end (AsmHacks.DuplicateStaticBank), once all patches are in
+            alloc.SetAddress(15, AsmHacks.DynamicHackSuromExpansion(ref content, alloc.GetAddress(15)));
+            for (int bank = 16; bank <= 30; bank++)
+            {
+                alloc.AddBank(bank, 0x8000);
+            }
+
             AddMiscHacks(content, random, alloc);
 
             var levels = GetLevels(content, random);
             uint screenAttempts = 0;
             var attemptDictionary = new Dictionary<WorldNumber, uint>();
+            var screenSpoilers = new List<string>();
+            ScreenUpdates.Tilemaps = null;
             if (GeneralOptions.RandomizeScreens != GeneralOptions.ScreenRandomization.Unchanged)
             {
+                // Update screens: the edited screens of the worlds being connected anew go in before the screen
+                // shuffle, which connects the Evil One's lair by what can be walked, climbed and jumped in them
+                if (GeneralOptions.UpdateScreens)
+                {
+                    var updated = new List<int>();
+                    if (Util.AllCoreWorldScreensRandomized())
+                    {
+                        updated.AddRange(new[] { ScreenTables.AreaTrunk, ScreenTables.AreaMist, ScreenTables.AreaBranch, ScreenTables.AreaDartmoor });
+                    }
+                    if (Util.ZenisScreensRandomized())
+                    {
+                        updated.Add(ScreenTables.AreaEvilOnesLair);
+                    }
+                    ScreenUpdates.Tilemaps = new ScreenTilemaps(content);
+                    screenSpoilers.AddRange(UpdatedScreens.Apply(ScreenUpdates.Tilemaps, updated));
+                }
+
                 foreach (var level in levels)
                 {
                     uint localAttempts = screenAttempts;
@@ -286,6 +314,14 @@ namespace FaxanaduRando.Randomizer
                 level.AddToContent(content);
             }
 
+            // Update screens: with the screen links and sprites final, the ladders, floors and edges the screen
+            // shuffle leaves leading nowhere are filled in, and every screen is written to the ROM
+            if (ScreenUpdates.Tilemaps != null)
+            {
+                screenSpoilers.AddRange(ScreenUpdates.Apply(content, inputFileContents, ScreenUpdates.Tilemaps));
+                ScreenUpdates.Tilemaps = null;
+            }
+
             spriteBehaviourTable.AddToContent(content);
             enemyHPTable.AddToContent(content);
             enemyDamageTable.AddToContent(content);
@@ -356,6 +392,7 @@ namespace FaxanaduRando.Randomizer
                 if (bees.Count > 0)
                     spoilers.Add($"Drawn as bees: {string.Join(", ", bees)}");
 #if DEBUG
+                spoilers.AddRange(screenSpoilers);
                 spoilers.Add($"Randomization attempts: {attempts}");
                 spoilers.Add($"Screen randomization attempts: {screenAttempts}");
                 foreach (var key in attemptDictionary.Keys)
@@ -443,6 +480,9 @@ namespace FaxanaduRando.Randomizer
                 }
 #endif
             }
+
+            // the finished bank 15 is copied to bank 31, the fixed bank of the second 256 KB block
+            AsmHacks.DuplicateStaticBank(content);
 
             return new RandomizationResult(content, spoilers, suffix);
         }
