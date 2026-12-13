@@ -344,7 +344,7 @@ namespace FaxanaduRando.Randomizer
 
             var titleText = Text.GetAllTitleText(content, Section.GetOffset(12, ROM.StringTitleScreenCopyright),
                                                  Section.GetOffset(12, ROM.StringTitleLicensedTerminator));
-            Text.AddTitleText(0, "RANDUMIZER V29B5", titleText);
+            Text.AddTitleText(0, "RANDUMIZER V29B6", titleText);
             var hash = Util.Fnv1aHash(flags).ToString("X8");
 
             Text.AddTitleText(1, $"FLAG HASH {hash}", titleText);
@@ -386,7 +386,7 @@ namespace FaxanaduRando.Randomizer
             var spoilers = new List<string>();
             if (GeneralOptions.GenerateSpoilerLog)
             {
-                spoilers.Add("Randumizer v0.29 beta 5");
+                spoilers.Add("Randumizer v0.29 beta 6");
                 spoilers.Add($"Seed {seed}");
                 spoilers.Add($"Flags {flags}");
                 if (bees.Count > 0)
