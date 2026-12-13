@@ -39,9 +39,14 @@ namespace FaxanaduRando.Randomizer
 
             if (ShouldRandomizeScreens())
             {
-                Screens[FraternalScreen].Sprites[1].ShouldBeShuffled = false;
-                Screens[FraternalScreen].Sprites[1].Id = Sprite.SpriteId.WingbootsBossLocked;
-                Screens[FraternalScreen].Sprites[1].SetY(11);
+                // boss-locked Wing Boots on the ledge by Castle Fraternal's door, to get back up from it. with
+                // Update screens the screen's enemy stays: its ladder (UpdatedScreens) takes the hero back up
+                if (!GeneralOptions.UpdateScreens)
+                {
+                    Screens[FraternalScreen].Sprites[1].ShouldBeShuffled = false;
+                    Screens[FraternalScreen].Sprites[1].Id = Sprite.SpriteId.WingbootsBossLocked;
+                    Screens[FraternalScreen].Sprites[1].SetY(11);
+                }
 
                 int pointerOffset = Section.GetOffset(11, 0x88CE, 0x8000);
                 content[pointerOffset] = 0xF0;
@@ -51,16 +56,31 @@ namespace FaxanaduRando.Randomizer
                 item.Id = Sprite.SpriteId.Wingboots;
                 item.SetX(14);
                 item.SetY(3);
-                var item2 = new Sprite(content, newOffset + 2);
-                item2.Id = Sprite.SpriteId.WingbootsBossLocked;
-                item2.SetX(13);
-                item2.SetY(4);
-                item2.ShouldBeShuffled = false;
-                var boss = new Sprite(content, newOffset + 4);
-                boss.Id = Sprite.SpriteId.KingGrieve;
-                boss.SetX(7);
-                boss.SetY(7);
-                Screens[SecondGrieveScreen].Sprites = new List<Sprite> { item, item2, boss };
+                if (GeneralOptions.UpdateScreens)
+                {
+                    // the second King Grieve's screen keeps only its item and the boss:
+                    // no extra Wing Boots. its ladder up the left edge (UpdatedScreens) climbs to the top
+                    var boss = new Sprite(content, newOffset + 2);
+                    boss.Id = Sprite.SpriteId.KingGrieve;
+                    boss.SetX(7);
+                    boss.SetY(7);
+                    content[newOffset + 4] = 0xFF; // end of the list
+                    content[newOffset + 5] = 0xFF; // no extra info
+                    Screens[SecondGrieveScreen].Sprites = new List<Sprite> { item, boss };
+                }
+                else
+                {
+                    var item2 = new Sprite(content, newOffset + 2);
+                    item2.Id = Sprite.SpriteId.WingbootsBossLocked;
+                    item2.SetX(13);
+                    item2.SetY(4);
+                    item2.ShouldBeShuffled = false;
+                    var boss = new Sprite(content, newOffset + 4);
+                    boss.Id = Sprite.SpriteId.KingGrieve;
+                    boss.SetX(7);
+                    boss.SetY(7);
+                    Screens[SecondGrieveScreen].Sprites = new List<Sprite> { item, item2, boss };
+                }
             }
         }
 

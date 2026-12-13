@@ -167,15 +167,19 @@ namespace FaxanaduRando.Randomizer
         // townspeople and some items are drawn with the same sub-palettes, so their colors change too
         public static void RandomizeEnemyPalettes(byte[] content, Random random)
         {
-            int palette = Section.GetOffset(11, ROM.PaletteSpritesOutside);
-            for (int subPalette = 2; subPalette < 4; subPalette++)
+            // outside first, then inside buildings (the sprite palette for the NPCs there), each with its own turns
+            foreach (ushort table in new[] { ROM.PaletteSpritesOutside, ROM.PaletteSpritesInside })
             {
-                int turn = random.Next(1, 12);
-                // the first color of each sub-palette is transparent
-                for (int i = 1; i < 4; i++)
+                int palette = Section.GetOffset(11, table);
+                for (int subPalette = 2; subPalette < 4; subPalette++)
                 {
-                    int offset = palette + subPalette * 4 + i;
-                    content[offset] = TurnHue(content[offset], turn);
+                    int turn = random.Next(1, 12);
+                    // the first color of each sub-palette is transparent
+                    for (int i = 1; i < 4; i++)
+                    {
+                        int offset = palette + subPalette * 4 + i;
+                        content[offset] = TurnHue(content[offset], turn);
+                    }
                 }
             }
         }

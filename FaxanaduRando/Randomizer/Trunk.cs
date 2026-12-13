@@ -178,6 +178,14 @@ namespace FaxanaduRando.Randomizer
             candidates.Add(Screens[46]);
             candidates.Add(Screens[49]);
             candidates.Add(Screens[59]);
+            // with Update screens, the Tower of Trunk's screen 16 too (never placed otherwise): its ladder down in
+            // column 2 meets the Tower of Fortress entrance's ladder up (UpdatedScreens)
+            // 57 also gets updated with a new ladder down
+            if (GeneralOptions.UpdateScreens)
+            {
+                candidates.Add(Screens[16]);
+                candidates.Add(Screens[57]);
+            }
 
             Util.ShuffleList(candidates, 0, candidates.Count - 1, random);
             return candidates;
@@ -332,7 +340,8 @@ namespace FaxanaduRando.Randomizer
                 return result;
             }
 
-            if (candidates.Count > 10)
+            // one more spare screen allowed with Update screens, for the Tower of Trunk's screen 16
+            if (candidates.Count > 10 + (GeneralOptions.UpdateScreens ? 1 : 0))
             {
                 return false;
             }
@@ -718,6 +727,14 @@ namespace FaxanaduRando.Randomizer
             Screens[45].OpenTilesRight.Add(9);
             Screens[45].OpenTilesRight.Add(10);
             Screens[45].OpenTilesDown.Add(2);
+            // with Update screens the entrance and the Wing Boots' screen have ladders from the floor to their item
+            if (GeneralOptions.UpdateScreens)
+            {
+                Screens[TowerOfFortressEntranceScreen].Directions.Add(Direction.Up);
+                Screens[TowerOfFortressEntranceScreen].OpenTilesUp.Add(2);
+                Screens[45].Directions.Add(Direction.Up);
+                Screens[45].OpenTilesUp.Add(1);
+            }
             Screens[46].Directions.Add(Direction.Left);
             Screens[46].Directions.Add(Direction.Right);
             Screens[46].OpenTilesLeft.Add(7);
@@ -802,6 +819,9 @@ namespace FaxanaduRando.Randomizer
             Screens[57].OpenTilesRight.Add(8);
             Screens[57].OpenTilesRight.Add(9);
             Screens[57].OpenTilesRight.Add(10);
+            Screens[57].OpenTilesDown.Add(1);
+            Screens[57].Directions.Add(Direction.Down);
+            Screens[57].Directions.Add(Direction.Right);
             Screens[58].Directions.Add(Direction.Left);
             Screens[58].Directions.Add(Direction.Right);
             Screens[58].OpenTilesLeft.Add(7);

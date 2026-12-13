@@ -37,12 +37,20 @@ namespace FaxanaduRando.Randomizer
         public static bool AllCoreWorldScreensRandomized()
         {
             return GeneralOptions.RandomizeScreens == GeneralOptions.ScreenRandomization.AllWorlds ||
-                   GeneralOptions.RandomizeScreens == GeneralOptions.ScreenRandomization.AllWorldExceptEolisAndZenis;
+                   GeneralOptions.RandomizeScreens == GeneralOptions.ScreenRandomization.AllWorldsExceptEolis;
         }
 
-        public static bool AllEndWorldScreensRandomized()
+        public static bool EolisScreensRandomized()
         {
             return GeneralOptions.RandomizeScreens == GeneralOptions.ScreenRandomization.AllWorlds ||
+                   GeneralOptions.RandomizeScreens == GeneralOptions.ScreenRandomization.EolisAndZenisOnly;
+        }
+
+        // Zenis (the Evil One's lair) is shuffled with every setting that shuffles screens
+        public static bool ZenisScreensRandomized()
+        {
+            return GeneralOptions.RandomizeScreens == GeneralOptions.ScreenRandomization.AllWorlds ||
+                   GeneralOptions.RandomizeScreens == GeneralOptions.ScreenRandomization.AllWorldsExceptEolis ||
                    GeneralOptions.RandomizeScreens == GeneralOptions.ScreenRandomization.EolisAndZenisOnly;
         }
 

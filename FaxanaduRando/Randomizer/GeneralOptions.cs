@@ -32,7 +32,7 @@ namespace FaxanaduRando.Randomizer
         public enum ScreenRandomization
         {
             AllWorlds,
-            AllWorldExceptEolisAndZenis,
+            AllWorldsExceptEolis,
             EolisAndZenisOnly,
             Unchanged,
         };
@@ -104,6 +104,11 @@ namespace FaxanaduRando.Randomizer
         [Flag(36)]
         public static bool SmoothRoom { get; set; } = false;
 
+        // the edited screens (UpdatedScreens), and the ladders, floors and edges the screen shuffle leaves
+        // leading nowhere filled in (ScreenUpdates). only does anything when screens are shuffled
+        [Flag(37)]
+        public static bool UpdateScreens { get; set; } = false;
+
         [Flag(FlagsCodec.NonBoolFlagBase + 33)]
         public static Hints HintSetting { get; set; } = Hints.Strong;
 
@@ -173,7 +178,7 @@ namespace FaxanaduRando.Randomizer
         public ScreenRandomizationSettings()
         {
             Add("Randomize for all worlds");
-            Add("Randomize for all worlds except Eolis and Zenis");
+            Add("Randomize for all worlds except Eolis");
             Add("Randomize for Eolis and Zenis only");
             Add("Unchanged");
         }
