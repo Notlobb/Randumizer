@@ -62,8 +62,12 @@
 
     internal static class ROM
     {
+        // bank 6 vanilla data addresses
+        public const ushort Bank6FreeSpaceStart = 0xBE32;
+
         // bank 7 vanilla data addresses
         public const ushort SpriteAppearancesPointer = 0x8006;
+        public const ushort Bank7FreeSpaceStart = 0xB563;
 
         // bank 8 vanilla data addresses
         public const ushort TilesCommonStartRef = 0x8008;
@@ -152,6 +156,7 @@
         public const ushort SpriteImageBanks = 0xC259;
 
         // bank 15 vanilla code addresses (hook sites and callable routines)
+        public const ushort SpriteChrBankSplit = 0xC282;
         public const ushort RoomLoad_JSR_SpriteUpload = 0xC2A6;
         public const ushort GameLoop_CheckUseCurrentItem_BNE_Return = 0xC47C;
         public const ushort GameLoop_CheckUseCurrentItem_LDA_SelectedItem = 0xC48B;

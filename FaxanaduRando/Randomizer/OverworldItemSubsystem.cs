@@ -1,0 +1,358 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace FaxanaduRando.Randomizer
+{
+
+    public enum ItemIcons : byte
+    {
+        HandDagger = 0,
+        LongSword = 1,
+        GiantBlade = 2,
+        DragonSlayer = 3,
+        LeatherArmor = 4,
+        StuddedMail = 5,
+        FullPlate = 6,
+        BattleSuit = 7,
+        SmallShield = 8,
+        LargeShield = 9,
+        MagicShield = 10,
+        BattleHelmet = 11,
+        MagicDeluge = 12,
+        MagicThunder = 13,
+        MagicFire = 14,
+        MagicDeath = 15,
+        MagicTilte = 16,
+        RingOfElf = 17,
+        RingOfRuby = 18,
+        RingOfDworf = 19,
+        DemonsRing = 20,
+        KeyA = 21,
+        KeyK = 22,
+        KeyQ = 23,
+        KeyJ = 24,
+        KeyJo = 25,
+        Mattock = 26,
+        MagicalRod = 27,
+        Crystal = 28,
+        Lamp = 29,
+        HourGlass = 30,
+        Book = 31,
+        WingBoots = 32,
+        RedPotion = 33,
+        BlackPotion = 34,
+        Elixir = 35,
+        Pendant = 36,
+        BlackOnyx = 37,
+        FireCrystal = 38
+    }
+
+    public enum ItemId : byte
+    {
+        HandDagger = 0x00,
+        LongSword = 0x01,
+        GiantBlade = 0x02,
+        DragonSlayer = 0x03,
+
+        LeatherArmor = 0x20,
+        StuddedMail = 0x21,
+        FullPlate = 0x22,
+        BattleSuit = 0x23,
+
+        SmallShield = 0x40,
+        LargeShield = 0x41,
+        MagicShield = 0x42,
+        BattleHelmet = 0x43,
+
+        MagicDeluge = 0x60,
+        MagicThunder = 0x61,
+        MagicFire = 0x62,
+        MagicDeath = 0x63,
+        MagicTilte = 0x64,
+
+        RingOfElf = 0x80,
+        RingOfRuby = 0x81,
+        RingOfDworf = 0x82,
+        DemonsRing = 0x83,
+        KeyA = 0x84,
+        KeyK = 0x85,
+        KeyQ = 0x86,
+        KeyJ = 0x87,
+        KeyJo = 0x88,
+        Mattock = 0x89,
+        MagicalRod = 0x8a,
+        Crystal = 0x8b,
+        Lamp = 0x8c,
+        HourGlass = 0x8d,
+        Book = 0x8e,
+        WingBoots = 0x8f,
+        RedPotion = 0x90,
+        BlackPotion = 0x91,
+        Elixir = 0x92,
+        Pendant = 0x93,
+        BlackOnyx = 0x94,
+        FireCrystal = 0x95
+    }
+
+    public static class OverworldItemSubsystem
+    {
+        private const int SpriteCount = 101;
+        private const int ItemChrBank = 10;
+        private const int ItemAnimationFrame = 16;
+        private const int ItemAnimationSubPalette = 3;
+
+        private const int ChrTileSize = 16;
+        private const int ItemTileCount = 4;
+        private const int ItemChrSize = ChrTileSize * ItemTileCount;
+
+        private static readonly Dictionary<ItemId, ItemIcons> ItemIconMap = new Dictionary<ItemId, ItemIcons>
+        {
+            { ItemId.HandDagger, ItemIcons.HandDagger },
+            { ItemId.LongSword, ItemIcons.LongSword },
+            { ItemId.GiantBlade, ItemIcons.GiantBlade },
+            { ItemId.DragonSlayer, ItemIcons.DragonSlayer },
+
+            { ItemId.LeatherArmor, ItemIcons.LeatherArmor },
+            { ItemId.StuddedMail, ItemIcons.StuddedMail },
+            { ItemId.FullPlate, ItemIcons.FullPlate },
+            { ItemId.BattleSuit, ItemIcons.BattleSuit },
+
+            { ItemId.SmallShield, ItemIcons.SmallShield },
+            { ItemId.LargeShield, ItemIcons.LargeShield },
+            { ItemId.MagicShield, ItemIcons.MagicShield },
+            { ItemId.BattleHelmet, ItemIcons.BattleHelmet },
+
+            { ItemId.MagicDeluge, ItemIcons.MagicDeluge },
+            { ItemId.MagicThunder, ItemIcons.MagicThunder },
+            { ItemId.MagicFire, ItemIcons.MagicFire },
+            { ItemId.MagicDeath, ItemIcons.MagicDeath },
+            { ItemId.MagicTilte, ItemIcons.MagicTilte },
+
+            { ItemId.RingOfElf, ItemIcons.RingOfElf },
+            { ItemId.RingOfRuby, ItemIcons.RingOfRuby },
+            { ItemId.RingOfDworf, ItemIcons.RingOfDworf },
+            { ItemId.DemonsRing, ItemIcons.DemonsRing },
+            { ItemId.KeyA, ItemIcons.KeyA },
+            { ItemId.KeyK, ItemIcons.KeyK },
+            { ItemId.KeyQ, ItemIcons.KeyQ },
+            { ItemId.KeyJ, ItemIcons.KeyJ },
+            { ItemId.KeyJo, ItemIcons.KeyJo },
+            { ItemId.Mattock, ItemIcons.Mattock },
+            { ItemId.MagicalRod, ItemIcons.MagicalRod },
+            { ItemId.Crystal, ItemIcons.Crystal },
+            { ItemId.Lamp, ItemIcons.Lamp },
+            { ItemId.HourGlass, ItemIcons.HourGlass },
+            { ItemId.Book, ItemIcons.Book },
+            { ItemId.WingBoots, ItemIcons.WingBoots },
+            { ItemId.RedPotion, ItemIcons.RedPotion },
+            { ItemId.BlackPotion, ItemIcons.BlackPotion },
+            { ItemId.Elixir, ItemIcons.Elixir },
+            { ItemId.Pendant, ItemIcons.Pendant },
+            { ItemId.BlackOnyx, ItemIcons.BlackOnyx },
+            { ItemId.FireCrystal, ItemIcons.FireCrystal }
+        };
+
+        public static void Apply(byte[] content, BankAddressAllocator allocator,
+            IReadOnlyDictionary<Sprite.SpriteId, ItemId> spriteToItem)
+        {
+            if (spriteToItem.Count == 0)
+                return;
+
+            PatchGraphics(content, allocator, spriteToItem);
+            InstallItemAnimationFrame(content, allocator, ItemAnimationFrame, ItemAnimationSubPalette);
+            PatchSpriteMetadata(content, spriteToItem);
+
+            // cpu_addr = PatchItemPickup(content, cpu_addr, spriteToItem);
+            // cpu_addr = PatchSpriteBehavior(content, cpu_addr, spriteToItem);
+        }
+
+        // given an item, get its four background-chr tiles in order
+        // top left, top right, bottom left, bottom right
+        private static byte[] GetItemChr(byte[] content, ItemId itemId)
+        {
+            var icon = ItemIconMap[itemId];
+
+            int chrOffset = Section.GetOffset(ItemChrBank, ROM.InventoryIconTiles);
+            int tilemapOffset = Section.GetOffset(ItemChrBank, ROM.InventoryIconTileTable) + (int)icon * ItemTileCount;
+
+            byte[] result = new byte[ItemChrSize];
+
+            for (int i = 0; i < ItemTileCount; i++)
+            {
+                int tileIndex = content[tilemapOffset + i];
+
+                Array.Copy(content, chrOffset + tileIndex * ChrTileSize,
+                    result, i * ChrTileSize, ChrTileSize);
+            }
+
+            return result;
+        }
+
+        // takes a sprite ID and updates its sprite chr data
+        // allocates new data if the old chr count < 4 or chr is shared with another sprite
+        private static void PatchGraphics(byte[] content, BankAddressAllocator allocator,
+            IReadOnlyDictionary<Sprite.SpriteId, ItemId> spriteToItem)
+        {
+            int cutoff = GetSpriteChrCutoff(content);
+
+            var tilesTable = new Table(Section.GetOffset(15, ROM.SpritesChrTileCountTable),
+                SpriteCount, 1, content);
+
+            // Count references to each CHR data location before modifying anything.
+            var chrReferences = new Dictionary<int, int>();
+
+            for (int i = 0; i < SpriteCount; i++)
+            {
+                var (bank, pointerOffset) =
+                    GetSpriteChrLocation(content, (Sprite.SpriteId)i, cutoff);
+
+                int bankOffset = Section.GetOffset(bank, 0x8000, 0x8000);
+                int chrOffset = bankOffset + Util.GetPointer(content, pointerOffset);
+
+                chrReferences.TryGetValue(chrOffset, out int count);
+                chrReferences[chrOffset] = count + 1;
+            }
+
+            foreach (var entry in spriteToItem)
+            {
+                int id = (int)entry.Key;
+
+                var (bank, pointerOffset) =
+                    GetSpriteChrLocation(content, entry.Key, cutoff);
+
+                int bankOffset = Section.GetOffset(bank, 0x8000, 0x8000);
+                int chrOffset = bankOffset + Util.GetPointer(content, pointerOffset);
+
+                byte[] chr = GetItemChr(content, entry.Value);
+
+                // allocate new storage if the original CHR data is too small
+                // or shared with another sprite
+                // NOTE: ptrs in bank 6, 7 and 8 are all bank-relative
+                if (tilesTable.Entries[id][0] < ItemTileCount || chrReferences[chrOffset] > 1)
+                {
+                    ushort address = allocator.GetAddress(bank);
+                    allocator.SetAddress(bank, address + ItemChrSize);
+
+                    int relativeAddress = address - 0x8000;
+
+                    chrOffset = bankOffset + relativeAddress;
+
+                    content[pointerOffset] = (byte)(relativeAddress & 0xff);
+                    content[pointerOffset + 1] = (byte)(relativeAddress >> 8);
+                }
+
+                Array.Copy(chr, 0, content, chrOffset, ItemChrSize);
+
+                tilesTable.Entries[id][0] = ItemTileCount;
+            }
+
+            tilesTable.AddToContent(content);
+        }
+
+        // installs a shared animation frame we can use for all items
+        private static void InstallItemAnimationFrame(byte[] content, BankAddressAllocator allocator,
+            int frameIdx, byte sub_palette)
+        {
+            const int bank = 7;
+
+            byte[] frame = {
+                0x11,               // 2x2 tiles
+                0x00,               // X offset
+                0x00,               // Y offset
+                0x08,               // Flip anchor X
+                0x00, sub_palette,  // Top left
+                0x01, sub_palette,  // Top right
+                0x02, sub_palette,  // Bottom left
+                0x03, sub_palette   // Bottom right
+            };
+
+            int bankOffset = Section.GetOffset(bank, 0x8000);
+            int tableOffset = bankOffset + Util.GetPointer(content,
+                Section.GetOffset(bank, ROM.SpriteAppearancesPointer));
+
+            int pointerOffset = tableOffset + frameIdx * 2;
+
+            // allocate space for the new animation frame
+            ushort address = allocator.GetAddress(bank);
+            allocator.SetAddress(bank, address + frame.Length);
+            // make bank-relative
+            int relativeAddress = address - 0x8000;
+
+            // write the animation frame
+            Array.Copy(frame, 0, content, bankOffset + relativeAddress, frame.Length);
+
+            // redirect the bank relative animation frame ptr
+            content[pointerOffset] = (byte)(relativeAddress & 0xff);
+            content[pointerOffset + 1] = (byte)(relativeAddress >> 8);
+        }
+
+        private static void PatchSpriteMetadata(byte[] content,
+            IReadOnlyDictionary<Sprite.SpriteId, ItemId> spriteToItem)
+        {
+            var spriteTypeTable = new Table(Section.GetOffset(14, ROM.SpriteCategoryTable), SpriteCount, 1, content);
+            var phaseIndexTable = new Table(Section.GetOffset(14, ROM.SpriteStartAnimationFrameTable), SpriteCount, 1, content);
+            var sizeTable = new Table(Section.GetOffset(14, ROM.SpriteHitBoxTable), SpriteCount, 1, content);
+            var updateHandlerTable = new Table(Section.GetOffset(14, ROM.SpriteUpdateHandlerTable), SpriteCount, 2, content);
+
+            // use the Glove's single-frame update handler for all our items
+            var updateHandler = updateHandlerTable.Entries[(int)Sprite.SpriteId.Glove];
+
+            foreach (var entry in spriteToItem)
+            {
+                int id = (int)entry.Key;
+
+                spriteTypeTable.Entries[id][0] = 5; // sprite type 5: item
+                phaseIndexTable.Entries[id][0] = ItemAnimationFrame;
+                sizeTable.Entries[id][0] = 0; // hitbox type 0: 15x15 px; though this probably does not matter for items
+                updateHandlerTable.Entries[id] = updateHandler;
+            }
+
+            spriteTypeTable.AddToContent(content);
+            phaseIndexTable.AddToContent(content);
+            sizeTable.AddToContent(content);
+            updateHandlerTable.AddToContent(content);
+        }
+
+        private static ushort PatchItemPickup(byte[] content, ushort cpu_addr,
+            IReadOnlyDictionary<Sprite.SpriteId, ItemId> spriteToItem)
+        {
+            throw new NotImplementedException();
+        }
+
+        private static ushort PatchSpriteBehavior(byte[] content, ushort cpu_addr,
+            IReadOnlyDictionary<Sprite.SpriteId, ItemId> spriteToItem)
+        {
+            throw new NotImplementedException();
+        }
+
+        // get the bank and ROM offset of the chr data ptr for a given sprite ID
+        private static (int Bank, int PointerOffset) GetSpriteChrLocation(byte[] content,
+            Sprite.SpriteId spriteId, int cutoff)
+        {
+            int id = (int)spriteId;
+            int bank = id < cutoff ? 6 : 7;
+            int index = id < cutoff ? id : id - cutoff;
+
+            int bankOffset = Section.GetOffset(bank, 0x8000);
+            int tableOffset = bankOffset + Util.GetPointer(content, bankOffset);
+
+            return (bank, tableOffset + index * 2);
+        }
+
+        // sprite chr are split between banks 6 and 7, depending on a sprite index cutoff
+        // there are 3 references to the cutoff, which all must agree
+        private static int GetSpriteChrCutoff(byte[] content)
+        {
+            int cutoff = content[Section.GetOffset(15, ROM.SpriteChrBankSplit)];
+
+            if (cutoff != content[Section.GetOffset(15, ROM.SpriteUpload_SpriteBankSplit)] ||
+                cutoff != content[Section.GetOffset(15, ROM.SpriteUpload_SpriteBankSubtract)])
+            {
+                throw new InvalidOperationException("Sprite CHR cutoff values disagree");
+            }
+
+            return cutoff;
+        }
+    }
+
+}

@@ -27,6 +27,8 @@ namespace FaxanaduRando.Randomizer
 
             BankAddressAllocator alloc = new BankAddressAllocator();
             alloc.AddBank(9, 0x8000);
+            alloc.AddBank(6, ROM.Bank6FreeSpaceStart);
+            alloc.AddBank(7, ROM.Bank7FreeSpaceStart);
             alloc.AddBank(12, ROM.HackBank12Start);
             alloc.AddBank(14, ROM.HackBank14Start);
             alloc.AddBank(15, ROM.HackBank15Start, ROM.HackBank15End);
