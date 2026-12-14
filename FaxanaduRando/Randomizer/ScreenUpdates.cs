@@ -9,11 +9,11 @@ using System.Linq;
 // The top and bottom, as the left and right edges, are filled only where no screen is linked there
 // (and one was in the original game); an edge that is linked stays as it is.
 //
-// A ladder that runs off the top or bottom of a screen with no screen there is filled with solid
-// blocks, from the edge in to the last place the ladder is still of use: where the hero can step off
-// it onto a ledge, a door, an item or another ladder, its foot on the floor, or an edge it does lead
-// on from, with the hero's height of ladder kept above that place. A ladder that is of no use at all
-// is filled whole, with any ladder blocks joined to it (ladders that branch or run sideways).
+// A ladder that runs off the top or bottom of a screen with no screen there has its one block at the
+// edge filled with a solid block, so it no longer leads off the screen; the rest of the ladder stays.
+// The edge block stays a ladder where the hero still needs it: where he can step off the ladder there
+// (onto a ledge, a door, an item or another ladder, or his foot on the floor), or, going up, where his
+// head is in it when he steps off the ladder a row below.
 //
 // Open space in the bottom row with no screen below becomes floor, where the hero still has his
 // height of room above it and no sprite is there or just above it.
@@ -219,9 +219,10 @@ namespace FaxanaduRando.Randomizer
                         var edgeColumns = group.Where(c => c / Columns == edge && Fillable(s, c % Columns, up)).Select(c => c % Columns).ToList();
                         // a way off: a place to get off, or an edge of the screen the ladders do lead on from
                         bool Leads(int c) => (c / Columns == 0 && !Dead(s, true)) || (c / Columns == Rows - 1 && !Dead(s, false));
+                        // only the ladder's block at the edge is filled, never more of it
                         if (!group.Any(c => Off(c % Columns, c / Columns) || Leads(c)))
                         {
-                            cells.UnionWith(group);
+                            cells.UnionWith(edgeColumns.Select(c => edge * Columns + c));
                             changes.AddRange(edgeColumns.Select(c => new LadderFill(area, s, c, up)));
                             continue;
                         }
@@ -247,14 +248,15 @@ namespace FaxanaduRando.Randomizer
                             // the first way off from the edge
                             int exit = Enumerable.Range(0, path.Count).Where(i => Off(path[i].X, path[i].R) || branch[i] ||
                                 Leads(path[i].R * Columns + path[i].X)).DefaultIfEmpty(-1).First();
-                            // the path is filled up to the way off. going up the hero's head is a row above their
-                            // feet there, so that block stays; going down nothing is in the way
+                            // the path up to the way off is of no use. going up the hero's head is a row above their
+                            // feet there, so that block stays; going down nothing is in the way. of that, only the
+                            // edge block is filled (below)
                             var fill = exit < 0 ? path : path.Take(exit).Where(p => !up || p != (path[exit].X, path[exit].R - 1)).ToList();
                             // beside a twin that does lead on, the ladder is filled as far as the twin runs beside it:
                             // the twin is the way on
                             int alongside = new[] { column - 1, column + 1 }.Where(n => IsLadder(n, edge) && !Dead(s, up))
                                 .Select(n => path.TakeWhile(p => p.X == column && IsLadder(n, p.R)).Count()).DefaultIfEmpty(0).Max();
-                            fill = fill.Union(path.Take(alongside)).ToList();
+                            fill = fill.Union(path.Take(alongside)).Where(p => p == (column, edge)).ToList();
                             if (fill.Count == 0) continue;
                             foreach (var (fx, fr) in fill) cells.Add(fr * Columns + fx);
                             changes.Add(new LadderFill(area, s, column, up));
