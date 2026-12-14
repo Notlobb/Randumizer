@@ -36,6 +36,7 @@
         public const ushort EquippedWeapon = 0x03BD;
         public const ushort EquippedShield = 0x03BF;
         public const ushort SelectedItem = 0x03C1;
+        public const ushort InventoryCounts = 0x03C2;
         public const ushort World_DefaultMusic = 0x03D1;
         public const ushort DurationOintment = 0x0427;
         public const ushort CurrentDoor_KeyRequirement = 0x042b;
@@ -62,8 +63,12 @@
 
     internal static class ROM
     {
+        // bank 6 vanilla data addresses
+        public const ushort Bank6FreeSpaceStart = 0xBE32;
+
         // bank 7 vanilla data addresses
         public const ushort SpriteAppearancesPointer = 0x8006;
+        public const ushort Bank7FreeSpaceStart = 0xB563;
 
         // bank 8 vanilla data addresses
         public const ushort TilesCommonStartRef = 0x8008;
@@ -83,6 +88,10 @@
         public const ushort Scripts_InvokeNextAction = 0x826E;
         public const ushort ScriptActionShowMessage_JSR_MsgLoad = 0x82DC;
         public const ushort ScriptActionSetSpawnPoint_CMP_Current = 0x8394;
+        public const ushort Shop_CheckItemOwnership = 0x8488;
+        public const ushort InventoryCapacities = 0x847D;
+        public const ushort Item_SpecialIdTable = 0x9ADD;
+        public const ushort AddToInventory = 0x9AF7;
         public const ushort ShowSellMenu_LDX_StringCount = 0x8696;
         public const ushort ShowSellMenu_STA_CostHi = 0x86A9;
         public const ushort ShowSellMenu_JSR_FindSellMenuEntry = 0x8691;
@@ -90,6 +99,7 @@
         public const ushort FindSellMenuEntry_TAX = 0x8716;
         public const ushort ScriptActionShowMantra = 0x8737;
         public const ushort PlayerMenu_HandleInventoryMenuInput_CMP_WorldNo = 0x8B87;
+        public const ushort Player_LacksItem = 0x8CF7;
         public const ushort MantraLoad = 0x95E9;
         public const ushort StringTitleScreenCopyright = 0x9DCC;
         public const ushort StringTitleLicensedTerminator = 0x9E0D;
@@ -117,6 +127,9 @@
         public const ushort Player_HandleHitByMagic_LSR_A = 0x87E8;
         public const ushort PendantCheckOffset = 0x8879;
         public const ushort GloveAddStrengthTable = 0x88C7;
+        public const ushort Player_HandleTouchItem = 0x88FB;
+        public const ushort Player_HandleTouchItem_ClearSprite = 0x8901;
+        public const ushort SpriteCollisionHandlerJumpTable = 0x8958;
         public const ushort ArmorDefMultTable = 0x8AD8;
         public const ushort Sprite_CheckHitByCastMagic_LDA_HitWidth = 0x8AFF;
         public const ushort Sprite_CheckHitByCastMagic_STA_Temp01 = 0x8B02;
@@ -134,9 +147,17 @@
         public const ushort SpriteBehavior_Pendant_CheckForBosses = 0xA474;
         public const ushort SpriteBehavior_WingBootsDroppedByZorugeriru_LDA_QuestFlags = 0xA418;
         public const ushort ItemWingBootsRandom_JMP_Sprites_Remove = 0xA506;
+        public const ushort Sprites_MaybeResetPhaseAndEnable = 0xA51B;
         public const ushort Sprite_Remove = 0xA523;
+        public const ushort Screen_Is3Of4Visits = 0xA529;
+        public const ushort Sprites_HasAnyEnemyOnScreen = 0xA53C;
+        public const ushort SpriteBehaviorJumpTable = 0xA5E7;
+        public const ushort Sprite_IsBehaviorPendingReady = 0xA885;
+        public const ushort Sprites_HideSprite = 0xA8BF;
+        public const ushort Sprite_SetVisible = 0xA8CE;
         public const ushort SpriteDropValueTable = 0xACED;
         public const ushort SpriteBehaviorScriptTable = 0xAD2D;
+        public const ushort SpriteInteractionBoxTable = 0xB273;
         public const ushort SpriteHitBoxTable = 0xB4DF;
         public const ushort SpriteCategoryTable = 0xB544;
         public const ushort SpriteHPTable = 0xB5A9;
@@ -154,6 +175,7 @@
         public const ushort SpriteImageBanks = 0xC259;
 
         // bank 15 vanilla code addresses (hook sites and callable routines)
+        public const ushort SpriteChrBankSplit = 0xC282;
         public const ushort RoomLoad_JSR_SpriteUpload = 0xC2A6;
         public const ushort GameLoop_CheckUseCurrentItem_BNE_Return = 0xC47C;
         public const ushort GameLoop_CheckUseCurrentItem_LDA_SelectedItem = 0xC48B;
@@ -165,7 +187,7 @@
         public const ushort Player_UseMattock_LDA_MetatileID = 0xC637;
         public const ushort Player_PickUp = 0xC764;
         public const ushort Player_PickUp_CheckMagicalRod = 0xC768;
-        public const ushort Player_PickUp_checkGlove1 = 0xC7A5;
+        public const ushort Player_PickUp_checkGlove2 = 0xC7A5;
         public const ushort Player_PickUpGlove_DurationValue = 0xC7DD;
         public const ushort Player_PickUpPoison_DamageSoundIndex = 0xC845;
         public const ushort Player_PickUpItem = 0xC8CD;
@@ -280,6 +302,7 @@
         public const ushort TextBox_DisplayMessage = 0xf4a2;
         public const ushort TextBox_DisplayMessage_BEQ_TextBox_ShowMessage = 0xf4a5;
         public const ushort TextBox_ShowMessage_RTS = 0xf557;
+        public const ushort Item_DecodeCategory = 0xF785;
         public const ushort MMC1_LoadBankAndJump = 0xf859;
         public const ushort PPU_WriteTilesFromCHRRAM = 0xF89E;
         public const ushort MantraMusicIndex = 0xfc81;
