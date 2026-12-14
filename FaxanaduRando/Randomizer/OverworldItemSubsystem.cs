@@ -151,7 +151,8 @@ namespace FaxanaduRando.Randomizer
         private const int SpriteCount = 101;
         private const int ItemChrBank = 10;
         private const int ItemAnimationFrame = 16;
-        private const int ItemAnimationSubPalette = 3;
+        // sprite sub-pal 0 is closest to bg-pal used to draw the icons (in vanilla at least)
+        private const int ItemAnimationSubPalette = 0;
         private const byte PickupSoundIndex = 8;
         private const byte ErrorSoundIndex = 13;
         private const ushort SpriteBehaviorOverrideIndex = 5;
@@ -230,12 +231,13 @@ namespace FaxanaduRando.Randomizer
         };
 
         public static void Apply(byte[] content, BankAddressAllocator allocator,
-            IReadOnlyDictionary<Sprite.SpriteId, OverworldItem> spriteToItem)
+            IReadOnlyDictionary<Sprite.SpriteId, OverworldItem> spriteToItem,
+            bool swapPaletteIndices = false)
         {
             if (spriteToItem.Count == 0)
                 return;
 
-            PatchGraphics(content, allocator, spriteToItem);
+            PatchGraphics(content, allocator, spriteToItem, swapPaletteIndices);
             InstallItemAnimationFrame(content, allocator, ItemAnimationFrame, ItemAnimationSubPalette);
             PatchSpriteMetadata(content, spriteToItem);
 
@@ -270,15 +272,17 @@ namespace FaxanaduRando.Randomizer
 
         // takes a sprite ID and updates its sprite chr data
         // allocates new data if the old chr count < 4 or chr is shared with another sprite
+        // swapPaletteIndices exchanges pixel color indices 1 and 2 (which MIGHT look better)
         private static void PatchGraphics(byte[] content, BankAddressAllocator allocator,
-            IReadOnlyDictionary<Sprite.SpriteId, OverworldItem> spriteToItem)
+            IReadOnlyDictionary<Sprite.SpriteId, OverworldItem> spriteToItem,
+            bool swapPaletteIndices)
         {
             int cutoff = GetSpriteChrCutoff(content);
 
             var tilesTable = new Table(Section.GetOffset(15, ROM.SpritesChrTileCountTable),
                 SpriteCount, 1, content);
 
-            // Count references to each CHR data location before modifying anything.
+            // count references to each chr data location before modifying anything.
             var chrReferences = new Dictionary<int, int>();
 
             for (int i = 0; i < SpriteCount; i++)
@@ -291,6 +295,45 @@ namespace FaxanaduRando.Randomizer
 
                 chrReferences.TryGetValue(chrOffset, out int count);
                 chrReferences[chrOffset] = count + 1;
+            }
+
+            // collect surplus chr storage from sprites whose graphics
+            // will be replaced and whose CHR data is not shared
+            var freeChrSlots = new Dictionary<int, Queue<int>>();
+
+            foreach (var entry in spriteToItem)
+            {
+                if (HasVanillaItemGraphics(entry.Key, entry.Value.Item))
+                    continue;
+
+                int tileCount = tilesTable.Entries[(int)entry.Key][0];
+
+                if (tileCount < 2 * ItemTileCount)
+                    continue;
+
+                var (bank, pointerOffset) = GetSpriteChrLocation(content, entry.Key, cutoff);
+
+                // calc bank-relative offsets
+                int bankOffset = Section.GetOffset(bank, 0x8000, 0x8000);
+                int relativeAddress = Util.GetPointer(content, pointerOffset);
+                int chrOffset = bankOffset + relativeAddress;
+
+                if (chrReferences[chrOffset] > 1)
+                    continue;
+
+                if (!freeChrSlots.TryGetValue(bank, out var slots))
+                {
+                    slots = new Queue<int>();
+                    freeChrSlots.Add(bank, slots);
+                }
+
+                // reserve the first four tiles for the original sprite
+                for (int tile = ItemTileCount;
+                    tile + ItemTileCount <= tileCount;
+                    tile += ItemTileCount)
+                {
+                    slots.Enqueue(relativeAddress + tile * 16);
+                }
             }
 
             foreach (var entry in spriteToItem)
@@ -308,15 +351,35 @@ namespace FaxanaduRando.Randomizer
 
                 byte[] chr = GetItemChr(content, entry.Value.Item);
 
-                // allocate new storage if the original CHR data is too small
-                // or shared with another sprite
-                // NOTE: ptrs in bank 6, 7 and 8 are all bank-relative
+                // optional: swap palette indices 1 and 2 by exchanging the chr bitplanes
+                if (swapPaletteIndices)
+                {
+                    for (int tile = 0; tile < ItemChrSize; tile += 16)
+                    {
+                        for (int i = 0; i < 8; i++)
+                            (chr[tile + i], chr[tile + i + 8]) =
+                                (chr[tile + i + 8], chr[tile + i]);
+                    }
+                }
+
+                // allocate new storage if the original CHR data is too small or shared with another sprite
+                // NOTE: ptrs in bank 6, 7 and 8 are all bank relative
                 if (tilesTable.Entries[id][0] < ItemTileCount || chrReferences[chrOffset] > 1)
                 {
-                    ushort address = allocator.GetAddress(bank);
-                    allocator.SetAddress(bank, address + ItemChrSize);
+                    int relativeAddress;
 
-                    int relativeAddress = address - 0x8000;
+                    // reuse surplus CHR storage before allocating new space
+                    if (freeChrSlots.TryGetValue(bank, out var slots) && slots.Count > 0)
+                    {
+                        relativeAddress = slots.Dequeue();
+                    }
+                    else
+                    {
+                        ushort address = allocator.GetAddress(bank);
+                        allocator.SetAddress(bank, address + ItemChrSize);
+
+                        relativeAddress = address - 0x8000;
+                    }
 
                     chrOffset = bankOffset + relativeAddress;
 
