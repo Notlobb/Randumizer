@@ -17,6 +17,11 @@ namespace FaxanaduRando.RegressionTests
      *
      *   RegressionTests generate <rom.nes> [count] [meta-seed]
      *   RegressionTests verify  <rom.nes>
+     *   RegressionTests screens <rom.nes> [count] [meta-seed]
+     *
+     * screens checks the screen shuffle instead of a dataset: that screen
+     * randomization succeeds, and that no candidate screen goes unused (see
+     * ScreenShuffleTest.cs).
      *
      * The meta-seed controls dataset generation. This makes the set of generated
      * seeds, flags, extra options, and custom text selections deterministic. That is
@@ -78,6 +83,7 @@ namespace FaxanaduRando.RegressionTests
             {
                 "generate" => Generate(romFile, count, metaSeed),
                 "verify" => Verify(romFile),
+                "screens" => ScreenShuffleTest.Run(romFile, count, metaSeed),
                 _ => InvalidCommand(command)
             };
         }
@@ -172,7 +178,8 @@ namespace FaxanaduRando.RegressionTests
             return 0;
         }
 
-        private static int Verify(string romFile)
+        // also run by FaxanaduRando.Tests
+        internal static int Verify(string romFile)
         {
             Console.WriteLine($"Verifying dataset using '{romFile}'");
 
@@ -272,6 +279,7 @@ namespace FaxanaduRando.RegressionTests
             Console.WriteLine("Usage:");
             Console.WriteLine("  RegressionTests generate <rom.nes> [count] [meta-seed]");
             Console.WriteLine("  RegressionTests verify  <rom.nes>");
+            Console.WriteLine("  RegressionTests screens <rom.nes> [count] [meta-seed]");
         }
 
         public sealed class RegressionDataset

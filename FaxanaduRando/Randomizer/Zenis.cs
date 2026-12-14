@@ -53,6 +53,11 @@ namespace FaxanaduRando.Randomizer
 
         public override bool CreateSublevels(List<Screen> startScreens, List<Screen> endScreens, List<Screen> candidates, List<Screen> specialScreens, Random random, uint attempts)
         {
+            if (GeneralOptions.UpdateScreens)
+            {
+                return CreateUpdatedSublevel(random);
+            }
+
             bool result = CreateSublevel(startScreens[0], endScreens[0], candidates, specialScreens, random, SubLevel.Id.EvilOnesLair, attempts);
             if (!result)
             {
@@ -65,6 +70,39 @@ namespace FaxanaduRando.Randomizer
             }
 
             return true;
+        }
+
+        // with Update screens: from the entrance, connections are added greedily between all the screens except the
+        // Evil One's room and the final door room, until no more can be added. then the final door room is
+        // connected to one of the screens reached, once only. false when it can't be
+        private bool CreateUpdatedSublevel(Random random)
+        {
+            var sublevel = SubLevel.SubLevelDict[SubLevel.Id.EvilOnesLair];
+            sublevel.Screens = new List<Screen>();
+            sublevel.AddScreen(Screens[ZenisEntrance]);
+            while (AddMoreConnections(sublevel, random))
+            {
+            }
+
+            var finalDoorRoom = Screens[FinalDoorRoom];
+            var directions = new List<Direction>(finalDoorRoom.AvailableDirections);
+            Util.ShuffleList(directions, 0, directions.Count - 1, random);
+            var reached = new List<Screen>(sublevel.Screens);
+            Util.ShuffleList(reached, 0, reached.Count - 1, random);
+            foreach (var direction in directions)
+            {
+                foreach (var screen in reached)
+                {
+                    if (finalDoorRoom.CanConnect(direction, screen))
+                    {
+                        finalDoorRoom.Connect(direction, screen);
+                        sublevel.AddScreen(finalDoorRoom);
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         public bool AddMoreConnections(SubLevel sublevel, Random random)

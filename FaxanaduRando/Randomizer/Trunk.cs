@@ -180,10 +180,12 @@ namespace FaxanaduRando.Randomizer
             candidates.Add(Screens[59]);
             // with Update screens, the Tower of Trunk's screen 16 too (never placed otherwise): its ladder down in
             // column 2 meets the Tower of Fortress entrance's ladder up (UpdatedScreens)
+            // 28 is no longer a dead end
             // 57 also gets updated with a new ladder down
             if (GeneralOptions.UpdateScreens)
             {
                 candidates.Add(Screens[16]);
+                candidates.Add(Screens[28]);
                 candidates.Add(Screens[57]);
             }
 
@@ -597,6 +599,13 @@ namespace FaxanaduRando.Randomizer
             Screens[24].Directions.Add(Direction.Right);
             //Screens[24].Directions.Add(Direction.Down);
             //Screens[24].OpenTilesDown.Add(1);
+            if (GeneralOptions.UpdateScreens)
+            {
+                Screens[24].OpenTilesRight.Add(2);
+                Screens[24].OpenTilesRight.Add(3);
+                Screens[24].OpenTilesRight.Add(4);
+                Screens[24].OpenTilesRight.Add(5);
+            }
             Screens[24].OpenTilesRight.Add(7);
             Screens[24].OpenTilesRight.Add(8);
             Screens[24].OpenTilesRight.Add(9);
@@ -619,6 +628,24 @@ namespace FaxanaduRando.Randomizer
             Screens[25].OpenTilesRight.Add(8);
             Screens[25].OpenTilesRight.Add(9);
             Screens[25].OpenTilesRight.Add(10);
+            Screens[28].Directions.Add(Direction.Left);
+            Screens[28].Directions.Add(Direction.Right);
+            Screens[28].OpenTilesLeft.Add(0);
+            Screens[28].OpenTilesLeft.Add(1);
+            Screens[28].OpenTilesLeft.Add(2);
+            Screens[28].OpenTilesLeft.Add(3);
+            Screens[28].OpenTilesLeft.Add(5);
+            Screens[28].OpenTilesLeft.Add(6);
+            Screens[28].OpenTilesLeft.Add(7);
+            Screens[28].OpenTilesRight.Add(1);
+            Screens[28].OpenTilesRight.Add(2);
+            Screens[28].OpenTilesRight.Add(3);
+            Screens[28].OpenTilesRight.Add(4);
+            Screens[28].OpenTilesRight.Add(7);
+            Screens[28].OpenTilesRight.Add(8);
+            Screens[28].OpenTilesRight.Add(9);
+            Screens[28].OpenTilesRight.Add(10);
+
             Screens[ForePawLeftScreen].Directions.Add(Direction.Left);
             Screens[ForePawLeftScreen].OpenTilesLeft.Add(7);
             Screens[ForePawLeftScreen].OpenTilesLeft.Add(8);
@@ -627,7 +654,10 @@ namespace FaxanaduRando.Randomizer
             Screens[ForePawRightScreen].Directions.Add(Direction.Up);
             Screens[ForePawRightScreen].Directions.Add(Direction.Down);
             Screens[ForePawRightScreen].OpenTilesUp.Add(4);
-            //Screens[ForePawRightScreen].OpenTilesDown.Add(2);
+            if (GeneralOptions.UpdateScreens)
+            {
+                Screens[ForePawRightScreen].OpenTilesDown.Add(2);
+            }
             Screens[JokerHouseScreen].Directions.Add(Direction.Left);
             Screens[JokerHouseScreen].Directions.Add(Direction.Right);
             Screens[JokerHouseScreen].OpenTilesLeft.Add(7);
@@ -638,6 +668,15 @@ namespace FaxanaduRando.Randomizer
             Screens[JokerHouseScreen].OpenTilesRight.Add(8);
             Screens[JokerHouseScreen].OpenTilesRight.Add(9);
             Screens[JokerHouseScreen].OpenTilesRight.Add(10);
+            if (GeneralOptions.UpdateScreens)
+            {
+                Screens[JokerHouseScreen].Directions.Add(Direction.Up);
+                Screens[JokerHouseScreen].OpenTilesUp.Add(2);
+                Screens[JokerHouseScreen].OpenTilesLeft.Add(1);
+                Screens[JokerHouseScreen].OpenTilesLeft.Add(2);
+                Screens[JokerHouseScreen].OpenTilesLeft.Add(3);
+                Screens[JokerHouseScreen].OpenTilesLeft.Add(4);
+            }
             Screens[31].Directions.Add(Direction.Left);
             Screens[31].Directions.Add(Direction.Right);
             Screens[31].OpenTilesLeft.Add(7);
@@ -841,6 +880,11 @@ namespace FaxanaduRando.Randomizer
             Screens[59].OpenTilesRight.Add(6);
             Screens[59].OpenTilesRight.Add(7);
             Screens[59].OpenTilesRight.Add(8);
+            if (GeneralOptions.UpdateScreens)
+            {
+                Screens[59].OpenTilesRight.Add(2);
+                Screens[59].OpenTilesRight.Add(3);
+            }
             Screens[60].Directions.Add(Direction.Right);
             Screens[60].OpenTilesRight.Add(1);
             Screens[60].OpenTilesRight.Add(2);

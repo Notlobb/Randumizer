@@ -9,11 +9,11 @@ using System.Linq;
 // The top and bottom, as the left and right edges, are filled only where no screen is linked there
 // (and one was in the original game); an edge that is linked stays as it is.
 //
-// A ladder that runs off the top or bottom of a screen with no screen there is filled with solid
-// blocks, from the edge in to the last place the ladder is still of use: where the hero can step off
-// it onto a ledge, a door, an item or another ladder, its foot on the floor, or an edge it does lead
-// on from, with the hero's height of ladder kept above that place. A ladder that is of no use at all
-// is filled whole, with any ladder blocks joined to it (ladders that branch or run sideways).
+// A ladder that runs off the top or bottom of a screen with no screen there has its one block at the
+// edge filled with a solid block, so it no longer leads off the screen; the rest of the ladder stays.
+// The edge block stays a ladder where the hero still needs it: where he can step off the ladder there
+// (onto a ledge, a door, an item or another ladder, or his foot on the floor), or, going up, where his
+// head is in it when he steps off the ladder a row below.
 //
 // Open space in the bottom row with no screen below becomes floor, where the hero still has his
 // height of room above it and no sprite is there or just above it.
@@ -21,6 +21,9 @@ using System.Linq;
 // At the left and right edges where no screen is linked, open space becomes wall where the block a
 // column in is open, so the hero still gets past, and no sprite is in it. Only plain air or background
 // is filled, never a ladder, door or area transition block.
+//
+// Everything filled is made of the world's fill block (FillBlocks); Eolis, which has none, uses a solid
+// block from around each filled block.
 //
 // The old screen code's dummy link down from the screen right of Forepaw (to the Joker spring's screen,
 // when the shuffle links it nowhere down) is removed; its ladder down is then filled.
@@ -36,6 +39,17 @@ namespace FaxanaduRando.Randomizer
         private const int Air = 0, Solid = 1, Ladder = 2, Door = 3, Background = 4;
         private static readonly int[] CopyOffsets = { 1, Columns, Columns + 1 };
         private static readonly string[] AreaNames = { "EOLIS", "TRUNK", "MIST", "TOWNS", "BUILDINGS", "BRANCH", "DARTMOOR", "ZENIS" };
+
+        // the block every filled block is made of, per world (a solid block of that world; decimal, so 30 is $1E).
+        // a world not listed fills with a solid block from around each filled block
+        private static readonly Dictionary<int, byte> FillBlocks = new()
+        {
+            [ScreenTables.AreaTrunk] = 8,
+            [ScreenTables.AreaMist] = 4,
+            [ScreenTables.AreaBranch] = 38,
+            [ScreenTables.AreaDartmoor] = 30,
+            [ScreenTables.AreaEvilOnesLair] = 30,
+        };
 
         // the screens being updated in this randomization (null when Update screens is off): the edited screens
         // are put in before the screen shuffle, which connects the lair by them, and written to the ROM after
@@ -131,6 +145,8 @@ namespace FaxanaduRando.Randomizer
             bool Impassable(byte block) => prg[ScreenTables.BlockPropertyImpassableMap + Property(block)] != 0;
             var screens = tilemaps.Select(ToBlocks).ToArray();
             int count = screens.Length;
+            if (FillBlocks.TryGetValue(area, out byte areaFillBlock) && Property(areaFillBlock) != Solid)
+                throw new InvalidOperationException($"{AreaNames[area]} fill block {areaFillBlock:X2} isn't solid");
 
             // the top (up) or bottom of a screen leads nowhere when no screen is linked that way, as at the left and
             // right; a screen linked there stays as it is. fillable when one was linked in the original game
@@ -203,9 +219,10 @@ namespace FaxanaduRando.Randomizer
                         var edgeColumns = group.Where(c => c / Columns == edge && Fillable(s, c % Columns, up)).Select(c => c % Columns).ToList();
                         // a way off: a place to get off, or an edge of the screen the ladders do lead on from
                         bool Leads(int c) => (c / Columns == 0 && !Dead(s, true)) || (c / Columns == Rows - 1 && !Dead(s, false));
+                        // only the ladder's block at the edge is filled, never more of it
                         if (!group.Any(c => Off(c % Columns, c / Columns) || Leads(c)))
                         {
-                            cells.UnionWith(group);
+                            cells.UnionWith(edgeColumns.Select(c => edge * Columns + c));
                             changes.AddRange(edgeColumns.Select(c => new LadderFill(area, s, c, up)));
                             continue;
                         }
@@ -231,14 +248,15 @@ namespace FaxanaduRando.Randomizer
                             // the first way off from the edge
                             int exit = Enumerable.Range(0, path.Count).Where(i => Off(path[i].X, path[i].R) || branch[i] ||
                                 Leads(path[i].R * Columns + path[i].X)).DefaultIfEmpty(-1).First();
-                            // the path is filled up to the way off. going up the hero's head is a row above their
-                            // feet there, so that block stays; going down nothing is in the way
+                            // the path up to the way off is of no use. going up the hero's head is a row above their
+                            // feet there, so that block stays; going down nothing is in the way. of that, only the
+                            // edge block is filled (below)
                             var fill = exit < 0 ? path : path.Take(exit).Where(p => !up || p != (path[exit].X, path[exit].R - 1)).ToList();
                             // beside a twin that does lead on, the ladder is filled as far as the twin runs beside it:
                             // the twin is the way on
                             int alongside = new[] { column - 1, column + 1 }.Where(n => IsLadder(n, edge) && !Dead(s, up))
                                 .Select(n => path.TakeWhile(p => p.X == column && IsLadder(n, p.R)).Count()).DefaultIfEmpty(0).Max();
-                            fill = fill.Union(path.Take(alongside)).ToList();
+                            fill = fill.Union(path.Take(alongside)).Where(p => p == (column, edge)).ToList();
                             if (fill.Count == 0) continue;
                             foreach (var (fx, fr) in fill) cells.Add(fr * Columns + fx);
                             changes.Add(new LadderFill(area, s, column, up));
@@ -269,11 +287,18 @@ namespace FaxanaduRando.Randomizer
                     changes.Add(new FloorFill(area, s, x));
                 }
 
-                // each filled block is a plain solid block from around it, the one that packs smallest, else the
-                // one that looks best: two over in the row first, for checkered walls
+                // each filled block is the world's fill block; in a world without one, a plain solid block from
+                // around it, the one that packs smallest, else the one that looks best: two over in the row first,
+                // for checkered walls
                 var common = blocks.Where(b => Property(b) == Solid).GroupBy(b => b).OrderByDescending(g => g.Count()).Select(g => g.Key);
                 foreach (int cell in cells.OrderBy(c => c))
                 {
+                    if (FillBlocks.TryGetValue(area, out byte fillBlock))
+                    {
+                        result[cell] = fillBlock;
+                        continue;
+                    }
+
                     int x = cell % Columns, r = cell / Columns;
                     var candidates = new[] { (x - 2, r), (x + 2, r), (x - 1, r), (x + 1, r), (x, r - 1), (x - 1, r - 1), (x + 1, r - 1), (x, r + 1) }
                         .Where(c => Inside(c.Item1, c.Item2)).Select(c => result[c.Item2 * Columns + c.Item1])

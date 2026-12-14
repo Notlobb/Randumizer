@@ -11,4 +11,9 @@
 		<ProjectReference Include="..\FaxanaduRando\FaxanaduRando.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<!-- the checks also run as tests in FaxanaduRando.Tests -->
+		<InternalsVisibleTo Include="FaxanaduRando.Tests" />
+	</ItemGroup>
+
 </Project>
