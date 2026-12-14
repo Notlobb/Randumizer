@@ -419,9 +419,17 @@ namespace FaxanaduRando.Randomizer
 
         // repurposes five vanilla sprite IDs as collectible gift items
         // using the OverworldItemSubsystem
-        public static void ConfigureGiftItemSprites(List<Level> levels,
-            Dictionary<Sprite.SpriteId, OverworldItem> spriteToItem)
+        public static void ConfigureGiftItemSprites(byte[] content, List<Level> levels,
+            Dictionary<Sprite.SpriteId, OverworldItem> spriteToItem, bool ignoreWingBootsQuestRequirement)
         {
+            // overworld items used to require the quest check removed; non-unchanged big-item
+            // spawning already removes it, so this check only prevents writing the same patch twice
+            // TODO: keep it here to ensure no regressions, but can probably be removed
+            if (ignoreWingBootsQuestRequirement)
+            {
+                StaticHackIgnoreWingBootsQuestRequirement(content);
+            }
+
             // free up sprite IDs that will be repurposed for gift items
             // and turn all 4th visit-gloves into always-show gloves (independent of pickups)
             foreach (var level in levels)
@@ -445,6 +453,22 @@ namespace FaxanaduRando.Randomizer
                     }
                 }
             }
+
+            // remove the check on glove2 pickup (static patch)
+            // tiny optimization since we changed all glove2 to glove1
+            var newSection = new Section();
+            newSection.NOP(4);
+            newSection.FlushToContent(content, 15, ROM.Player_PickUp_checkGlove2);
+
+            /* ************************************************
+             * Repurposed sprite IDs used for overworld items:
+             *
+             * Sprite 18: Rock Snake    -> Joker Key
+             * Sprite 53: Blue Lady     -> Demon's Ring
+             * Sprite 54: Child         -> Ring of Dworf
+             * Sprite 56: Martial Arts  -> Ace Key
+             * Sprite 80: Mattock       -> Ruby Ring
+             * ************************************************/
 
             spriteToItem.Add(Sprite.SpriteId.RockSnakeOrJokerKey,
                 new OverworldItem(ItemId.KeyJo,
@@ -477,8 +501,6 @@ namespace FaxanaduRando.Randomizer
                     ItemRevealCondition.Always));
         }
 
-        // this hack updates the use-logic for the black potion
-        // OverworldItemSubsystem will take care of the pickup-logic elsewhere 
         public static int DynamicHackPoisonAsManaPotion(byte[] content, ushort cpu_addr)
         {
             var jumpSection = new Section();
@@ -497,6 +519,18 @@ namespace FaxanaduRando.Randomizer
             manaPotionSection.RTS();
 
             int next_cpu_addr = manaPotionSection.FlushToContent(content, 15, cpu_addr);
+
+            var convertPoisonSection = new Section();
+
+            // play sound effect 8 - item picked up
+            convertPoisonSection.Db(0x08);
+            convertPoisonSection.JSR(ROM.Sound_PlayEffect);
+            // place poison (black potion) in inventory
+            convertPoisonSection.LDA_imm(0x11);
+            convertPoisonSection.JSR(ROM.Player_PickUpItem);
+            convertPoisonSection.RTS();
+
+            convertPoisonSection.FlushToContent(content, 15, ROM.Player_PickUpPoison_DamageSoundIndex);
 
             return next_cpu_addr;
         }

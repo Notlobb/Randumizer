@@ -106,23 +106,11 @@ namespace FaxanaduRando.Randomizer
 
             if (ItemOptions.ShuffleItems == ItemOptions.ItemShuffle.Mixed)
             {
-                AsmHacks.ConfigureGiftItemSprites(levels, spriteToItem);
-            }
-            if (ItemOptions.ReplacePoison)
-            {
-                spriteToItem.Add(Sprite.SpriteId.Poison,
-                    new OverworldItem(ItemId.BlackPotion,
-                        ItemInitCondition.Always,
-                        ItemInitFailure.RemoveSelf,
-                        ItemRevealCondition.Always));
-                spriteToItem.Add(Sprite.SpriteId.Poison2,
-                new OverworldItem(ItemId.BlackPotion,
-                    ItemInitCondition.Random,
-                    ItemInitFailure.RemoveSelf,
-                    ItemRevealCondition.NoEnemies));
+                AsmHacks.ConfigureGiftItemSprites(content, levels, spriteToItem,
+                    ItemOptions.BigItemSpawns == ItemOptions.BigItemSpawning.Unchanged);
             }
 
-            // OverworldItemSubsystem should be called only once
+            // OverworldItemSubsystem should be called only once in a randomization
             if (spriteToItem.Count > 0)
             {
                 OverworldItemSubsystem.Apply(content, alloc, spriteToItem, true);

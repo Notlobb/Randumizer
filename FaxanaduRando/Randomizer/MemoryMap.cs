@@ -187,7 +187,7 @@
         public const ushort Player_UseMattock_LDA_MetatileID = 0xC637;
         public const ushort Player_PickUp = 0xC764;
         public const ushort Player_PickUp_CheckMagicalRod = 0xC768;
-        public const ushort Player_PickUp_checkGlove1 = 0xC7A5;
+        public const ushort Player_PickUp_checkGlove2 = 0xC7A5;
         public const ushort Player_PickUpGlove_DurationValue = 0xC7DD;
         public const ushort Player_PickUpPoison_DamageSoundIndex = 0xC845;
         public const ushort Player_PickUpItem = 0xC8CD;
