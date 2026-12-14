@@ -140,6 +140,10 @@ namespace FaxanaduRando.Randomizer
         public override List<Screen> GetCandidates(Random random)
         {
             var candidates = new List<Screen>();
+            if (GeneralOptions.UpdateScreens)
+            {
+                candidates.Add(Screens[4]);
+            }
             candidates.Add(Screens[7]);
             candidates.Add(Screens[8]);
             candidates.Add(Screens[14]);
@@ -482,6 +486,17 @@ namespace FaxanaduRando.Randomizer
             Screens[3].OpenTilesLeft.Add(7);
             Screens[3].OpenTilesLeft.Add(8);
             Screens[3].OpenTilesDown.Add(12);
+            Screens[4].Directions.Add(Direction.Up);
+            Screens[4].Directions.Add(Direction.Right);
+            Screens[4].OpenTilesRight.Add(2);
+            Screens[4].OpenTilesRight.Add(3);
+            Screens[4].OpenTilesRight.Add(4);
+            Screens[4].OpenTilesRight.Add(5);
+            Screens[4].OpenTilesRight.Add(7);
+            Screens[4].OpenTilesRight.Add(8);
+            Screens[4].OpenTilesRight.Add(9);
+            Screens[4].OpenTilesRight.Add(10);
+            Screens[4].OpenTilesUp.Add(2);
             Screens[5].Directions.Add(Direction.Left);
             Screens[5].Directions.Add(Direction.Right);
             Screens[5].Directions.Add(Direction.Down);
@@ -1037,6 +1052,16 @@ namespace FaxanaduRando.Randomizer
             Screens[MasconTowerEntranceScreen].OpenTilesLeft.Add(9);
             Screens[MasconTowerEntranceScreen].OpenTilesLeft.Add(10);
             Screens[MasconTowerEntranceScreen].OpenTilesLeft.Add(11);
+            if (GeneralOptions.UpdateScreens)
+            {
+                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(1);
+                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(2);
+                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(3);
+                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(4);
+                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(7);
+                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(8);
+                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(9);
+            }
             Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(10);
             Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(11);
             Screens[VictimTowerEntranceScreen].Directions.Add(Direction.Right);

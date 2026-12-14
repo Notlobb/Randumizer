@@ -427,6 +427,17 @@ namespace FaxanaduRando.Randomizer
             Screens[23].OpenTilesRight.Add(2);
             Screens[23].OpenTilesRight.Add(3);
             Screens[23].OpenTilesRight.Add(4);
+            if (GeneralOptions.UpdateScreens)
+            {
+                Screens[23].OpenTilesLeft.Add(8);
+                Screens[23].OpenTilesLeft.Add(9);
+                Screens[23].OpenTilesLeft.Add(10);
+                Screens[23].OpenTilesLeft.Add(11);
+                Screens[23].OpenTilesRight.Add(6);
+                Screens[23].OpenTilesRight.Add(7);
+                Screens[23].OpenTilesRight.Add(8);
+            }
+
             Screens[DropdownWingEntrance].Directions.Add(Direction.Left);
             Screens[DropdownWingEntrance].Directions.Add(Direction.Right);
             Screens[DropdownWingEntrance].OpenTilesLeft.Add(6);
@@ -436,6 +447,18 @@ namespace FaxanaduRando.Randomizer
             Screens[DropdownWingEntrance].OpenTilesRight.Add(7);
             Screens[DropdownWingEntrance].OpenTilesRight.Add(8);
             Screens[DropdownWingEntrance].OpenTilesRight.Add(9);
+            if (GeneralOptions.UpdateScreens)
+            {
+                Screens[DropdownWingEntrance].OpenTilesLeft.Add(1);
+                Screens[DropdownWingEntrance].OpenTilesLeft.Add(2);
+                Screens[DropdownWingEntrance].OpenTilesLeft.Add(3);
+                Screens[DropdownWingEntrance].OpenTilesLeft.Add(4);
+                Screens[DropdownWingEntrance].OpenTilesRight.Add(1);
+                Screens[DropdownWingEntrance].OpenTilesRight.Add(2);
+                Screens[DropdownWingEntrance].OpenTilesRight.Add(3);
+                Screens[DropdownWingEntrance].OpenTilesRight.Add(4);
+            }
+
             Screens[DropdownWing].Directions.Add(Direction.Left);
             Screens[DropdownWing].Directions.Add(Direction.Up);
             Screens[DropdownWing].OpenTilesLeft.Add(6);

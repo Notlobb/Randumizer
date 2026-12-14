@@ -1,0 +1,297 @@
+using FaxanaduRando.Randomizer;
+
+namespace FaxanaduRando.RegressionTests
+{
+    /* **************************************************************************
+     * Screen shuffle test: RegressionTests screens <rom.nes> [count] [meta-seed]
+     *
+     * Randomizes count seeds (random flags, as for generate, with the screen
+     * setting cycling through the three settings that shuffle screens), each with
+     * Update screens on and off, and checks:
+     *
+     *  - that screen randomization never fails ("Screen randomization failed", or
+     *    any error that isn't a RandomizationException). Other randomization
+     *    failures, such as item randomization, are counted but not held against
+     *    the screens.
+     *  - that every candidate screen (each world's GetCandidates, with Update
+     *    screens on and off: the lists differ) is used in at least one seed in
+     *    which its world is shuffled: a candidate that is never used has no
+     *    workable partners among the other screens (its edge tiles fit too few of
+     *    them). This needs enough seeds: a world must be shuffled in at least
+     *    MinimumSeedsForUsage seeds (the three settings take turns, so 100 seeds
+     *    give 65 for the core worlds), else an unused candidate is only a warning.
+     *
+     * Candidates used rarely are listed too, but don't fail the test, and the
+     * RarestCount least used candidates with Update screens on, and then with
+     * it off, are shown in tables with their usage with both. Exits with
+     * 0 when all is well and 1 otherwise. Failing seeds are listed with their flags
+     * so they can be reproduced in the randomizer.
+     **************************************************************************** */
+    internal static class ScreenShuffleTest
+    {
+        // candidates used in fewer seeds than this (percent) are listed as rarely used
+        private const int RarelyUsedPercent = 10;
+
+        // how many of the least used candidates to list in a table per setting after the usage stats
+        private const int RarestCount = 3;
+
+        // a candidate that is never used only fails the test when its world was shuffled in at least this many
+        // seeds: with fewer, a rarely used candidate can miss them all by chance, so it is only a warning
+        private const int MinimumSeedsForUsage = 50;
+
+        private static readonly GeneralOptions.ScreenRandomization[] Modes =
+        {
+            GeneralOptions.ScreenRandomization.AllWorlds,
+            GeneralOptions.ScreenRandomization.AllWorldsExceptEolis,
+            GeneralOptions.ScreenRandomization.EolisAndZenisOnly,
+        };
+
+        private static readonly bool[] UpdateScreensSettings = { true, false };
+
+        private sealed record World(string Name, int Area, Func<byte[], Level> Create, Func<bool> Shuffled);
+
+        private static readonly World[] Worlds =
+        {
+            new("Eolis", ScreenTables.AreaEolis, c => new Eolis(WorldNumber.Eolis, c), Util.EolisScreensRandomized),
+            new("Trunk", ScreenTables.AreaTrunk, c => new Trunk(WorldNumber.Trunk, c), Util.AllCoreWorldScreensRandomized),
+            new("Mist", ScreenTables.AreaMist, c => new Mist(WorldNumber.Mist, c), Util.AllCoreWorldScreensRandomized),
+            new("Branch", ScreenTables.AreaBranch, c => new Branch(WorldNumber.Branch, c), Util.AllCoreWorldScreensRandomized),
+            new("Dartmoor", ScreenTables.AreaDartmoor, c => new Dartmoor(WorldNumber.Dartmoor, c), Util.AllCoreWorldScreensRandomized),
+            new("Zenis", ScreenTables.AreaEvilOnesLair, c => new Zenis(WorldNumber.EvilOnesLair, c), Util.ZenisScreensRandomized),
+        };
+
+        // the usage of one Update screens setting's candidates
+        private sealed class Usage
+        {
+            public Dictionary<int, List<int>> Candidates { get; } = new();
+            public Dictionary<int, Dictionary<int, int>> Used { get; } = Worlds.ToDictionary(w => w.Area, w => new Dictionary<int, int>());
+            public Dictionary<int, int> ShuffledSeeds { get; } = Worlds.ToDictionary(w => w.Area, w => 0);
+            public int Built { get; set; }
+        }
+
+        private static string SettingName(bool updateScreens) => $"Update screens {(updateScreens ? "on" : "off")}";
+
+        public static int Run(string romFile, int count, int metaSeed)
+        {
+            Console.WriteLine($"Screen shuffle test using '{romFile}': {count} seeds, meta-seed {metaSeed}");
+            byte[] inputRom = File.ReadAllBytes(romFile);
+
+            // each world's candidate screens, from the world itself, for each Update screens setting
+            var usage = new Dictionary<bool, Usage>();
+            foreach (bool updateScreens in UpdateScreensSettings)
+            {
+                GeneralOptions.RandomizeScreens = GeneralOptions.ScreenRandomization.AllWorlds;
+                GeneralOptions.UpdateScreens = updateScreens;
+                usage[updateScreens] = new Usage();
+                foreach (var world in Worlds)
+                {
+                    usage[updateScreens].Candidates[world.Area] = world.Create((byte[])inputRom.Clone()).GetCandidates(new Random(0))
+                        .Select(s => (int)s.Number).Distinct().OrderBy(n => n).ToList();
+                }
+            }
+
+            var screenFailures = new List<string>();
+            var otherFailures = new Dictionary<string, int>();
+
+            var metaRandom = new Random(metaSeed);
+            for (int i = 0; i < count; i++)
+            {
+                if (i == 0 || (i + 1) % 10 == 0 || i + 1 == count)
+                {
+                    Console.WriteLine($"[{i + 1}/{count}]");
+                }
+
+                int seed = metaRandom.Next();
+                var settings = FlagsCodec.GenerateRandom(metaRandom, false);
+                var mode = Modes[i % Modes.Length];
+
+                foreach (bool updateScreens in UpdateScreensSettings)
+                {
+                    FlagsCodec.ApplySettings(settings);
+                    GeneralOptions.RandomizeScreens = mode;
+                    GeneralOptions.UpdateScreens = updateScreens;
+                    string flags = FlagsCodec.Serialize();
+                    string name = $"seed {seed}, flags {flags} ({mode}, {SettingName(updateScreens)})";
+
+                    byte[] rom;
+                    try
+                    {
+                        rom = new Randomizer.Randomizer().Randomize(inputRom, Array.Empty<string>(), flags, seed).Rom;
+                    }
+                    catch (RandomizationException ex) when (ex.Message != "Screen randomization failed")
+                    {
+                        otherFailures[ex.Message] = otherFailures.GetValueOrDefault(ex.Message) + 1;
+                        continue;
+                    }
+                    catch (Exception ex)
+                    {
+                        screenFailures.Add($"{name}: {ex.Message}");
+                        continue;
+                    }
+
+                    var counts = usage[updateScreens];
+                    counts.Built++;
+                    var prg = ScreenTables.Prg(rom);
+                    var tilemaps = new ScreenTilemaps(rom);
+                    foreach (var world in Worlds.Where(w => w.Shuffled()))
+                    {
+                        counts.ShuffledSeeds[world.Area]++;
+                        int scroll = DoorTables.Scroll(prg, world.Area), screens = tilemaps[world.Area].Count;
+                        foreach (int screen in counts.Candidates[world.Area])
+                        {
+                            if (IsLinked(prg, scroll, screens, screen))
+                            {
+                                counts.Used[world.Area][screen] = counts.Used[world.Area].GetValueOrDefault(screen) + 1;
+                            }
+                        }
+                    }
+                }
+            }
+
+            var neverUsed = new List<string>();
+            var unusedTooFewSeeds = new List<string>();
+            var rarelyUsed = new List<string>();
+            // each candidate's usage (percent) per Update screens setting, for the rarest candidates table
+            var percentages = new Dictionary<string, Dictionary<bool, int>>();
+            foreach (bool updateScreens in UpdateScreensSettings)
+            {
+                var counts = usage[updateScreens];
+                Console.WriteLine();
+                Console.WriteLine($"Candidate usage with {SettingName(updateScreens)} ({counts.Built} seeds built):");
+                foreach (var world in Worlds)
+                {
+                    int seeds = counts.ShuffledSeeds[world.Area];
+                    var candidates = counts.Candidates[world.Area];
+                    if (candidates.Count == 0)
+                    {
+                        continue;
+                    }
+
+                    int Percent(int screen) => seeds == 0 ? 0 : 100 * counts.Used[world.Area].GetValueOrDefault(screen) / seeds;
+                    Console.WriteLine($"  {world.Name} (shuffled in {seeds} seeds): " +
+                        string.Join(" ", candidates.Select(s => $"{s}:{Percent(s)}%")));
+                    if (seeds == 0)
+                    {
+                        continue;
+                    }
+
+                    foreach (int screen in candidates)
+                    {
+                        string screenName = $"{world.Name} {screen}";
+                        if (!percentages.TryGetValue(screenName, out var byUpdateScreens))
+                        {
+                            percentages[screenName] = byUpdateScreens = new Dictionary<bool, int>();
+                        }
+
+                        byUpdateScreens[updateScreens] = Percent(screen);
+                    }
+
+                    foreach (int screen in candidates)
+                    {
+                        string label = $"{world.Name} {screen} ({SettingName(updateScreens)})";
+                        if (!counts.Used[world.Area].ContainsKey(screen))
+                        {
+                            (seeds >= MinimumSeedsForUsage ? neverUsed : unusedTooFewSeeds).Add(label);
+                        }
+                        else if (Percent(screen) < RarelyUsedPercent)
+                        {
+                            rarelyUsed.Add($"{label}: {Percent(screen)}%");
+                        }
+                    }
+                }
+            }
+
+            PrintRarest(percentages);
+
+            Console.WriteLine();
+            if (otherFailures.Count > 0)
+            {
+                Console.WriteLine("Other randomization failures (not counted against the screens): " +
+                    string.Join("; ", otherFailures.Select(f => $"{f.Key} x{f.Value}")));
+            }
+
+            if (rarelyUsed.Count > 0)
+            {
+                Console.WriteLine($"Rarely used candidates (under {RarelyUsedPercent}%): {string.Join(", ", rarelyUsed)}");
+            }
+
+            if (unusedTooFewSeeds.Count > 0)
+            {
+                Console.WriteLine($"Unused candidates, in worlds shuffled in fewer than {MinimumSeedsForUsage} seeds (run more seeds to check them): " +
+                    string.Join(", ", unusedTooFewSeeds));
+            }
+
+            foreach (string failure in screenFailures)
+            {
+                Console.WriteLine($"SCREEN RANDOMIZATION FAILED: {failure}");
+            }
+
+            if (neverUsed.Count > 0)
+            {
+                Console.WriteLine($"NEVER USED CANDIDATES: {string.Join(", ", neverUsed)}");
+            }
+
+            bool passed = screenFailures.Count == 0 && neverUsed.Count == 0;
+            Console.WriteLine(passed
+                ? "Screen shuffle test passed."
+                : $"Screen shuffle test failed: {screenFailures.Count} screen randomization failures, {neverUsed.Count} candidates never used.");
+            return passed ? 0 : 1;
+        }
+
+        // prints, for each Update screens setting, the candidates with the lowest usage with that setting, with
+        // their usage with both settings ("-" where the screen isn't a candidate with that setting)
+        private static void PrintRarest(Dictionary<string, Dictionary<bool, int>> percentages)
+        {
+            const string screenHeader = "Screen";
+            var headers = UpdateScreensSettings.Select(SettingName).ToList();
+            foreach (bool sortedBy in UpdateScreensSettings)
+            {
+                var rarest = percentages
+                    .Where(p => p.Value.ContainsKey(sortedBy))
+                    .OrderBy(p => p.Value[sortedBy])
+                    .Take(RarestCount)
+                    .ToList();
+                if (rarest.Count == 0)
+                {
+                    continue;
+                }
+
+                int screenWidth = Math.Max(screenHeader.Length, rarest.Max(p => p.Key.Length));
+                Console.WriteLine();
+                Console.WriteLine($"Rarest {rarest.Count} candidates with {SettingName(sortedBy)}:");
+                Console.WriteLine($"  {screenHeader.PadRight(screenWidth)}  {string.Join("  ", headers)}");
+                foreach (var (screen, byUpdateScreens) in rarest)
+                {
+                    var cells = UpdateScreensSettings.Select((updateScreens, i) =>
+                        (byUpdateScreens.TryGetValue(updateScreens, out int percent) ? $"{percent}%" : "-").PadRight(headers[i].Length));
+                    Console.WriteLine($"  {screen.PadRight(screenWidth)}  {string.Join("  ", cells).TrimEnd()}");
+                }
+            }
+        }
+
+        // whether a screen is linked to or from any screen of its world
+        private static bool IsLinked(byte[] prg, int scroll, int screens, int screen)
+        {
+            for (int direction = 0; direction < 4; direction++)
+            {
+                if (prg[scroll + screen * 4 + direction] < screens)
+                {
+                    return true;
+                }
+            }
+
+            for (int other = 0; other < screens; other++)
+            {
+                for (int direction = 0; direction < 4; direction++)
+                {
+                    if (prg[scroll + other * 4 + direction] == screen)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+    }
+}
