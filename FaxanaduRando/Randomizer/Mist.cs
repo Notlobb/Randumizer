@@ -880,6 +880,23 @@ namespace FaxanaduRando.Randomizer
             Screens[55].OpenTilesRight.Add(10);
             Screens[55].OpenTilesRight.Add(11);
             Screens[55].OpenTilesDown.Add(5);
+            if (GeneralOptions.UpdateScreens)
+            {
+                Screens[55].OpenTilesDown.Add(2);
+                Screens[55].OpenTilesRight.Add(1);
+                Screens[55].OpenTilesRight.Add(2);
+                Screens[55].OpenTilesRight.Add(3);
+                Screens[55].OpenTilesRight.Add(4);
+                Screens[55].Directions.Add(Direction.Left);
+                Screens[55].OpenTilesLeft.Add(5);
+                Screens[55].OpenTilesLeft.Add(6);
+                Screens[55].OpenTilesLeft.Add(7);
+                Screens[55].OpenTilesLeft.Add(8);
+                Screens[55].OpenTilesLeft.Add(9);
+                Screens[55].OpenTilesLeft.Add(10);
+                Screens[55].OpenTilesLeft.Add(11);
+            }
+
             Screens[56].Directions.Add(Direction.Left);
             Screens[56].Directions.Add(Direction.Right);
             Screens[56].OpenTilesLeft.Add(8);
@@ -910,6 +927,20 @@ namespace FaxanaduRando.Randomizer
             Screens[60].OpenTilesLeft.Add(4);
             Screens[60].OpenTilesLeft.Add(5);
             Screens[60].OpenTilesDown.Add(1);
+            if (GeneralOptions.UpdateScreens)
+            {
+                Screens[60].OpenTilesDown.Add(14);
+                Screens[60].Directions.Add(Direction.Right);
+                Screens[60].OpenTilesRight.Add(2);
+                Screens[60].OpenTilesRight.Add(3);
+                Screens[60].OpenTilesRight.Add(4);
+                Screens[60].OpenTilesRight.Add(5);
+                Screens[60].OpenTilesRight.Add(7);
+                Screens[60].OpenTilesRight.Add(8);
+                Screens[60].OpenTilesRight.Add(10);
+                Screens[60].OpenTilesRight.Add(11);
+            }
+
             Screens[61].Directions.Add(Direction.Left);
             Screens[61].Directions.Add(Direction.Up);
             Screens[61].OpenTilesLeft.Add(7);
@@ -917,6 +948,15 @@ namespace FaxanaduRando.Randomizer
             Screens[61].OpenTilesLeft.Add(10);
             Screens[61].OpenTilesLeft.Add(11);
             Screens[61].OpenTilesUp.Add(5);
+            if (GeneralOptions.UpdateScreens)
+            {
+                Screens[61].OpenTilesUp.Add(2);
+                Screens[61].OpenTilesLeft.Add(2);
+                Screens[61].OpenTilesLeft.Add(3);
+                Screens[61].OpenTilesLeft.Add(4);
+                Screens[61].OpenTilesLeft.Add(5);
+            }
+
             Screens[TowerOfSufferEntranceScreen].Directions.Add(Direction.Left);
             Screens[TowerOfSufferEntranceScreen].Directions.Add(Direction.Up);
             Screens[TowerOfSufferEntranceScreen].OpenTilesLeft.Add(9);
@@ -1054,17 +1094,23 @@ namespace FaxanaduRando.Randomizer
             Screens[MasconTowerEntranceScreen].OpenTilesLeft.Add(11);
             if (GeneralOptions.UpdateScreens)
             {
-                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(1);
-                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(2);
-                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(3);
-                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(4);
-                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(7);
-                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(8);
-                Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(9);
+                Screens[MasconTowerEntranceScreen].OpenTilesLeft.Add(1);
+                Screens[MasconTowerEntranceScreen].OpenTilesLeft.Add(2);
+                Screens[MasconTowerEntranceScreen].OpenTilesLeft.Add(3);
+                Screens[MasconTowerEntranceScreen].OpenTilesLeft.Add(4);
+                Screens[MasconTowerEntranceScreen].OpenTilesLeft.Add(6);
+                Screens[MasconTowerEntranceScreen].OpenTilesLeft.Add(7);
             }
             Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(10);
             Screens[MasconTowerEntranceScreen].OpenTilesRight.Add(11);
             Screens[VictimTowerEntranceScreen].Directions.Add(Direction.Right);
+            if (GeneralOptions.UpdateScreens)
+            {
+                Screens[VictimTowerEntranceScreen].OpenTilesRight.Add(1);
+                Screens[VictimTowerEntranceScreen].OpenTilesRight.Add(2);
+                Screens[VictimTowerEntranceScreen].OpenTilesRight.Add(3);
+                Screens[VictimTowerEntranceScreen].OpenTilesRight.Add(4);
+            }
             Screens[VictimTowerEntranceScreen].OpenTilesRight.Add(8);
             Screens[VictimTowerEntranceScreen].OpenTilesRight.Add(9);
             Screens[VictimTowerEntranceScreen].OpenTilesRight.Add(10);

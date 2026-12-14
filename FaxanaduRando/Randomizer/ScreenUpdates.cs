@@ -22,6 +22,9 @@ using System.Linq;
 // column in is open, so the hero still gets past, and no sprite is in it. Only plain air or background
 // is filled, never a ladder, door or area transition block.
 //
+// Everything filled is made of the world's fill block (FillBlocks); Eolis, which has none, uses a solid
+// block from around each filled block.
+//
 // The old screen code's dummy link down from the screen right of Forepaw (to the Joker spring's screen,
 // when the shuffle links it nowhere down) is removed; its ladder down is then filled.
 //
@@ -36,6 +39,17 @@ namespace FaxanaduRando.Randomizer
         private const int Air = 0, Solid = 1, Ladder = 2, Door = 3, Background = 4;
         private static readonly int[] CopyOffsets = { 1, Columns, Columns + 1 };
         private static readonly string[] AreaNames = { "EOLIS", "TRUNK", "MIST", "TOWNS", "BUILDINGS", "BRANCH", "DARTMOOR", "ZENIS" };
+
+        // the block every filled block is made of, per world (a solid block of that world; decimal, so 30 is $1E).
+        // a world not listed fills with a solid block from around each filled block
+        private static readonly Dictionary<int, byte> FillBlocks = new()
+        {
+            [ScreenTables.AreaTrunk] = 8,
+            [ScreenTables.AreaMist] = 4,
+            [ScreenTables.AreaBranch] = 38,
+            [ScreenTables.AreaDartmoor] = 30,
+            [ScreenTables.AreaEvilOnesLair] = 30,
+        };
 
         // the screens being updated in this randomization (null when Update screens is off): the edited screens
         // are put in before the screen shuffle, which connects the lair by them, and written to the ROM after
@@ -131,6 +145,8 @@ namespace FaxanaduRando.Randomizer
             bool Impassable(byte block) => prg[ScreenTables.BlockPropertyImpassableMap + Property(block)] != 0;
             var screens = tilemaps.Select(ToBlocks).ToArray();
             int count = screens.Length;
+            if (FillBlocks.TryGetValue(area, out byte areaFillBlock) && Property(areaFillBlock) != Solid)
+                throw new InvalidOperationException($"{AreaNames[area]} fill block {areaFillBlock:X2} isn't solid");
 
             // the top (up) or bottom of a screen leads nowhere when no screen is linked that way, as at the left and
             // right; a screen linked there stays as it is. fillable when one was linked in the original game
@@ -269,11 +285,18 @@ namespace FaxanaduRando.Randomizer
                     changes.Add(new FloorFill(area, s, x));
                 }
 
-                // each filled block is a plain solid block from around it, the one that packs smallest, else the
-                // one that looks best: two over in the row first, for checkered walls
+                // each filled block is the world's fill block; in a world without one, a plain solid block from
+                // around it, the one that packs smallest, else the one that looks best: two over in the row first,
+                // for checkered walls
                 var common = blocks.Where(b => Property(b) == Solid).GroupBy(b => b).OrderByDescending(g => g.Count()).Select(g => g.Key);
                 foreach (int cell in cells.OrderBy(c => c))
                 {
+                    if (FillBlocks.TryGetValue(area, out byte fillBlock))
+                    {
+                        result[cell] = fillBlock;
+                        continue;
+                    }
+
                     int x = cell % Columns, r = cell / Columns;
                     var candidates = new[] { (x - 2, r), (x + 2, r), (x - 1, r), (x + 1, r), (x, r - 1), (x - 1, r - 1), (x + 1, r - 1), (x, r + 1) }
                         .Where(c => Inside(c.Item1, c.Item2)).Select(c => result[c.Item2 * Columns + c.Item1])
