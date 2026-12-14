@@ -784,8 +784,18 @@ namespace FaxanaduRando.Randomizer
             code.CMP_imm((byte)ItemInitFailure.RemoveAllSprites);
             code.BEQ("@removeAllSprites");
             code.JMP(ROM.Sprite_Remove);
+
+            // clear all sprite slots ourselves, since the randumizer
+            // may override the vanilla routine
             code.Label("@removeAllSprites");
-            code.JMP(ROM.Sprites_RemoveAll);
+            code.LDY_imm(7);
+            code.LDA_imm(0xff); // vanilla does this inside the loop, so we're faster anyway :)
+
+            code.Label("@clearSpriteLoop");
+            code.STA_abs_y(RAM.SpritesOnScreen);
+            code.DEY();
+            code.BPL("@clearSpriteLoop");
+            code.RTS();
 
             // helper to check for any bosses on screen
             // carry set if any boss is present
