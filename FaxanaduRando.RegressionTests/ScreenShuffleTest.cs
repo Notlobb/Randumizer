@@ -23,7 +23,9 @@ namespace FaxanaduRando.RegressionTests
      *
      * Candidates used rarely are listed too, but don't fail the test, and the
      * RarestCount least used candidates with Update screens on, and then with
-     * it off, are shown in tables with their usage with both. Exits with
+     * it off, are shown in tables with their usage with both. Then, for each
+     * setting, the links from the lair's final door room (Zenis screen 1) and
+     * how often each is made, and its distance from the entrance. Exits with
      * 0 when all is well and 1 otherwise. Failing seeds are listed with their flags
      * so they can be reproduced in the randomizer.
      **************************************************************************** */
@@ -48,6 +50,9 @@ namespace FaxanaduRando.RegressionTests
 
         private static readonly bool[] UpdateScreensSettings = { true, false };
 
+        // the scroll table's directions, in its order
+        private static readonly string[] DirectionNames = { "left", "right", "up", "down" };
+
         private sealed record World(string Name, int Area, Func<byte[], Level> Create, Func<bool> Shuffled);
 
         private static readonly World[] Worlds =
@@ -66,6 +71,11 @@ namespace FaxanaduRando.RegressionTests
             public Dictionary<int, List<int>> Candidates { get; } = new();
             public Dictionary<int, Dictionary<int, int>> Used { get; } = Worlds.ToDictionary(w => w.Area, w => new Dictionary<int, int>());
             public Dictionary<int, int> ShuffledSeeds { get; } = Worlds.ToDictionary(w => w.Area, w => 0);
+            // the links from the lair's final door room (screen 1), as "down to 6", and how many seeds have each
+            public Dictionary<string, int> FinalDoorRoomLinks { get; } = new();
+            // the final door room's distance from the entrance (the fewest links between them; -1 when it can't be
+            // reached), and how many seeds have each
+            public Dictionary<int, int> FinalDoorRoomDistances { get; } = new();
             public int Built { get; set; }
         }
 
@@ -144,6 +154,22 @@ namespace FaxanaduRando.RegressionTests
                                 counts.Used[world.Area][screen] = counts.Used[world.Area].GetValueOrDefault(screen) + 1;
                             }
                         }
+
+                        if (world.Area == ScreenTables.AreaEvilOnesLair)
+                        {
+                            for (int direction = 0; direction < 4; direction++)
+                            {
+                                int to = prg[scroll + Zenis.FinalDoorRoom * 4 + direction];
+                                if (to < screens)
+                                {
+                                    string link = $"{DirectionNames[direction]} to {to}";
+                                    counts.FinalDoorRoomLinks[link] = counts.FinalDoorRoomLinks.GetValueOrDefault(link) + 1;
+                                }
+                            }
+
+                            int distance = Distance(prg, scroll, screens, Zenis.ZenisEntrance, Zenis.FinalDoorRoom);
+                            counts.FinalDoorRoomDistances[distance] = counts.FinalDoorRoomDistances.GetValueOrDefault(distance) + 1;
+                        }
                     }
                 }
             }
@@ -202,6 +228,7 @@ namespace FaxanaduRando.RegressionTests
             }
 
             PrintRarest(percentages);
+            PrintFinalDoorRoomLinks(usage);
 
             Console.WriteLine();
             if (otherFailures.Count > 0)
@@ -267,6 +294,61 @@ namespace FaxanaduRando.RegressionTests
                     Console.WriteLine($"  {screen.PadRight(screenWidth)}  {string.Join("  ", cells).TrimEnd()}");
                 }
             }
+        }
+
+        // prints, for each Update screens setting, the links from the lair's final door room (screen 1) and how
+        // often each is made: the share is of the seeds in which the lair is shuffled
+        private static void PrintFinalDoorRoomLinks(Dictionary<bool, Usage> usage)
+        {
+            foreach (bool updateScreens in UpdateScreensSettings)
+            {
+                var counts = usage[updateScreens];
+                int seeds = counts.ShuffledSeeds[ScreenTables.AreaEvilOnesLair];
+                if (seeds == 0)
+                {
+                    continue;
+                }
+
+                Console.WriteLine();
+                Console.WriteLine($"Zenis screen {Zenis.FinalDoorRoom} links with {SettingName(updateScreens)} (lair shuffled in {seeds} seeds):");
+                var links = counts.FinalDoorRoomLinks.OrderByDescending(l => l.Value).ThenBy(l => l.Key).ToList();
+                int width = links.Select(l => l.Key.Length).DefaultIfEmpty(0).Max();
+                foreach (var (link, times) in links)
+                {
+                    Console.WriteLine($"  {link.PadRight(width)}  {times,3}  {100 * times / seeds,3}%");
+                }
+
+                Console.WriteLine($"  distance from the entrance (screen {Zenis.ZenisEntrance}), in links: " +
+                    string.Join(", ", counts.FinalDoorRoomDistances.OrderBy(d => d.Key)
+                        .Select(d => $"{(d.Key < 0 ? "unreachable" : d.Key.ToString())}: {d.Value}")));
+            }
+        }
+
+        // the fewest links from one screen to another, following the scroll table; -1 when it can't be reached
+        private static int Distance(byte[] prg, int scroll, int screens, int from, int to)
+        {
+            var distances = new Dictionary<int, int> { [from] = 0 };
+            var queue = new Queue<int>();
+            queue.Enqueue(from);
+            while (queue.Count > 0)
+            {
+                int screen = queue.Dequeue();
+                if (screen == to)
+                {
+                    return distances[screen];
+                }
+
+                for (int direction = 0; direction < 4; direction++)
+                {
+                    int next = prg[scroll + screen * 4 + direction];
+                    if (next < screens && distances.TryAdd(next, distances[screen] + 1))
+                    {
+                        queue.Enqueue(next);
+                    }
+                }
+            }
+
+            return -1;
         }
 
         // whether a screen is linked to or from any screen of its world
