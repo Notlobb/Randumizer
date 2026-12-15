@@ -1,5 +1,5 @@
 {
-  "Date": "2026-12-14T15:07:42.6699737Z",
+  "Date": "2026-12-15T09:47:24.4087832Z",
   "InputRomSha256": "D88451F0CC4D7FDB3C4534A1396568B9AEBEA41558E860C11D7AAB45589043B5",
   "MetaSeed": 0,
   "Tests": [
@@ -14,7 +14,7 @@
       "BeeProjectiles": 3,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "5CFDBFF4B595DDD417CD8C4214F7C477E9737DD6DD3C503DC0EECBCCF8C4C104",
+      "OutputRomSha256": "4333FC05214C6A1D1290F7A1E461FDD90EBE26F784442666AE3BA1FF0146DB7C",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_RustyMantraTundra",
       "OutputError": null
@@ -30,9 +30,9 @@
       "BeeProjectiles": 3,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "B67FC94A9508862A3F37BFB57E59D6B18014A7548596C0BF354FDA4CBD37A4F4",
-      "OutputSpoilerLogSha256": "A139A068712816723248DF39A659154A51E0E662F28E28C637520F71575941BE",
-      "OutputFileSuffix": "_WorriedMistQueenKey",
+      "OutputRomSha256": "0FA510D28D0B691D49A21228FE17DD1C10D1669DD5BEDD1801FAE9F4018E24E9",
+      "OutputSpoilerLogSha256": "263390C92A5FA4E8DA3AF427D7C28FE1642E516777FA91A2501BD12BF4E62DC3",
+      "OutputFileSuffix": "_PoliteAsianStrider",
       "OutputError": null
     },
     {
@@ -46,9 +46,9 @@
       "BeeProjectiles": 4,
       "MusicSetting": 2,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "56DB40F74DBFD63A077563E03051A389F6F7A6816A8790195FAC027CB945BB07",
+      "OutputRomSha256": "5BD59424734086CE304BE33AA9A60CDA9AC892F01571B15D17FFC2F694C13D17",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_DelightfulSnowPiplup",
+      "OutputFileSuffix": "_FlabbyMarioPoison",
       "OutputError": null
     },
     {
@@ -62,7 +62,7 @@
       "BeeProjectiles": 0,
       "MusicSetting": 2,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "9820392BBC7471DEF8B8D0E8E41A4074FDFF79B0E2723DAAECA3CE32B6EC6AB7",
+      "OutputRomSha256": "9DAEBD27BA1AA2EB5CD187CB22E6F3172AA2A826A14143987F8C321A6CE4EFFA",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -78,7 +78,7 @@
       "BeeProjectiles": 5,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "9136F1468609F41F34DAAFFD5D2C72DCCCF7383B1F81BB610AB96790F0B169B7",
+      "OutputRomSha256": "2176E50233892170F616E6048EA997D98699E1307DAE343E015753666F481C4A",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -94,7 +94,7 @@
       "BeeProjectiles": 1,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "805C0CDEE68710BAC2B8CB2F4C90DE1ED12176CA9DA32AF3E8FF800728BE38D3",
+      "OutputRomSha256": "07907CF71E88C68F294AC6851EF4B83BB62F996BD58A7ABB366B077128CBFA4E",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -110,7 +110,7 @@
       "BeeProjectiles": 4,
       "MusicSetting": 2,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "20BFF0B18C31718DD1B342C22A77C2703D857184AC4E69A5098E472EDBAB983F",
+      "OutputRomSha256": "22A9AC0B2B41E8B51940EB6345D5E0BEBA21CDBA6DA755897655A19E276B6E04",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -126,8 +126,8 @@
       "BeeProjectiles": 5,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "BBF568894793AFB3207D1032E5F6912AF48E1103141CCC821C422F3FE0D43EF5",
-      "OutputSpoilerLogSha256": "B066AAC1519844F507654AF68C37618A1325A2B78F7DFEC811AF4A2F977966B7",
+      "OutputRomSha256": "2D279E13643FA335765830C54C400332B4FAFC025E4DD833245F659AC8DAF195",
+      "OutputSpoilerLogSha256": "2DCB3E5D5075EA5ABCD80770454E53EA0741A5BFADD06C9A03769064F9D63F72",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -142,7 +142,7 @@
       "BeeProjectiles": 1,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "CA1FB808F04C540FE6E4CBA9B7DAB69F5BE5BE237F0C720B2E5C4A60DE7CEB29",
+      "OutputRomSha256": "180B9120E821F4BC1F2BB45AED93147314D669196DE043A1AD2E3AAD59BDCAAE",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_NegativeMonsterBulbasaur",
       "OutputError": null
@@ -158,9 +158,9 @@
       "BeeProjectiles": 0,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "CBECA833F5FC97D1E29CD0DCCBC5BE90DD7DCD393B122A7D9C4820A50B437B6F",
-      "OutputSpoilerLogSha256": "15FE3EAA546CD3C4B5194ED45E83C95F8D004D1C122FA4509F4C06E57A271F2F",
-      "OutputFileSuffix": "_GreasyBeastBattlesuit",
+      "OutputRomSha256": "20D2AE448117511C17AC2511380115161B7AAB9880527E15D22A816081736252",
+      "OutputSpoilerLogSha256": "52C6FC714AFBDB00E9667D9626FCC313B860CC72057BEC27DF5BA67330210018",
+      "OutputFileSuffix": "_SkinnyTitanNaga",
       "OutputError": null
     },
     {
@@ -174,9 +174,9 @@
       "BeeProjectiles": 1,
       "MusicSetting": 2,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "8E28EC0D70FBBDACF97BAB236DAB851BA2E79435BEF336D82355417A07A16F84",
+      "OutputRomSha256": "50F42AB163BCF659F7775C02810B938A66C8D27B5CAB20E201825476EA1F6836",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_NiceAnimalSnake",
+      "OutputFileSuffix": "_ShortClownKing",
       "OutputError": null
     },
     {
@@ -190,7 +190,7 @@
       "BeeProjectiles": 3,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "06F77437A718CE9B50A1221F3493B125D0C705B78C2F9ABF87D9C578B573D35B",
+      "OutputRomSha256": "625E67D507BE718A128BC8D66A1B50D210DA783993280FCF577A096338C34977",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_SlowOnionMoogle",
       "OutputError": null
@@ -206,7 +206,7 @@
       "BeeProjectiles": 2,
       "MusicSetting": 0,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "8B69A44D3C2F16895460AC1393F3617480F0B3A61CA60C1F5B33A6FBA26AEC15",
+      "OutputRomSha256": "36CCC0AC1F13888CFE59500A1D335155C8CDC532FEC9E6CE68E4F1BD725F59C9",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_LargeKillerZelda",
       "OutputError": null
@@ -222,7 +222,7 @@
       "BeeProjectiles": 2,
       "MusicSetting": 0,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "CC2797190457F8F365F4E7CCE9A89263B9A9601020E7529841B2AAE4A06449EC",
+      "OutputRomSha256": "30273DBBD1E29A0212A434C0AB7A1742EBB9D1491DCC68C6B19CCF63BC19FF3C",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -238,7 +238,7 @@
       "BeeProjectiles": 3,
       "MusicSetting": 1,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "F8B034D391DBC033DC577B215310881FF3022B3001683C660C2671B48BDCCD6F",
+      "OutputRomSha256": "0A354DC0ECF92737E75D8503D7A362F104EBA198649C279C793A2506C8623205",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -254,9 +254,9 @@
       "BeeProjectiles": 5,
       "MusicSetting": 2,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "D954C4A9D8BD4A46EBFF6926F231745A72387F4DFF8739FC207335658186AAA8",
-      "OutputSpoilerLogSha256": "18B4E4202BDCC5A587D072942AA2545388048B68655CA98C2D393BA3E3FB5575",
-      "OutputFileSuffix": "_GreasyArcticSwallow",
+      "OutputRomSha256": "C400D2F18B9DCB9949EE7E64FCED014AB9A8E9DD8DE4F2F04642CF41034E39CD",
+      "OutputSpoilerLogSha256": "704277723AE524160B2C3AE83E068E1BC0B8F096FC237F3A29D1EAFDF209BCA0",
+      "OutputFileSuffix": "_EvilAlienGhost",
       "OutputError": null
     },
     {
@@ -270,7 +270,7 @@
       "BeeProjectiles": 4,
       "MusicSetting": 0,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "044A469BA3FB699DA1AABB03325A0C70DD182E95E671F0F2ED17B093F2674615",
+      "OutputRomSha256": "A7E397B3328C99E512AE6EC164E94E23EB18EFB6C95F7FB4C2291E3F47AE286E",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_OrangePirateZelda",
       "OutputError": null
@@ -286,8 +286,8 @@
       "BeeProjectiles": 0,
       "MusicSetting": 2,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "AFCF9B7DAF08BD1EA8A6B437AA9EFB3FB65C75FB90E99916DE6D8526DF0E2BE0",
-      "OutputSpoilerLogSha256": "1B16BE48154543CE08D35617405173DEF1B0C186D1F1409E7DB24B329153AB14",
+      "OutputRomSha256": "7746AF117530B1537D32728858B6F7ED9419212C3EE2C6FA67F33B9D61EC4B14",
+      "OutputSpoilerLogSha256": "027AF3FFB3869034D37B57BD809F29720B24896F235B406A9BB5C7C7F2D897BC",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -302,7 +302,7 @@
       "BeeProjectiles": 2,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "262FED48CF486596C9C8DC745CF80A462331CEC6832F0A4007C3964DF84C1C56",
+      "OutputRomSha256": "5B71C6D1D0EC4653BAFC2AEEB27BB599C70C6D2E1633C855EF58B269864D7696",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_InexpensiveDutchDagger",
       "OutputError": null
@@ -318,9 +318,9 @@
       "BeeProjectiles": 0,
       "MusicSetting": 0,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "773F4049A55E70D981AEC4E8B468AB628B16BA3BB6F2519D5C60087366F96E62",
+      "OutputRomSha256": "D29CA42F02C88EC5FA273B8E2FEA2F7744D5754A6FDF394A2D247783134C304D",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_EagerKingMonodron",
+      "OutputFileSuffix": "_AggressiveArcticDeluge",
       "OutputError": null
     },
     {
@@ -334,7 +334,7 @@
       "BeeProjectiles": 4,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "B9B232184347043A299E7FE9005290CE7628430830C53FA18BDB4413F7F526BE",
+      "OutputRomSha256": "DB4F4C2E642F660257010218B67B5AC23DC8E1A0EB90E465A868204E496A344F",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_GiganticMasconElfRing",
       "OutputError": null
@@ -350,9 +350,9 @@
       "BeeProjectiles": 4,
       "MusicSetting": 0,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "CD9202A249127C1B11B916F3E67CA4740AC8C0D75260B86DBF8E698FD6E867CA",
-      "OutputSpoilerLogSha256": "589FD1D65100B6F1F8EBDB40C63DC456760ECB3F45C456EB3C341CEBB69AC2E5",
-      "OutputFileSuffix": "_BaldDartmoorCook",
+      "OutputRomSha256": "2FDFBEC2C7099E02142D25BFD781E265C138A23988A98B776D4D05EF0C1D93E9",
+      "OutputSpoilerLogSha256": "203887986B06558FA71042D6EE7F9F7E5354BC57C30A7942436702FC43394524",
+      "OutputFileSuffix": "_HolyZeldaFullplate",
       "OutputError": null
     },
     {
@@ -366,7 +366,7 @@
       "BeeProjectiles": 3,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "69A4169F7A84DC94744A6428C2256FFF630E09B81FAF0F3D9BCACAC3DC2C2E7B",
+      "OutputRomSha256": "15CA83EAB90B35CF5000111BC21AD0C2CF5AD9405C4527DA1492210851ADC95C",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_GreenMantraGhost",
       "OutputError": null
@@ -398,9 +398,9 @@
       "BeeProjectiles": 1,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "41EB903898508AF2BBB863E11BC89CA8922F2616D966528EC77E0A01C0CF88C9",
+      "OutputRomSha256": "A1AADA0B607293A590F843A0F1E539A9B0D16FFFBC73E9A042A82741EE4D4060",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_BewilderedMonsterSnowman",
+      "OutputFileSuffix": "_ZealousFencerRedPotion",
       "OutputError": null
     },
     {
@@ -414,8 +414,8 @@
       "BeeProjectiles": 2,
       "MusicSetting": 0,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "044758717D27675CDED7B36C1848DFC8E1E0125FE38A4E34E4FF7E776AB4B96C",
-      "OutputSpoilerLogSha256": "CF7E0792C69B442D35D32C6900208C5E6810531AEDF1B4142D5B0F8FF6917933",
+      "OutputRomSha256": "FF8BACF91A3430D1830BEEFB4748BD07BB5AE90B9444B7B2A1459EA243735D66",
+      "OutputSpoilerLogSha256": "B2E0095E41336E36B6089D890287F174C23E7376D131108D231F844F514F9EE0",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -430,7 +430,7 @@
       "BeeProjectiles": 1,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "BFA82DF87F58CBEA89E11E339158668CC633B2931855F6B69AB604EAD74A6331",
+      "OutputRomSha256": "BEDF6CD68F029AC89FC42A9AEE7EDFC2A680F5FA85AA0E3E3E423C400DC1D690",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -446,8 +446,8 @@
       "BeeProjectiles": 0,
       "MusicSetting": 2,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "7863AC7F2E71C162192D93B23DB31F3B4752107AF580CD91DB4ACAE3B412208F",
-      "OutputSpoilerLogSha256": "A8831C13ABA3D0DB4020FA5E4091558EE723738FAA26C9AC9F406E8CD412C1D7",
+      "OutputRomSha256": "1C97ADFA147BBCB3407D9E68107AE1A7C92E17CFC7A7984C7CEE276E700E882B",
+      "OutputSpoilerLogSha256": "13FD5EE7DFB7B3FD18EEDE0F7DEC2A9E6ED3F6B4FC33B1BD4FC73D17C5EFA543",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -478,8 +478,8 @@
       "BeeProjectiles": 1,
       "MusicSetting": 1,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "4E9DA5584852CC23F19323AE5A9BD5A0CED90FC3489A1411F8815824AE9C7118",
-      "OutputSpoilerLogSha256": "297B2D5DC5E5082B5B0B1EDDC44F7FBCE81B5FC44C0CB5524DBF97B3C2A8D005",
+      "OutputRomSha256": "0CE9568164682456C2EAC4AC6EAC05B1D214FC16CB563107BF760D56B0710FDC",
+      "OutputSpoilerLogSha256": "B39F580A2D486F06D19DA0117D36C0641E309F287625E826996A225B87DB0F1F",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -494,8 +494,8 @@
       "BeeProjectiles": 2,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "DD2FB6750BFAA419E74AFA9FDF3979DFA543FA35B6C8A419AAA7D792FE80A4EE",
-      "OutputSpoilerLogSha256": "46121E3235F23B674BE76D4716A4E873CEC64FE7878BED6B436B86769DBAD409",
+      "OutputRomSha256": "3C675A667FD12453F06C0A9259DD76133F645834A29FA27AA2EA741D6E2B06B3",
+      "OutputSpoilerLogSha256": "42F3D5725F148294ECDA018530FFB47A861972CAD12231B1E77FE10F073C0639",
       "OutputFileSuffix": "_CrazyQueenChocobo",
       "OutputError": null
     },
@@ -510,8 +510,8 @@
       "BeeProjectiles": 2,
       "MusicSetting": 2,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "25D1429C28E34ADB4EB51890572B7024C23A891823C977E21B33144CBD0FA599",
-      "OutputSpoilerLogSha256": "38D8EC2DD9A4545A06F6D7A4EB82A798D37DDACC3E67CC5F87AF61946979CC78",
+      "OutputRomSha256": "2734BC71D3AB3ADF8A0128D097F8E64DD24DED2310C6B25C890AA65C2977E3AB",
+      "OutputSpoilerLogSha256": "F3B4564222E69B73A360019857C8DA3A6DD5ADF93297307C72BEAFA21D94A57E",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -526,9 +526,9 @@
       "BeeProjectiles": 4,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "0DA39E265B07BD09D9BDFBE2172EEBF53799FA30B60AD593C2713CEA123CC44B",
+      "OutputRomSha256": "90B27B457AC2B97AF1E010DD9719686B6A226535B88D94E746F41DA82179FBA6",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_TallOneCook",
+      "OutputFileSuffix": "_AmazingAustralianCreature",
       "OutputError": null
     },
     {
@@ -542,7 +542,7 @@
       "BeeProjectiles": 0,
       "MusicSetting": 1,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "C7AE8A1DFBA6903B3BE88B740466A616DBA292912E57E54CA4A0AFF6A2F53A2F",
+      "OutputRomSha256": "DC6AEEBFD7607362A6A1E6965039DE4E5FF3A48C22B74EDD3D8321AB91A5EEE5",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_QuickRockLargeshield",
       "OutputError": null
@@ -558,8 +558,8 @@
       "BeeProjectiles": 1,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "04A38CBEBFEDBDBA7236FBF620EDE4661AE30C469488B80A4055187FBE467D9F",
-      "OutputSpoilerLogSha256": "E9F377F7212EE4D48ABB5A8E994A054416DEBBADB0961046DBCCD48C853BF62B",
+      "OutputRomSha256": "3745F6511226AFFA700E543683D96F41C5F35E8D1FEE0EA45AFF7629048FBF28",
+      "OutputSpoilerLogSha256": "64450BB6EA5219DB9A62DA2471BA2249F07D2847CFA0CAEA9653EA5304BE1B2E",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -574,9 +574,9 @@
       "BeeProjectiles": 2,
       "MusicSetting": 0,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "09771C0B3AB8694FB48664478362B3196E7C286E59A8CB67D950CD2D6127E323",
+      "OutputRomSha256": "BE75C90D0D54F925D97D5E2ABB6F53824C7FA0E94F83302F132942E6E5EC55AF",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_HappyDeathMattock",
+      "OutputFileSuffix": "_AncientShadowEuraBattlesuit",
       "OutputError": null
     },
     {
@@ -590,8 +590,8 @@
       "BeeProjectiles": 0,
       "MusicSetting": 0,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "EE57A5E9AEC7E4740E61D9B73EB0DEB19981CD6A5FADC474F8D38651445298CF",
-      "OutputSpoilerLogSha256": "BF361AE98CA309A29CB2823FCC4D6D2B137C80889A5F47CEE4B8DFCC0E5229E7",
+      "OutputRomSha256": "BB575E965F4736FA86D9ACCA6A3FC93206CEC9CA6C93C6C779AA94C4C6A4791C",
+      "OutputSpoilerLogSha256": "EB0386C3EDB19B85F604D157BC6699869B311DA452C7FD26B52489938EF714AD",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -622,8 +622,8 @@
       "BeeProjectiles": 5,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "8674FBF4C2E5EC78E7EF0CD368D658C8CA64CFEACA102FE8B602F973C5FAA706",
-      "OutputSpoilerLogSha256": "E1CD6B01DB9A1FDD6F7C829D5C70F9B6EC74ECC87F2CBF27D526521D4F0C27D5",
+      "OutputRomSha256": "9ACBE8FDD3B5A8CDCFA322C8432B269C74061FDCD6621FD7508C4244DCEC3433",
+      "OutputSpoilerLogSha256": "645064DDD9C02F9B32DE644CB5FECE6A83E90B6F3D3DC782BB5E7F3A1433D256",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -638,9 +638,9 @@
       "BeeProjectiles": 0,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "C07CD36BF60636955CD526A5B256782C9D389454FA86F51CB144EAA009E27EF1",
-      "OutputSpoilerLogSha256": "4307BCBA936BED498CF2453537C99C20AB9A483CF5CB8C42A64A7D41D688BA2B",
-      "OutputFileSuffix": "_ConfusedMegaClown",
+      "OutputRomSha256": "8CBC70DBD5C7C4E5FEDC62BB116C6037F8A046372A18B52A85406447D8920245",
+      "OutputSpoilerLogSha256": "8C23D475EF26131491D9FF6DB4620BF34DB3166D4A018783D4EBC47B5E02D803",
+      "OutputFileSuffix": "_BizarreVictimBat",
       "OutputError": null
     },
     {
@@ -654,9 +654,9 @@
       "BeeProjectiles": 4,
       "MusicSetting": 2,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "0708FEB30A054E0E21091F6509B454EAB92AEADFA886AE145DE487C4978D53F3",
-      "OutputSpoilerLogSha256": "69C943F5809A39167D5BFA1C684D92BF6C1931F09B975265B92FC4E231F56311",
-      "OutputFileSuffix": "_ElegantGermanZombie",
+      "OutputRomSha256": "F82E78843EAF52F3CFE402884CFA3B3DD9916247B9D8DBB7CEFC4498088A0A92",
+      "OutputSpoilerLogSha256": "82BBC61636BE6E0DFD591BDB1BFDA6C92B2CB85EC573AB13DB700022F9DE4AF0",
+      "OutputFileSuffix": "_ChillyMetroidLargeshield",
       "OutputError": null
     },
     {
@@ -670,9 +670,9 @@
       "BeeProjectiles": 5,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "5CF62BD01129B182941ED0A6CF4FAF9A7E7ADA9B45BB5137838324638592B5A0",
-      "OutputSpoilerLogSha256": "23EE4EA845B5D75CAF4DD4F7AF238A087BB3882687CCFF9FD69A1F0018985C3E",
-      "OutputFileSuffix": "_SaltyVictimBlackPotion",
+      "OutputRomSha256": "B8DB6D4524543902DB4B080BB9D4ED72A5F069B2CB29A8CC463CC295593EDF6A",
+      "OutputSpoilerLogSha256": "E1F0F510747248267EE3FD153D448C69EA776AC3E437DFCA21EF17DCBC678669",
+      "OutputFileSuffix": "_DazzlingFencerMattock",
       "OutputError": null
     },
     {
@@ -686,8 +686,8 @@
       "BeeProjectiles": 1,
       "MusicSetting": 2,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "06F7B62C8E5F1C91760613510AC1E96F65A3C87653CC5631ED2B6257423DA22F",
-      "OutputSpoilerLogSha256": "FA74AAF53978F4C070F8B41477472013CDD315FF72DC4ECDA6AEF383D63C98A9",
+      "OutputRomSha256": "4AE5D338C219188D9E292E1E3D83CB50326513C615118A84C77E9FE27F0E4CAA",
+      "OutputSpoilerLogSha256": "F3B31CBE71527F1517D45D29602696EF098382BB4034DB417FBAECA82C9DF636",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -702,7 +702,7 @@
       "BeeProjectiles": 4,
       "MusicSetting": 2,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "1CC69EAAB2C19A163A51C5D74B2903E55F2C5A4FE661B2FB05946880F443774B",
+      "OutputRomSha256": "6CC63CB795C7885382FA4331617419177BC79AC5033A517ADC44F4FFDEC1750D",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -718,8 +718,8 @@
       "BeeProjectiles": 4,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "1A1E2406A935C0C9F21779E615A4D23C88507E5476985A5EA96F0103BDAD6FB6",
-      "OutputSpoilerLogSha256": "29AC9B50FCC7A7D87F6A0F32CF6DCDED3936AFE3E01E6D4487D43E3F07116393",
+      "OutputRomSha256": "46FEA27967D3CA137AE228841022151F37B4EDEC5FB34B1925D7AD4F2674D361",
+      "OutputSpoilerLogSha256": "DA5192C31B9A3C2C1C4DE0B9645489260268D3ABA0427518928A065B663F0352",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -734,7 +734,7 @@
       "BeeProjectiles": 4,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "D1C42194D41D7437E0DA11959C81ED4DA91BB3256B175FBACFD634010D0FA6DF",
+      "OutputRomSha256": "6FA59F9912BB727166468CD50FD9AA69E325ACEFDE150458217A299999A02231",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -750,9 +750,9 @@
       "BeeProjectiles": 0,
       "MusicSetting": 0,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "491AF823FC85CD7ACD0EF178F1C4FF03BBEFAFCC6E1AF6426C62DCA795D104E0",
+      "OutputRomSha256": "AA2545A7A0197BCA0A51D83C21EF856B3E2AD2DC8E0A75400AE962D50594A152",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_CalmMistMoogle",
+      "OutputFileSuffix": "_DeliciousShadowEuraPirate",
       "OutputError": null
     },
     {
@@ -766,7 +766,7 @@
       "BeeProjectiles": 4,
       "MusicSetting": 2,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "D3C5E2180C1A98F8398C5A0AED13D79950F8483A364408B45C705D739B5F7723",
+      "OutputRomSha256": "73AF38B367D073768DDA671B53DB8262AA9E769A495CFC163D124BFBB001CA4D",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_WoodenChaosGhost",
       "OutputError": null
@@ -782,8 +782,8 @@
       "BeeProjectiles": 2,
       "MusicSetting": 1,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "2BD10BC6B523DAC12F1C694E44DF2DD1802755C669B1EFBBF40EA17A6E320A1D",
-      "OutputSpoilerLogSha256": "BB76EB1132C2C0273C8A6C15D450CEB3FD6DC5ADC42CD6211131DC2599CFA151",
+      "OutputRomSha256": "21995DD0F0AFB3D9522EA7BCD1898F21591DE7DAD96023F75C33E4E403E859F6",
+      "OutputSpoilerLogSha256": "6B8BF39AB817CFB3A22159FF8618A2ECE5F3EB2FCBBFB0664E20A53418C8697E",
       "OutputFileSuffix": "_QuaintItalianCheese",
       "OutputError": null
     },
@@ -814,9 +814,9 @@
       "BeeProjectiles": 2,
       "MusicSetting": 2,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "BD1E78D0AF0909557EE9C1636B8CD29EC4DE2A1034AAF697A249EE8BC3EF3AD2",
-      "OutputSpoilerLogSha256": "072D3F637CCDADE22CE746BBCC06FFFAA8E1F6F18DF72AFEACF5ED77C40F1791",
-      "OutputFileSuffix": "_BoldVictimFencer",
+      "OutputRomSha256": "FFE7860FEE72F5BE725F49C14457B1D9EBDBEBB14AD532BC439EF1F2CD85A539",
+      "OutputSpoilerLogSha256": "9CF88EB3C2B58DA737628F561CF6E3E1CCB32EDB3292A5B84ABC17D2596317C4",
+      "OutputFileSuffix": "_JuicyZeldaMonster",
       "OutputError": null
     },
     {
@@ -830,9 +830,9 @@
       "BeeProjectiles": 5,
       "MusicSetting": 2,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "30778CAC4A7E430A38E1F65668B26FEB21BB334EA4C92B8F872533216CFAD574",
+      "OutputRomSha256": "2E7AAB9E291211F3747F1C71CC41C5C98A42557FDE9775D8721B7EB0793ACBBD",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_IcyMagicSlime",
+      "OutputFileSuffix": "_ShadowQueenMonster",
       "OutputError": null
     },
     {
@@ -846,9 +846,9 @@
       "BeeProjectiles": 1,
       "MusicSetting": 0,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "CF7005320ADF59E01AC621B59136C8A55F796969CDB019B8407ABACBC4B849DF",
+      "OutputRomSha256": "31958E3DCF4D56BA61A2F40E0D973A306E954A0D986F12F190DCDB944483A90F",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_NeutralAmericanAceKey",
+      "OutputFileSuffix": "_SilverFrenchBeer",
       "OutputError": null
     },
     {
@@ -862,7 +862,7 @@
       "BeeProjectiles": 5,
       "MusicSetting": 2,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "C799CF73E236DA606A06E02896363C0D390EC2FC1E000DA12A995C71AE8321AD",
+      "OutputRomSha256": "ED7F03C6AAA771509266F530940E71AB66E266C12467A239E51403B57823835C",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -878,9 +878,9 @@
       "BeeProjectiles": 4,
       "MusicSetting": 1,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "08373F4E259C5AA3CA46ACA35FD67EC3E21DEC5FAC0E5940E0CAB56FCCAEA69A",
+      "OutputRomSha256": "67D25EB39CFF1DC850D5F57BC054BF9B7CD0E80980F2AAB9B313CDEA75F3C779",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_WeirdMantraBee",
+      "OutputFileSuffix": "_ScaryQueenSlowpoke",
       "OutputError": null
     },
     {
@@ -894,8 +894,8 @@
       "BeeProjectiles": 5,
       "MusicSetting": 0,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "CC8B72E4C8DA638E36CCA5655D6E228AD81282C7DC27FF6865EE5780AC64F255",
-      "OutputSpoilerLogSha256": "E4D0B01B61258BA3E2B2A62CF17A79F45971C3DA49487CEA427326814C1B336C",
+      "OutputRomSha256": "35DAC54F6766033A946F6261E71B90AEBC3963E3C24CA7DF5E7F115BAA4FF591",
+      "OutputSpoilerLogSha256": "3319623F0226DF3A850CDE8BBBE0FAFF2F958FF654F7997DED5AB99D238903D9",
       "OutputFileSuffix": "_EagerForepawJackKey",
       "OutputError": null
     },
@@ -910,7 +910,7 @@
       "BeeProjectiles": 2,
       "MusicSetting": 2,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "046096CD76B57EFFE48E8ED28CF69CF51583C300D933F74D6A3602E4554D1937",
+      "OutputRomSha256": "1AA21326298AB3B3663495E06C01ABDDB2C82C2652FBF05CDF49E3B9448631D0",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -926,7 +926,7 @@
       "BeeProjectiles": 5,
       "MusicSetting": 1,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "9EE6AEC07E61B54B63953187BAE48246DBCAAAF5066D85053B52CF087A1D5108",
+      "OutputRomSha256": "52D8A0074B473B74642F4ADFB6335BD7210B3D7C3E515ED2DBA703B948425B6C",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -942,7 +942,7 @@
       "BeeProjectiles": 4,
       "MusicSetting": 2,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "2BF4449C79C71ED61F73FE1701E61F1DBBB16EF59A9F2E74F9BF537AFB59D519",
+      "OutputRomSha256": "B1FE3E2C010EB39731B06F2720C41E5EE86EEA838AC427AD7FB9425A986E5ED7",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_NoisyOnionThoughts",
       "OutputError": null
@@ -958,9 +958,9 @@
       "BeeProjectiles": 5,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "9EBA49D3A041001EAA5087188426C1F63C4AB770390711D1FA67B353F10165B8",
-      "OutputSpoilerLogSha256": "AA62E283B560CCB396D65909A383EA005609680B21014327C90BA8E103424969",
-      "OutputFileSuffix": "_ObnoxiousBritishLeatherarmour",
+      "OutputRomSha256": "52224D2B028DB85DE09F30BBDD089AF763CAAF407663AA600A865DF4168ACEB9",
+      "OutputSpoilerLogSha256": "ACDDDE632AA0ED671B5B8BB2BFC052A6376AB1BA1B044520B4AF91047C12D750",
+      "OutputFileSuffix": "_AmbitiousDwarvenOintment",
       "OutputError": null
     },
     {
@@ -974,9 +974,9 @@
       "BeeProjectiles": 5,
       "MusicSetting": 1,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "57EEC9332A0884D4AA096FCCA728C8B8C1ED31521D18FA5B78B4C3AC6D12EB9D",
-      "OutputSpoilerLogSha256": "24B04667C6A99F4D16E437D2093BA929051943BA1F0CA04F7F876AD185067FDC",
-      "OutputFileSuffix": "_PolitePirateSnowman",
+      "OutputRomSha256": "5AC989BBBD39342D658D6457D2CA7855A07CE63DD7BF5303A55AB4454AE059F9",
+      "OutputSpoilerLogSha256": "E6434CE90F13519A06091FFE5A485B7453C7BF1E1336B7ED3B1DCD80FDB7EC47",
+      "OutputFileSuffix": "_GiftedGermanEmperor",
       "OutputError": null
     },
     {
@@ -990,7 +990,7 @@
       "BeeProjectiles": 2,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "8949547375B2ABD1102D0C291B12F94E5AC47A31A7DCB8750B13FEAB3A874F9A",
+      "OutputRomSha256": "00A8FB20DA4DA2ABDABDF85F49568A4D347BB7A4C249B14193C52EC4AEEB4189",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -1006,7 +1006,7 @@
       "BeeProjectiles": 3,
       "MusicSetting": 1,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "A7D5BB4BE8BAF960318BC381BB067B8FC19E248D9DA3C11492D229B626DF426B",
+      "OutputRomSha256": "26947A3C9A86A1A85EE888875462B647E0ABA66063BF8BA2C03C9BE39DD280FE",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_FranticWyvernLargeshield",
       "OutputError": null
@@ -1022,7 +1022,7 @@
       "BeeProjectiles": 1,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "F4A7DC32305A3A3BC4D829B29A0E3BF0E58FF69C943BCD7988ADBF6081DBA6C0",
+      "OutputRomSha256": "EE36D1845A5FCF0DFD768E1EE844AB1A3A387DD74B2C097D34BB8A2141D8B904",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_StickySnowAdventure",
       "OutputError": null
@@ -1038,8 +1038,8 @@
       "BeeProjectiles": 2,
       "MusicSetting": 1,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "085B9008B50881ED7226DB04D5DA3C3062F37C3F9147F1462EE0B36382899B6A",
-      "OutputSpoilerLogSha256": "BDDD468F26FC16B1051FD3B2A0372B10AB2FEF3679EADCC1B931560A7715C387",
+      "OutputRomSha256": "FADAE1F753BF71C519A378D1D4E8ECAB6B659D4F9524A5AB7F24F6A5C90B77F1",
+      "OutputSpoilerLogSha256": "50D2FE66CD856EEA95793512E559D37F47EA30609F36DD19A0A4DDE7B91B4AC3",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -1054,10 +1054,10 @@
       "BeeProjectiles": 4,
       "MusicSetting": 2,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": null,
-      "OutputSpoilerLogSha256": null,
+      "OutputRomSha256": "A2EAE0F9AB269FFB26FC2D0765295209E195D5C176BD38FAF05BF5F66B8E5DD2",
+      "OutputSpoilerLogSha256": "972D1AADA2B9B7F47D7A456014A9CF8299315B04557B799D016FC8665CACC129",
       "OutputFileSuffix": null,
-      "OutputError": "Item randomization failed"
+      "OutputError": null
     },
     {
       "Seed": 846161341,
@@ -1070,8 +1070,8 @@
       "BeeProjectiles": 2,
       "MusicSetting": 0,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "D4A68074F3719B03570048E14619F015CA09BE06E31DD0CFF3C1BABFA3E1161E",
-      "OutputSpoilerLogSha256": "084E4DD25D9233260879F9FE1CEDD19FB005C910C9A707D2FE84F08DCF2C0643",
+      "OutputRomSha256": "34DC35B0AB2FB0D44C344CAA2FA3237D6B3921CA700481D3012C00BCCCF566E1",
+      "OutputSpoilerLogSha256": "6C4C16C4508A3D11A6197266250BEF82C46E6CBA4EAEDC3AE0CC23542139B9C7",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -1086,9 +1086,9 @@
       "BeeProjectiles": 3,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "ECFE32AD2DDA1D5F59C47B05D1F9A7BC772753746F9E0CA42B7A126E21E7CC54",
+      "OutputRomSha256": "FDBC9214C690CBDF9F0AF06DF790EE7BA117E1B444CAE5990638FF8D702793CF",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_LongItalianKing",
+      "OutputFileSuffix": "_GiftedItalianPirate",
       "OutputError": null
     },
     {
@@ -1102,8 +1102,8 @@
       "BeeProjectiles": 4,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "034D4C636F2A9DB1D5CD70EA7FB3F5DDC1897044AA1AEC0F60205305240B1A0D",
-      "OutputSpoilerLogSha256": "E2373DAF02B9EBAE17AB96458C1ABB3CD29B51B1DABC2F915233734493E2DF14",
+      "OutputRomSha256": "3B58B7DB45C2CA01526EBE51755567A86E72DBB204A00E83B05326B8D8648F02",
+      "OutputSpoilerLogSha256": "80DF0818EF414D2619C5C84DC70020DEBCFA8C7FEFDDE21D31EEE049520F3828",
       "OutputFileSuffix": "_QuaintMagicWyvern",
       "OutputError": null
     },
@@ -1118,8 +1118,8 @@
       "BeeProjectiles": 0,
       "MusicSetting": 0,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "591EEC7435001CC0AB01ACE5E90B816D744433F418060C766948872144584A5C",
-      "OutputSpoilerLogSha256": "6517095E5842FB2E980BFAACAA888AF612EE198BC9E0777BA6C1667C8FFC1C34",
+      "OutputRomSha256": "1A527F0865E9A9475D0CDCBB0651A46DDB493482EC8BF5C0F54C7C7699B32C1A",
+      "OutputSpoilerLogSha256": "F52F46535944CC1F91A123369986FF08B309EEB5066E7E08DCB107CC32A05066",
       "OutputFileSuffix": "_SolidFireQueen",
       "OutputError": null
     },
@@ -1134,8 +1134,8 @@
       "BeeProjectiles": 4,
       "MusicSetting": 0,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "46811BE66E33F26B465C5A70D341F57038FC37325950F485EF82E37F653E2486",
-      "OutputSpoilerLogSha256": "8FB06D99A4FC64CFE6FC9DB0139C6A866C4A808FF84A5633D350021CED1776DE",
+      "OutputRomSha256": "C0DDCEB0AA3C76FD56A9A9D1A5B4D0FE246F48B3F36E06E1C0567008AF568FCA",
+      "OutputSpoilerLogSha256": "93926F4A50E946550E93C71DB268EBDC4201A21820E535D6D7E6379A818BD5C2",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -1150,7 +1150,7 @@
       "BeeProjectiles": 2,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "8F3D427B9EA4C7A141C38BE0D640099565D723CF37164C52EC985F2722E41FA8",
+      "OutputRomSha256": "51E1A208D31AB1AB0AA1C35BE61D32B2A9B0947D85031E162260390A814C7FF3",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -1166,7 +1166,7 @@
       "BeeProjectiles": 3,
       "MusicSetting": 0,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "65CFE9B6BE1BFC3272258CB71285F3B8D86FF9DC5DF19BAD50A52F858855DE2C",
+      "OutputRomSha256": "9D9C77189ECC1BBB3EAB55B0EE3C2C8D705B1DDEA8612B993CB51116E6EF97AF",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_ObedientQueenElixir",
       "OutputError": null
@@ -1182,9 +1182,9 @@
       "BeeProjectiles": 4,
       "MusicSetting": 2,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "CB12AD3B683876B00142159A9CC0F5D9F2C3E2F186045921829D7476515DBDD9",
-      "OutputSpoilerLogSha256": "C27634B2522C348C71AAA4CA3BBC7933FF2AF3F5C583B3B26D4CE9FE3EEF061C",
-      "OutputFileSuffix": "_ShapelyTilteCapitalist",
+      "OutputRomSha256": "747B6DD898CA1D5BE367BF29A932C780C3919A7690FF0FFE95AFA92F3B30634D",
+      "OutputSpoilerLogSha256": "5BABFC57A474F88BE78D2F93956B1081E0DE5BE202569B77D7A17FABD1CF7256",
+      "OutputFileSuffix": "_SillyChaosDiver",
       "OutputError": null
     },
     {
@@ -1198,9 +1198,9 @@
       "BeeProjectiles": 5,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "192D28FF260E12557EBF19CE674DD3804F11FE35F7027725CF61E81B478471D1",
-      "OutputSpoilerLogSha256": "1549EBC7B3A25D72AEE088675E05E4F6F7AF23DF854C5523EE389A716D38DF6A",
-      "OutputFileSuffix": "_HolyTundraGuy",
+      "OutputRomSha256": "E6A7CB9A26681DCFC7CE2E73288386BD65738A2FF02EE90487A64C079ED8B1DB",
+      "OutputSpoilerLogSha256": "CFAB40B7C1E86F6CA0AF2FA6DB62F92CA76AB45A156FC7028FDC00BCB2E0C742",
+      "OutputFileSuffix": "_YellowClownDictator",
       "OutputError": null
     },
     {
@@ -1214,9 +1214,9 @@
       "BeeProjectiles": 0,
       "MusicSetting": 0,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "63474E1C67C40EC0BA471B6CD0D990666E1B03CB54DAFA1ED2B4A9EC24E9D7E0",
-      "OutputSpoilerLogSha256": "D726E484546BC434084671575DB663A45FA41F6DA0DB4C25D85397BEA14758B4",
-      "OutputFileSuffix": "_PurpleOnionMagicshield",
+      "OutputRomSha256": "F550F36DF45AF5BC33788BA57FC00FB198604E9BAC3D0F7FA7668BCCD9417750",
+      "OutputSpoilerLogSha256": "21C2560AF32C14EDE964EE04DDE57683902BD877CE65F7696F1F0EF35E88D1E9",
+      "OutputFileSuffix": "_HilariousMantraMonster",
       "OutputError": null
     },
     {
@@ -1230,7 +1230,7 @@
       "BeeProjectiles": 0,
       "MusicSetting": 0,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "118B9836BD6D77BABFD6EC9FEF6BECA422FD27F62E3B53FB56FCE3DD2F1E15EC",
+      "OutputRomSha256": "3A1F61720FC40E6F283C86393CBC81B4766BE3B715559D0A4D9EF1CC045C4B45",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -1246,8 +1246,8 @@
       "BeeProjectiles": 5,
       "MusicSetting": 1,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "DE085810A72C2973D4ACB879AB0AAEE5CB4801B8BE8D1608337A733AA4C0A749",
-      "OutputSpoilerLogSha256": "51873693041A58B5649B996E6139A7B9EDD498E2540E870CBFC908A7E07371E1",
+      "OutputRomSha256": "82C7525181F9E629DDB2A090C24BEC66F0E12D310E65D6B08168EC5E16AD09BE",
+      "OutputSpoilerLogSha256": "E90F2EE59470351B03D20C8939D317F2A126614035F36697B54963CB993C68C1",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -1262,7 +1262,7 @@
       "BeeProjectiles": 1,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "C0C6515E2E4B38DCBC34E4EE4C29F2102BFEAC2949A381F66D771F77E71D2529",
+      "OutputRomSha256": "1947BBAF53E3AAFFB90719A544C9784D3BD5558905B6A9EF800AFBC7E92FEB2B",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_ShiningAmericanGiantblade",
       "OutputError": null
@@ -1278,8 +1278,8 @@
       "BeeProjectiles": 5,
       "MusicSetting": 0,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "A65DEE6E94D732B0D8BE55750BA339FD728D0ED8F91BB0112DF2B331A5E35413",
-      "OutputSpoilerLogSha256": "372B0B8E4FCF3728657D8E70A257787FC99492D87E529A449EC93FDBCBEBC6F8",
+      "OutputRomSha256": "295C03DD7A48E99DF8318EEBDDB1750B8B215B1E0B6395870DD595874418F0E5",
+      "OutputSpoilerLogSha256": "BFD725D8BB2967C3F910E1D0594B61AC23B3D4DBFC66BE8E6DD9254D3DB4B0D5",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -1294,9 +1294,9 @@
       "BeeProjectiles": 3,
       "MusicSetting": 2,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "067019AA1FC3B47C3E11BE829CDF2FE9A66FE9EF10C738EDD9F782450B375599",
-      "OutputSpoilerLogSha256": "E852EAE2A7A2807B970517A31DC13331E46D5D02788AE21DC77AD276AE1637CA",
-      "OutputFileSuffix": "_HugeAfricanKingKey",
+      "OutputRomSha256": "314FD3FB7005D30D111E34E16BCC7ECF967F41FDF6D45FD20940C4799B307B26",
+      "OutputSpoilerLogSha256": "8640B7D0C1322B45AEFBCA9562D5A80055560AE3903E4EB37EBE5D308EB1AABA",
+      "OutputFileSuffix": "_GreasyBranchAlien",
       "OutputError": null
     },
     {
@@ -1310,9 +1310,9 @@
       "BeeProjectiles": 0,
       "MusicSetting": 1,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "BC9D65CB848CD85B6627FC34E4E092A20FD0A512883E48A09B6E2FC3241B7779",
-      "OutputSpoilerLogSha256": "FD40C81455A2A0425162AC851B6F97BF235170280B63833E4F13CB7D89DA958C",
-      "OutputFileSuffix": "_SpicyQueenThunder",
+      "OutputRomSha256": "FEC5CCA9F7474A99B573F631D80387C5421441B73AF793D7CE5D5B1EDCF1F24C",
+      "OutputSpoilerLogSha256": "918321646014E14F4BC684CC37B77D2E61664E052284DF0EF9FCC3BAE620D4C6",
+      "OutputFileSuffix": "_WittyNorwegianQuest",
       "OutputError": null
     },
     {
@@ -1326,7 +1326,7 @@
       "BeeProjectiles": 1,
       "MusicSetting": 1,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "930006410A19E35386661F7C62CEA5281375FACD9EC40BE68378D868C516415C",
+      "OutputRomSha256": "CE95F9991740A89EE4E09FE2AEE45F9BD90253315A5C0018221C5B6210BD76E0",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_TrustworthyBritishBook",
       "OutputError": null
@@ -1342,9 +1342,9 @@
       "BeeProjectiles": 3,
       "MusicSetting": 0,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "F884E4AA3AA5FDE8FA439219CCD269AA2B0A4D7521E8BAFABA79966B05E89FA6",
+      "OutputRomSha256": "7E28C739DD414D43C2DC59206BF7EC8F71D92FF5534A6F9E3C102BE7DDF0DB0A",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_PowerfulCheeseLobster",
+      "OutputFileSuffix": "_EagerFrenchPirate",
       "OutputError": null
     },
     {
@@ -1358,8 +1358,8 @@
       "BeeProjectiles": 4,
       "MusicSetting": 2,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "9679B4666C747FBEE64B9425985AFD7A52AE925C038F6E379FABCF479FE68483",
-      "OutputSpoilerLogSha256": "C859498E0924963FD57D4DCB650D0F3D8EA049B6A36FC3736E10D91D22E6594A",
+      "OutputRomSha256": "AB95B2AC17E0760D3C2D4230FCAB8316FE503EE6D3BAB2E8C25AC6A3068B9A14",
+      "OutputSpoilerLogSha256": "E5BC6AF5940770019017C2A8134E8765FDC6B844E2B10649A00A244678D906D4",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -1374,8 +1374,8 @@
       "BeeProjectiles": 2,
       "MusicSetting": 1,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "D12E6984C2FCDF9B9C7EE74A48B629E2ABFC273D844C730D1A52BBE7D58CE910",
-      "OutputSpoilerLogSha256": "8A238F8BD9C14489D32E8325E21DBC77165B8F448CD49CBEF3F6480774856902",
+      "OutputRomSha256": "A03FADCEA702ABF063D17970B8FF3702D5618246A5A7E296D85FC4AAC62EC9F0",
+      "OutputSpoilerLogSha256": "FA2350A18ECED1A9BCCB097445D461AC74C30E5A613098E96566FEB0CA149FE6",
       "OutputFileSuffix": null,
       "OutputError": null
     },
@@ -1390,7 +1390,7 @@
       "BeeProjectiles": 0,
       "MusicSetting": 2,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "C876E4BDB780EB0D48C5F38218A283B317351C1872CC6621726BC94088137711",
+      "OutputRomSha256": "747ACCE7F3AB1518F0FFD738C900F078EA264BCBE49D3ED709ECBDF3E29967D2",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -1422,9 +1422,9 @@
       "BeeProjectiles": 2,
       "MusicSetting": 0,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "139FC5F4C00A55A990EEDC888DFF4CA2E3A9AEE979DB3D74ADD35227F6FCE75C",
-      "OutputSpoilerLogSha256": "123A5D9911A9630081E944F2CE6BD699A32A47DCB67D05FB138EC83EA6207BA6",
-      "OutputFileSuffix": "_TrustworthyOnionBattlehelmet",
+      "OutputRomSha256": "EC1C5B4E24C753503B0737F103F57973E36CC64E1B78751B214254D3C866ACD2",
+      "OutputSpoilerLogSha256": "51B81FDFC3D9902FC03F19EF80FA963F507FB119D3419807A38DEBD5EF621C58",
+      "OutputFileSuffix": "_UnexpectedAustralianSnowman",
       "OutputError": null
     },
     {
@@ -1438,9 +1438,9 @@
       "BeeProjectiles": 4,
       "MusicSetting": 1,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "7632A92788F711A4910506259F06CDD495D93455A1FA47F4426428EB95D50134",
-      "OutputSpoilerLogSha256": "A466FDC394B810F5D6CAED298266E7AD05E6A3CF1DB53820B29C065C6D6B7063",
-      "OutputFileSuffix": "_ShortSnakeSkeleton",
+      "OutputRomSha256": "91B764BE35C2499AA14A0D36561AB86E1A492BEA669C45E73FA2F8AAB94631DE",
+      "OutputSpoilerLogSha256": "C2F19A5A5A0C0037EEE368593E591368AD91B11557B8DA0025353C0CDD9925D2",
+      "OutputFileSuffix": "_BoringCanadianPiplup",
       "OutputError": null
     },
     {
@@ -1454,7 +1454,7 @@
       "BeeProjectiles": 0,
       "MusicSetting": 0,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "25068251F7F5E0A0B46060DD1A0863D6AEAFB47091FB022DE146EA569540D4C2",
+      "OutputRomSha256": "0208612057A16C9559FEBEA6640A496AD59FB5A9D75301DB691DB74621FB7761",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -1470,7 +1470,7 @@
       "BeeProjectiles": 3,
       "MusicSetting": 1,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "AC43932238B221E6A326A258F4DCAADC5CE128CD5C7A8FEEE6185E7CB2EAAAC6",
+      "OutputRomSha256": "4DC8F8C5970444CF29BD3F8259665E5F3E2F775CEC8F183C88A971C30AF1082F",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": "_MassiveDuckMattock",
       "OutputError": null
@@ -1486,8 +1486,8 @@
       "BeeProjectiles": 5,
       "MusicSetting": 0,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "CC3C7A33E6B10C306564F194CC5C0C18F18AAA5266D73353290BC7998B1C3B6B",
-      "OutputSpoilerLogSha256": "DC151F0EE9E0C115718CB69E2E034BD42E83B51B5A4FBBA692C998DE7381AA40",
+      "OutputRomSha256": "0ACF7C4CC64A8A3F9BA7AB850496895C9C4F6078D464BE34CD376AD3EE462646",
+      "OutputSpoilerLogSha256": "450CE6DDC7747BC960C2A9DF105F6E58680693C795DFAE2554C2F8555627D1BB",
       "OutputFileSuffix": "_GiantArcticCook",
       "OutputError": null
     },
@@ -1502,9 +1502,9 @@
       "BeeProjectiles": 0,
       "MusicSetting": 2,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "8838567C0793BD9A6B5DE71EF6B4D006AB7717A8AFA10CDE7D9305968690D831",
+      "OutputRomSha256": "FACA9167B150A2855DC00FE7E335553D385BBFDDA6E6701C9FEFB23632779045",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_ShadyGiantParty",
+      "OutputFileSuffix": "_ThoughtlessQueenJokerKey",
       "OutputError": null
     },
     {
@@ -1518,7 +1518,7 @@
       "BeeProjectiles": 1,
       "MusicSetting": 0,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "D223CDEF0EFF2563D986A41ADE2EE06D2BD9A7AADF34F6545157E71B19AAB263",
+      "OutputRomSha256": "F29F085774D55654E4726BFCDF8A5D9F7D4E08C42B15BFAB5D854C1BABD84DEE",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -1534,7 +1534,7 @@
       "BeeProjectiles": 5,
       "MusicSetting": 1,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "82F56F1C615B21957A7A98100299AE8E2116BEC70AA820293C046B09BBDA5B77",
+      "OutputRomSha256": "E48FF14D67E7658CC51883A663D15DA8D477C49FCC0511FE723C54864BCBB7EC",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -1550,9 +1550,9 @@
       "BeeProjectiles": 0,
       "MusicSetting": 1,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "D1071A694DA07C80B4D25BFFD6A097C0FF4682BC2FCCFBED1E62D4F6228CDD4F",
+      "OutputRomSha256": "1E1F2B4FA411E166711D06B90ACF2BA3ACDB3B8F1DDA9B30C0C9B986FBD41DB2",
       "OutputSpoilerLogSha256": null,
-      "OutputFileSuffix": "_NeutralTilteGrieve",
+      "OutputFileSuffix": "_SlimyDartmoorLamp",
       "OutputError": null
     },
     {
@@ -1566,7 +1566,7 @@
       "BeeProjectiles": 1,
       "MusicSetting": 0,
       "SoundtrackSetting": 1,
-      "OutputRomSha256": "900C90EB252E2FBF1F233ACFEED51C2D0330E7310E07A8FC86F6C0151F995BCE",
+      "OutputRomSha256": "C5A812F2DBA20E75654CF579572121FB7F30302278A7A9F25F6FB8131A8DF21E",
       "OutputSpoilerLogSha256": null,
       "OutputFileSuffix": null,
       "OutputError": null
@@ -1582,9 +1582,9 @@
       "BeeProjectiles": 2,
       "MusicSetting": 1,
       "SoundtrackSetting": 0,
-      "OutputRomSha256": "EB8D067A0472AE480B3FADED2B5FDBC4FEDC5108F46B9E2A1A9B4942A3D3AC60",
-      "OutputSpoilerLogSha256": "9CEB480174CF391D1E7739B0D8B2B9845C33F37BA21D37298B83269A4ADA507F",
-      "OutputFileSuffix": "_MuscularCheeseTundra",
+      "OutputRomSha256": "58816AB55D7F01E1906F8BF958AD2D34C08DFD06638B9F1A136E724717601DBC",
+      "OutputSpoilerLogSha256": "2107FDDFA00286E3849C31124EA1A2B48C8A06222728E8937E84D40B416D5D6F",
+      "OutputFileSuffix": "_AggressiveTimeGiantblade",
       "OutputError": null
     },
     {
@@ -1598,8 +1598,8 @@
       "BeeProjectiles": 5,
       "MusicSetting": 2,
       "SoundtrackSetting": 2,
-      "OutputRomSha256": "065643E7B20DCBF0D77D588805B5E17C6B7024F312E1C3EBBC51F971FF8F35EB",
-      "OutputSpoilerLogSha256": "E0F37DC215E939B52DD0B4FE8CDF790D4AF1C38DB53B33B61121CE642D62A89D",
+      "OutputRomSha256": "5E4D5201D6D52F1ACD54B8E93AA4CAEAB9BB8DD6D097C28E03E66B4E6FCDC1EA",
+      "OutputSpoilerLogSha256": "B294117DD97C60D4E50AFA3BB7CC0BFC17934B1DDE08A3E0728BF53C0077B226",
       "OutputFileSuffix": null,
       "OutputError": null
     }
