@@ -179,6 +179,9 @@ namespace FaxanaduRando.Randomizer
         {
         }
 
+        // the most attempts at the screen shuffle, for all the worlds together (RandomizeScreens)
+        public const uint MaxScreenAttempts = 1000000;
+
         public abstract void SetupScreens();
         public abstract void GetEnds(ref List<Screen> startScreens, ref List<Screen> endScreens, Random random);
         public abstract List<Screen> GetCandidates(Random random);
@@ -199,8 +202,9 @@ namespace FaxanaduRando.Randomizer
             var endScreens = new List<Screen>();
             GetEnds(ref startScreens, ref endScreens, random);
 
+            // the attempts are shared by all the worlds
             bool result = false;
-            while (!result && attempts < 200000)
+            while (!result && attempts < MaxScreenAttempts)
             {
                 attempts++;
                 foreach (var screen in Screens)

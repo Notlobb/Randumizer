@@ -43,6 +43,7 @@ namespace FaxanaduRando.Randomizer
         public ItemRandomizer(Random random)
         {
             Rand = random;
+            Sprite.OverworldEquipment.Clear();
             if (ItemOptions.ShuffleItems != ItemOptions.ItemShuffle.Mixed)
             {
                 shopIdDictionary.Remove(Sprite.SpriteId.RockSnakeOrJokerKey);
@@ -154,6 +155,10 @@ namespace FaxanaduRando.Randomizer
                     {
                         extraItems.Add(Sprite.SpriteId.Elixir);
                     }
+
+                    // some equipment from the shops joins the items shuffled with the overworld
+                    ChooseOverworldEquipment(startingWeapon, startingSpell, spells);
+                    extraItems.AddRange(Sprite.OverworldEquipment.Keys);
                 }
 
                 ids.AddRange(extraItems);
@@ -227,6 +232,16 @@ namespace FaxanaduRando.Randomizer
             }
 
             shopIds.AddRange(spells);
+
+            // the overworld equipment left the shops for the overworld items, which make up for it: as many of
+            // them (toShopIds) come back to the shops and gifts as went in
+            foreach (var equipment in Sprite.OverworldEquipment.Values)
+            {
+                if (!shopIds.Remove(equipment))
+                {
+                    throw new InvalidOperationException($"Overworld equipment {equipment} isn't in the shops");
+                }
+            }
 
             foreach (var id in toShopIds)
             {
@@ -415,6 +430,50 @@ namespace FaxanaduRando.Randomizer
             giftRandomizer.AddToContent(content);
             AdjustIntroItem();
             return true;
+        }
+
+        // picks the equipment that joins the overworld items, one piece per overworld equipment sprite, from the
+        // equipment the shops would otherwise get (as ShuffleItems adds it to shopIds): Giant Blade, Studded Mail,
+        // Full Plate, Large Shield, Magic Shield, the weapons not guaranteed in Eolis and the spells (but the one
+        // guaranteed in Eolis). each piece gets a sprite, its shop ID for the logic, and goes in
+        // Sprite.OverworldEquipment
+        private void ChooseOverworldEquipment(ShopRandomizer.Id startingWeapon, ShopRandomizer.Id startingSpell,
+                                              List<ShopRandomizer.Id> spells)
+        {
+            var candidates = new List<ShopRandomizer.Id>
+            {
+                ShopRandomizer.Id.Giantblade,
+                ShopRandomizer.Id.Studdedmail,
+                ShopRandomizer.Id.Fullplate,
+                ShopRandomizer.Id.Largeshield,
+                ShopRandomizer.Id.Magicshield,
+            };
+
+            if (ItemOptions.StartingWeapon == ItemOptions.StartingWeaponOptions.NoGuaranteed ||
+                ItemOptions.StartingWeapon == ItemOptions.StartingWeaponOptions.GuaranteeOnlyWithNoSpells)
+            {
+                candidates.Add(ShopRandomizer.Id.Dagger);
+                candidates.Add(ShopRandomizer.Id.Longsword);
+            }
+            else if (startingWeapon == ShopRandomizer.Id.Dagger)
+            {
+                candidates.Add(ShopRandomizer.Id.Longsword);
+            }
+
+            if (!ItemOptions.GuaranteeStartingSpell)
+            {
+                candidates.Add(startingSpell);
+            }
+
+            candidates.AddRange(spells);
+
+            Util.ShuffleList(candidates, 0, candidates.Count - 1, Rand);
+            for (int i = 0; i < Sprite.OverworldEquipmentIds.Length && i < candidates.Count; i++)
+            {
+                var sprite = Sprite.OverworldEquipmentIds[i];
+                Sprite.OverworldEquipment[sprite] = candidates[i];
+                shopIdDictionary[sprite] = candidates[i];
+            }
         }
 
         private void SetIds(List<Sprite.SpriteId> ids, int startIndex, int endIndex,

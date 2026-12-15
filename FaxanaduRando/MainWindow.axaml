@@ -236,11 +236,11 @@
 
 					<TextBlock Grid.Column="2" Grid.Row="4" Text="Big items:" VerticalAlignment="Center" Margin="0,1,8,1"/>
 					<ComboBox Name="bigItemSpawnsComboBox" Grid.Column="4" Grid.Row="4" ItemsSource="{StaticResource bigItemSpawnsSettings}" Margin="0,1"
-                              ToolTip.Tip="Change how 'big' items spawn, this includes the items that are normally locked behind a boss"/>
+                              ToolTip.Tip="Change how 'big' items spawn, this includes the items that are normally locked behind a boss, and the keys, rings and equipment that can appear in the overworld when mixing item types fully (these always spawn with Unchanged)"/>
 
 					<TextBlock Grid.Column="2" Grid.Row="5" Text="Item shuffle:" VerticalAlignment="Center" Margin="0,1,8,1"/>
 					<ComboBox Name="itemShuffleComboBox" Grid.Column="4" Grid.Row="5" ItemsSource="{StaticResource itemShuffleSettings}" Margin="0,1"
-                              ToolTip.Tip="Change how to shuffle items. Mixing types fully will allow for some key items to appear in the overworld that normally would not."/>
+                              ToolTip.Tip="Change how to shuffle items. Mixing types fully will allow for some key items, and up to four pieces of equipment (weapons, armor, shields or spells) from the shops, to appear in the overworld that normally would not."/>
 
 					<TextBlock Grid.Column="2" Grid.Row="6" Text="Key requirements:" VerticalAlignment="Center" Margin="0,1,8,1"/>
 					<ComboBox Name="keyRandomizationComboBox" Grid.Column="4" Grid.Row="6" ItemsSource="{StaticResource randomizeKeysSettings}" Margin="0,1"

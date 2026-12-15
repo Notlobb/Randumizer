@@ -104,25 +104,44 @@ namespace FaxanaduRando.Randomizer
 
             var spriteToItem = new Dictionary<Sprite.SpriteId, OverworldItem>();
 
+            // the overworld rings, keys and equipment count as big items: locked behind the bosses on their screen
+            // when big items are, and otherwise always shown (also with big items unchanged, since the game has
+            // none of them in the overworld)
+            var bigItemReveal = ItemOptions.BigItemSpawns == ItemOptions.BigItemSpawning.AlwaysLockBehindBosses ?
+                ItemRevealCondition.NoBosses : ItemRevealCondition.Always;
+
             if (ItemOptions.ShuffleItems == ItemOptions.ItemShuffle.Mixed)
             {
                 AsmHacks.ConfigureGiftItemSprites(content, levels, spriteToItem,
-                    ItemOptions.BigItemSpawns == ItemOptions.BigItemSpawning.Unchanged);
+                    ItemOptions.BigItemSpawns == ItemOptions.BigItemSpawning.Unchanged, bigItemReveal);
             }
-
-            // OverworldItemSubsystem should be called only once in a randomization
-            if (spriteToItem.Count > 0)
-            {
-                OverworldItemSubsystem.Apply(content, alloc, spriteToItem, true);
-            }
-
-            var spriteBehaviourTable = new Table(Section.GetOffset(14, ROM.SpriteBehaviorScriptTable), 100, 2, content);
 
             var itemRandomizer = new ItemRandomizer(random);
             if (!itemRandomizer.ShuffleItems(levels, shopRandomizer, giftRandomizer, doorRandomizer, segmentRandomizer, content, out uint attempts))
             {
                 throw new RandomizationException("Item randomization failed");
             }
+
+            // the equipment the item shuffle chose to join the overworld items (with the Mixed item shuffle).
+            // there while the hero doesn't have it, as the gift items are, and a big item like them
+            foreach (var equipment in Sprite.OverworldEquipment)
+            {
+                spriteToItem.Add(equipment.Key,
+                    new OverworldItem((ItemId)equipment.Value,
+                        ItemInitCondition.NotOwned,
+                        ItemInitFailure.RemoveSelf,
+                        bigItemReveal));
+            }
+
+            // OverworldItemSubsystem should be called only once in a randomization. after the item shuffle, which
+            // chooses the overworld equipment (the shuffle allocates nothing, so the subsystem's code and graphics
+            // land where they would before it)
+            if (spriteToItem.Count > 0)
+            {
+                OverworldItemSubsystem.Apply(content, alloc, spriteToItem, true);
+            }
+
+            var spriteBehaviourTable = new Table(Section.GetOffset(14, ROM.SpriteBehaviorScriptTable), 100, 2, content);
 
             doorRandomizer.FinalizeWorlds(levels, random, content);
 

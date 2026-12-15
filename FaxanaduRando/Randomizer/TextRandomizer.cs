@@ -1745,6 +1745,11 @@ namespace FaxanaduRando.Randomizer
 
                     itemTexts.Add(itemText);
                 }
+                else if (Sprite.OverworldEquipment.TryGetValue(item.Id, out var equipment))
+                {
+                    // overworld equipment is named as in the shops
+                    itemTexts.Add(equipment.ToString());
+                }
             }
 
             return itemTexts;

@@ -420,7 +420,8 @@ namespace FaxanaduRando.Randomizer
         // repurposes five vanilla sprite IDs as collectible gift items
         // using the OverworldItemSubsystem
         public static void ConfigureGiftItemSprites(byte[] content, List<Level> levels,
-            Dictionary<Sprite.SpriteId, OverworldItem> spriteToItem, bool ignoreWingBootsQuestRequirement)
+            Dictionary<Sprite.SpriteId, OverworldItem> spriteToItem, bool ignoreWingBootsQuestRequirement,
+            ItemRevealCondition revealCondition)
         {
             // overworld items used to require the quest check removed; non-unchanged big-item
             // spawning already removes it, so this check only prevents writing the same patch twice
@@ -468,37 +469,39 @@ namespace FaxanaduRando.Randomizer
              * Sprite 54: Child         -> Ring of Dworf
              * Sprite 56: Martial Arts  -> Ace Key
              * Sprite 80: Mattock       -> Ruby Ring
+             *
+             * They're big items, revealed by revealCondition.
              * ************************************************/
 
             spriteToItem.Add(Sprite.SpriteId.RockSnakeOrJokerKey,
                 new OverworldItem(ItemId.KeyJo,
                     ItemInitCondition.Always,
                     ItemInitFailure.RemoveSelf,
-                    ItemRevealCondition.Always));
+                    revealCondition));
 
             spriteToItem.Add(Sprite.SpriteId.RingDemon,
                 new OverworldItem(ItemId.DemonsRing,
                     ItemInitCondition.NotOwned,
                     ItemInitFailure.RemoveSelf,
-                    ItemRevealCondition.Always));
+                    revealCondition));
 
             spriteToItem.Add(Sprite.SpriteId.RingDworf,
                 new OverworldItem(ItemId.RingOfDworf,
                     ItemInitCondition.NotOwned,
                     ItemInitFailure.RemoveSelf,
-                    ItemRevealCondition.Always));
+                    revealCondition));
 
             spriteToItem.Add(Sprite.SpriteId.KeyAce,
                 new OverworldItem(ItemId.KeyA,
                     ItemInitCondition.Always,
                     ItemInitFailure.RemoveSelf,
-                    ItemRevealCondition.Always));
+                    revealCondition));
 
             spriteToItem.Add(Sprite.SpriteId.MattockOrRingRuby,
                 new OverworldItem(ItemId.RingOfRuby,
                     ItemInitCondition.NotOwned,
                     ItemInitFailure.RemoveSelf,
-                    ItemRevealCondition.Always));
+                    revealCondition));
         }
 
         public static int DynamicHackPoisonAsManaPotion(byte[] content, ushort cpu_addr)

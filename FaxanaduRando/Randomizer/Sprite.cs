@@ -122,6 +122,21 @@ namespace FaxanaduRando.Randomizer
             SpriteId.BurrowingCyclops,
         };
 
+        // sprite IDs no screen, game code or other randomization uses (0, and the unused enemies 22, 37 and 41),
+        // given equipment from the shops by the overworld item subsystem when equipment joins the overworld
+        // items (with the Mixed item shuffle): one piece of equipment each, so at most this many per seed
+        public static readonly SpriteId[] OverworldEquipmentIds =
+        {
+            (SpriteId)0,
+            (SpriteId)22,
+            (SpriteId)37,
+            (SpriteId)41,
+        };
+
+        // this randomization's overworld equipment: the sprite each piece is given, and the piece (cleared and
+        // filled by the item shuffle)
+        public static Dictionary<SpriteId, ShopRandomizer.Id> OverworldEquipment { get; } = new Dictionary<SpriteId, ShopRandomizer.Id>();
+
         public static readonly HashSet<SpriteId> shortIds = new HashSet<SpriteId> { SpriteId.Spiky };
 
         public static readonly HashSet<SpriteId> flyingIds = new HashSet<SpriteId>
@@ -210,6 +225,11 @@ namespace FaxanaduRando.Randomizer
             SpriteId.KeyAce,
             SpriteId.RingDworf,
             SpriteId.RingDemon,
+            // overworld equipment (OverworldEquipmentIds)
+            (SpriteId)0,
+            (SpriteId)22,
+            (SpriteId)37,
+            (SpriteId)41,
         };
 
         public static readonly HashSet<SpriteId> KeyItems = new HashSet<SpriteId>
@@ -229,6 +249,11 @@ namespace FaxanaduRando.Randomizer
             SpriteId.Rod,
             SpriteId.WingbootsBossLocked,
             SpriteId.Elixir,
+            // overworld equipment (OverworldEquipmentIds), big items like the overworld rings and keys
+            (SpriteId)0,
+            (SpriteId)22,
+            (SpriteId)37,
+            (SpriteId)41,
         };
 
         public static readonly HashSet<SpriteId> enemies = GetEnemies();
