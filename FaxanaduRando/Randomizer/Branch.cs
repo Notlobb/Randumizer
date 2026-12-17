@@ -34,16 +34,6 @@ namespace FaxanaduRando.Randomizer
             Screens[BranchExit].Doors.Add(DoorId.BranchExit);
         }
 
-        public override int GetStartOffset()
-        {
-            return 0x2C7AA;
-        }
-
-        public override int GetEndOffset()
-        {
-            return 0x2C8B1;
-        }
-
         public override bool CreateSublevels(List<Screen> startScreens, List<Screen> endScreens, List<Screen> candidates, List<Screen> specialScreens, Random random, uint attempts)
         {
             Screens[28].OpenTilesLeft = new HashSet<byte>();

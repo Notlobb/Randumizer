@@ -9,16 +9,6 @@ namespace FaxanaduRando.Randomizer
         {
         }
 
-        public override int GetStartOffset()
-        {
-            return 0x2CCB9;
-        }
-
-        public override int GetEndOffset()
-        {
-            return 0x2CCEF;
-        }
-
         public override bool ShouldRandomizeScreens()
         {
             return false;

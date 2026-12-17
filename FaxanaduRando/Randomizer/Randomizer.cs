@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace FaxanaduRando.Randomizer
 {
@@ -341,6 +342,12 @@ namespace FaxanaduRando.Randomizer
             {
                 level.AddToContent(content);
             }
+
+            // write sprite set collections back to rom (1 per world)
+            SpriteSetCollection.Repack(content, levels
+                .OrderBy(level => (int)Door.OtherWorldDict[level.Number])
+                .Select(level => level.SpriteSets)
+                .ToList());
 
             // Update screens: with the screen links and sprites final, the ladders, floors and edges the screen
             // shuffle leaves leading nowhere are filled in, and every screen is written to the ROM

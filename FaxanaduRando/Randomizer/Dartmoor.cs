@@ -48,50 +48,22 @@ namespace FaxanaduRando.Randomizer
                     Screens[FraternalScreen].Sprites[1].SetY(11);
                 }
 
-                int pointerOffset = Section.GetOffset(11, 0x88CE, 0x8000);
-                content[pointerOffset] = 0xF0;
-                content[pointerOffset + 1] = 0xBC;
-                int newOffset = Section.GetOffset(11, 0xBCF0, 0x8000);
-                var item = new Sprite(content, newOffset);
-                item.Id = Sprite.SpriteId.Wingboots;
-                item.SetX(14);
-                item.SetY(3);
-                if (GeneralOptions.UpdateScreens)
+                var spriteSet = SpriteSets.Sets[SecondGrieveScreen];
+                spriteSet.Clear();
+
+                var sprites = spriteSet.Sprites;
+
+                sprites.Add(new Sprite(Sprite.SpriteId.Wingboots, 14, 3));
+
+                if (!GeneralOptions.UpdateScreens)
                 {
-                    // the second King Grieve's screen keeps only its item and the boss:
-                    // no extra Wing Boots. its ladder up the left edge (UpdatedScreens) climbs to the top
-                    var boss = new Sprite(content, newOffset + 2);
-                    boss.Id = Sprite.SpriteId.KingGrieve;
-                    boss.SetX(7);
-                    boss.SetY(7);
-                    content[newOffset + 4] = 0xFF; // end of the list
-                    content[newOffset + 5] = 0xFF; // no extra info
-                    Screens[SecondGrieveScreen].Sprites = new List<Sprite> { item, boss };
+                    var item = new Sprite(Sprite.SpriteId.WingbootsBossLocked, 13, 4);
+                    item.ShouldBeShuffled = false;
+                    sprites.Add(item);
                 }
-                else
-                {
-                    var item2 = new Sprite(content, newOffset + 2);
-                    item2.Id = Sprite.SpriteId.WingbootsBossLocked;
-                    item2.SetX(13);
-                    item2.SetY(4);
-                    item2.ShouldBeShuffled = false;
-                    var boss = new Sprite(content, newOffset + 4);
-                    boss.Id = Sprite.SpriteId.KingGrieve;
-                    boss.SetX(7);
-                    boss.SetY(7);
-                    Screens[SecondGrieveScreen].Sprites = new List<Sprite> { item, item2, boss };
-                }
+
+                sprites.Add(new Sprite(Sprite.SpriteId.KingGrieve, 7, 7));
             }
-        }
-
-        public override int GetStartOffset()
-        {
-            return 0x2C8F2;
-        }
-
-        public override int GetEndOffset()
-        {
-            return 0x2C9CB;
         }
 
         public override bool CreateSublevels(List<Screen> startScreens, List<Screen> endScreens, List<Screen> candidates, List<Screen> specialScreens, Random random, uint attempts)

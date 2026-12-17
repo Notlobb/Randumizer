@@ -20,30 +20,16 @@ namespace FaxanaduRando.Randomizer
             // lair. with Update screens the lair can be walked through (UpdatedScreens), and the screen keeps no sprites
             if (ShouldRandomizeScreens() && !GeneralOptions.UpdateScreens)
             {
-                int pointerOffset = Section.GetOffset(11, 0x89CC, 0x8000);
-                content[pointerOffset] = 0xE0;
-                content[pointerOffset + 1] = 0xBC;
-                int newOffset = Section.GetOffset(11, 0xBCE0, 0x8000);
-                var sprite = new Sprite(content, newOffset);
-                sprite.Id = Sprite.SpriteId.WingbootsBossLocked;
-                sprite.SetX(13);
-                sprite.SetY(9);
+                var spriteSet = SpriteSets.Sets[ZenisEntrance];
+                spriteSet.Clear();
+
+                var sprite = new Sprite(Sprite.SpriteId.WingbootsBossLocked, 13, 9);
                 sprite.ShouldBeShuffled = false;
-                Screens[ZenisEntrance].Sprites.Add(sprite);
+                spriteSet.Sprites.Add(sprite);
             }
 
             Screens[ZenisEntrance].Doors.Add(DoorId.ZenisReturn);
             Screens[FinalDoorRoom].Doors.Add(DoorId.FinalDoor);
-        }
-
-        public override int GetStartOffset()
-        {
-            return 0x2C9F4;
-        }
-
-        public override int GetEndOffset()
-        {
-            return 0x2CA85;
         }
 
         public override bool ShouldRandomizeScreens()

@@ -283,16 +283,21 @@ namespace FaxanaduRando.Randomizer
             return projectiles;
         }
 
-        public Sprite(byte[] content, int offset)
+        public Sprite(SpriteId id, byte location, byte? script = null)
         {
-            Id = (SpriteId)content[offset];
-            Location = content[offset + 1];
-            Offset = offset;
+            Id = id;
+            Location = location;
+            Script = script;
+        }
+
+        public Sprite(SpriteId id, byte x, byte y, byte? script = null)
+            : this(id, (byte)((y << 4) | (x & 0x0F)), script)
+        {
         }
 
         public SpriteId Id { get; set; }
         public byte Location { get; set; }
-        public int Offset { get; set; }
+        public byte? Script { get; set; }
         public bool RequiresMattock { get; set; } = false;
         public bool RequiresWingBoots { get; set; } = false;
         public bool ShouldBeShuffled { get; set; } = true;
@@ -336,7 +341,7 @@ namespace FaxanaduRando.Randomizer
             if (newId == SpriteId.EvilOne && y > 2 && (shortIds.Contains(Id) ||
                                                        tallIds.Contains(Id)))
             {
-                y-=2;
+                y -= 2;
             }
             if (shortIds.Contains(Id) && y > 0 && (tallIds.Contains(newId) ||
                                                    bossIds.Contains(newId) ||
@@ -372,10 +377,5 @@ namespace FaxanaduRando.Randomizer
             Id = newId;
         }
 
-        public void AddToContent(byte[] content)
-        {
-            content[Offset] = (byte)Id;
-            content[Offset + 1] = Location;
-        }
     }
 }

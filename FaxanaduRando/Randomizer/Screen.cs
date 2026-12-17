@@ -131,7 +131,6 @@ namespace FaxanaduRando.Randomizer
         }
 
         public List<Sprite> Sprites { get; set; } = new List<Sprite>();
-        public List<TextObject> Text { get; set; } = new List<TextObject>();
         public WorldNumber ParentWorld { get; set; } = WorldNumber.Unknown;
         public SubLevel.Id ParentSublevel { get; set; } = SubLevel.Id.Other;
         public bool SkipBosses { get; set; } = false;
@@ -486,14 +485,6 @@ namespace FaxanaduRando.Randomizer
         public void AddToContent(byte[] content)
         {
             ScrollData.AddToContent(content);
-            foreach (var sprite in Sprites)
-            {
-                sprite.AddToContent(content);
-            }
-            foreach (var text in Text)
-            {
-                text.AddToContent(content);
-            }
             if (Transition != null)
             {
                 Transition.AddToContent(content);

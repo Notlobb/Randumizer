@@ -9,20 +9,21 @@ namespace FaxanaduRando.Randomizer
     {
         private const int Bank = 11;
 
-        public class SpriteInstance
-        {
-            public byte Id { get; set; }
-            public byte Position { get; set; }
-            public byte? Script { get; set; }
-
-            public int X => Position & 0x0F;
-            public int Y => Position >> 4;
-        }
-
         public class SpriteSet
         {
-            public List<SpriteInstance> Sprites { get; } = new();
+            public List<Sprite> Sprites { get; } = new();
+
+            // screen event handlers (vanilla):
+            // 0 = final spring opening
+            // 1 = boss room
+            // 2 = end-game room
             public byte? EventHandler { get; set; }
+
+            public void Clear()
+            {
+                Sprites.Clear();
+                EventHandler = null;
+            }
 
             public byte[] ToBytes()
             {
@@ -38,8 +39,8 @@ namespace FaxanaduRando.Randomizer
                 // serialize all sprites
                 foreach (var sprite in orderedSprites)
                 {
-                    result.Add(sprite.Id);
-                    result.Add(sprite.Position);
+                    result.Add((byte)sprite.Id);
+                    result.Add((byte)sprite.Location);
                 }
                 // delimiter before script index data
                 result.Add(0xFF);
@@ -80,11 +81,9 @@ namespace FaxanaduRando.Randomizer
                 // sprite instances for this sprite set
                 while (content[offset] != 0xFF)
                 {
-                    spriteSet.Sprites.Add(new SpriteInstance
-                    {
-                        Id = content[offset++],
-                        Position = content[offset++]
-                    });
+                    spriteSet.Sprites.Add(new Sprite(
+                        (Sprite.SpriteId)content[offset++],
+                        content[offset++]));
                 }
 
                 ++offset;
@@ -197,7 +196,7 @@ namespace FaxanaduRando.Randomizer
                         : "none";
 
                     writer.WriteLine(
-                        $"  ID={sprite.Id} X={sprite.X} Y={sprite.Y} Script={script}");
+                        $"  ID={sprite.Id} X={sprite.GetX()} Y={sprite.GetY()} Script={script}");
                 }
 
                 if (spriteSet.EventHandler.HasValue)

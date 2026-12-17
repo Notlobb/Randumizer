@@ -57,32 +57,6 @@ namespace FaxanaduRando.Randomizer
             Screens[FireMageScreen].Doors.Add(DoorId.FireMage);
         }
 
-        public override int GetStartOffset()
-        {
-            return 0x2C538;
-        }
-
-        public override int GetEndOffset()
-        {
-            return 0x2C759;
-        }
-
-        public override void CorrectScreenSprites()
-        {
-            var temp = Screens[Screens.Count - 1].Sprites;
-            for (int i = Screens.Count - 1; i > 34; i--)
-            {
-                Screens[i].Sprites = Screens[i - 2].Sprites;
-            }
-
-            for (int i = 33; i > 11; i--)
-            {
-                Screens[i].Sprites = Screens[i - 1].Sprites;
-            }
-
-            Screens[11].Sprites = temp;
-        }
-
         public override void GetEnds(ref List<Screen> startScreens, ref List<Screen> endScreens, Random random)
         {
             startScreens = new List<Screen>();

@@ -5,12 +5,11 @@ namespace FaxanaduRando.Randomizer
 {
     public abstract class Level
     {
-        public const int glitchedOffset = 0x2C31F;
-
         public static Dictionary<WorldNumber, Level> LevelDict { get; set; } = new Dictionary<WorldNumber, Level>();
 
         public List<Screen> Screens { get; set; } = new List<Screen>();
         public List<SubLevel> SubLevels { get; set; } = new List<SubLevel>();
+        public SpriteSetCollection SpriteSets { get; }
         public WorldNumber Number { get; set; }
         public WorldNumber AdjustedNumber { get; set; }
 
@@ -21,56 +20,25 @@ namespace FaxanaduRando.Randomizer
             Number = number;
             AdjustedNumber = Number;
 
-            AddScreens(content);
+            SpriteSets = new SpriteSetCollection(content, (int)Door.OtherWorldDict[Number]);
+            AddScreens();
             GetScrollingData(content);
             CorrectScreenSprites();
         }
 
-        public abstract int GetStartOffset();
-        public abstract int GetEndOffset();
-
-        public void AddScreens(byte[] content)
+        public void AddScreens()
         {
-            int offset = GetStartOffset();
-            bool text = false;
-            byte number = 0;
-            Screen screen = new Screen(number, Number);
-            while (offset <= GetEndOffset() && offset < content.Length)
+            // preserve the randumizer's existing convention of treating
+            // sprite sets as screens, even in the Buildings world.
+            // The sprite lists are shared with the sprite set collection
+            // and must not be replaced.
+            // TODO: Get physical screen count from tilemaps
+            // and decouple screens and sprite sets
+            for (int i = 0; i < SpriteSets.Sets.Count; ++i)
             {
-                if (content[offset] == 0xFF)
-                {
-                    if (text)
-                    {
-                        Screens.Add(screen);
-                        number++;
-                        screen = new Screen(number, Number);
-                    }
-
-                    text = !text;
-                    offset++;
-                    continue;
-                }
-
-                if (offset == glitchedOffset)
-                {
-                    // special case needed as ROM is inconsistent
-                    Screens.Add(screen);
-                    number++;
-                    screen = new Screen(number, Number);
-                    text = false;
-                }
-
-                if (text)
-                {
-                    screen.Text.Add(new TextObject(content, offset));
-                    offset++;
-                }
-                else
-                {
-                    var sprite = new Sprite(content, offset);
-                    screen.Sprites.Add(sprite);
-                    offset += 2;
-                }
+                var screen = new Screen((byte)i, Number);
+                screen.Sprites = SpriteSets.Sets[i].Sprites;
+                Screens.Add(screen);
             }
         }
 
@@ -258,7 +226,7 @@ namespace FaxanaduRando.Randomizer
         }
 
         protected bool CreateSublevel(Screen start, Screen end, List<Screen> candidates, List<Screen> specialScreens,
-                                      Random random, SubLevel.Id sublevelId, uint attempts, bool newSublevelScreens=true, bool highProbabilities=false)
+                                      Random random, SubLevel.Id sublevelId, uint attempts, bool newSublevelScreens = true, bool highProbabilities = false)
         {
             if (!GeneralOptions.ShuffleTowers)
             {
