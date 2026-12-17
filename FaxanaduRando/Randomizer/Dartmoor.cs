@@ -57,6 +57,8 @@ namespace FaxanaduRando.Randomizer
 
                 if (!GeneralOptions.UpdateScreens)
                 {
+                    // the second King Grieve's screen keeps only its item and the boss:
+                    // no extra Wing Boots. its ladder up the left edge (UpdatedScreens) climbs to the top
                     var item = new Sprite(Sprite.SpriteId.WingbootsBossLocked, 13, 4);
                     item.ShouldBeShuffled = false;
                     sprites.Add(item);
