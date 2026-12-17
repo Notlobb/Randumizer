@@ -4,7 +4,7 @@ using System.Text;
 
 namespace FaxanaduRando.Randomizer
 {
-   public class Util
+    public class Util
     {
         public static void ShuffleList<T>(List<T> items, int startIndex, int endIndex, Random random)
         {
@@ -90,6 +90,29 @@ namespace FaxanaduRando.Randomizer
             var pointer = BitConverter.ToUInt16(bytes, 0);
 
             return pointer;
+        }
+
+        // given (bank, cpu addr) of a ptr table, return the number of entries in the table
+        // with cpu addr base cpuBase. if cpuBase is not given, normal base will be assumed
+        // assumes the ptr table's pointed-to data follows immediately after the ptr table itself
+        public static int GetPtrTableEntryCount(byte[] content, int bank,
+            int cpuAddr, int? cpuBase = null)
+        {
+            int bankBase = bank == 15 || bank == 31 ? 0xC000 : 0x8000;
+            int curOffset = Section.GetOffset(bank, cpuAddr);
+            int zeroAddr = Section.GetOffset(bank, bankBase) - (cpuBase ?? bankBase);
+            int minPtrValue = zeroAddr + BitConverter.ToUInt16(content, curOffset);
+            int result = 0;
+
+            while (curOffset < minPtrValue)
+            {
+                minPtrValue = Math.Min(minPtrValue,
+                    zeroAddr + BitConverter.ToUInt16(content, curOffset));
+                curOffset += 2;
+                ++result;
+            }
+
+            return result;
         }
 
         // canonical 32-bit Fowler–Noll–Vo (FNV-1a) hash
