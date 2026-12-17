@@ -236,8 +236,8 @@ namespace FaxanaduRando.Randomizer
             }
 
             Screens[55].ScrollData.Down = 60;
-            Screens[60].Sprites[1].SetX(11);
-            Screens[60].Sprites[1].SetY(5);
+            Screens[60].Sprites[0].SetX(11);
+            Screens[60].Sprites[0].SetY(5);
             if (Screens[ForePawRightScreen].ScrollData.Down == 255)
             {
                 Screens[ForePawRightScreen].ScrollData.Down = JokerSpringScreen;
