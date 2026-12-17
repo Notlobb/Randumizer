@@ -192,7 +192,7 @@ namespace FaxanaduRando.Randomizer
                 foreach (var sprite in spriteSet.Sprites)
                 {
                     string script = sprite.Script.HasValue
-                        ? "{sprite.Script.Value}"
+                        ? $"{sprite.Script.Value}"
                         : "none";
 
                     writer.WriteLine(
