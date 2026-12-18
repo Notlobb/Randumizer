@@ -290,10 +290,8 @@ namespace FaxanaduRando.Randomizer
             Script = script;
         }
 
-        public Sprite(SpriteId id, byte x, byte y, byte? script = null)
-            : this(id, (byte)((y << 4) | (x & 0x0F)), script)
-        {
-        }
+        public static Sprite FromCoords(SpriteId id, byte x, byte y, byte? script = null)
+            => new(id, (byte)((y << 4) | (x & 0x0F)), script);
 
         public SpriteId Id { get; set; }
         public byte Location { get; set; }

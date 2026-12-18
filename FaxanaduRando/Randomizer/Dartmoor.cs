@@ -53,18 +53,18 @@ namespace FaxanaduRando.Randomizer
 
                 var sprites = spriteSet.Sprites;
 
-                sprites.Add(new Sprite(Sprite.SpriteId.Wingboots, 14, 3));
+                sprites.Add(Sprite.FromCoords(Sprite.SpriteId.Wingboots, 14, 3));
 
                 if (!GeneralOptions.UpdateScreens)
                 {
                     // the second King Grieve's screen keeps only its item and the boss:
                     // no extra Wing Boots. its ladder up the left edge (UpdatedScreens) climbs to the top
-                    var item = new Sprite(Sprite.SpriteId.WingbootsBossLocked, 13, 4);
+                    var item = Sprite.FromCoords(Sprite.SpriteId.WingbootsBossLocked, 13, 4);
                     item.ShouldBeShuffled = false;
                     sprites.Add(item);
                 }
 
-                sprites.Add(new Sprite(Sprite.SpriteId.KingGrieve, 7, 7));
+                sprites.Add(Sprite.FromCoords(Sprite.SpriteId.KingGrieve, 7, 7));
             }
         }
 

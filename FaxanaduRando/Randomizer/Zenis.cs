@@ -23,7 +23,7 @@ namespace FaxanaduRando.Randomizer
                 var spriteSet = SpriteSets.Sets[ZenisEntrance];
                 spriteSet.Clear();
 
-                var sprite = new Sprite(Sprite.SpriteId.WingbootsBossLocked, 13, 9);
+                var sprite = Sprite.FromCoords(Sprite.SpriteId.WingbootsBossLocked, 13, 9);
                 sprite.ShouldBeShuffled = false;
                 spriteSet.Sprites.Add(sprite);
             }
