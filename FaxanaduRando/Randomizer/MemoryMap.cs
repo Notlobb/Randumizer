@@ -82,6 +82,7 @@
         public const ushort PaletteSpritesOutside = 0x81C0;
         // the 16-byte sprite palette used inside buildings, laid out the same way
         public const ushort PaletteSpritesInside = 0x81D0;
+        public const ushort SpriteInstancePtrTable = 0x8210;
 
         // bank 12 vanilla code addresses (hook sites and callable routines)
         public const ushort Scripts_Begin = 0x8241;

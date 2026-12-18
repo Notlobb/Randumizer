@@ -56,32 +56,24 @@ namespace FaxanaduRando.Randomizer
             Screens[MattockScreen].ConnectedScreen = Screens[LateTrunkStartScreen];
         }
 
-        public override int GetStartOffset()
-        {
-            return 0x2C2F0;
-        }
-
-        public override int GetEndOffset()
-        {
-            return 0x2C491;
-        }
-
         public override void CorrectScreenSprites()
         {
-            var temp = Screens[39].Sprites;
-            Screens[38].Sprites = Screens[34].Sprites;
+            // vanilla screen 7 is missing its script list delimiter,
+            // causing the first two bytes of the next sprite set
+            // to be interpreted as script ids
+            var sprites = SpriteSets.Sets[7].Sprites;
 
-            for (int i = 34; i > 27; i--)
+            if (sprites.Count == 2 &&
+                (byte)sprites[0].Id == 0x06 &&
+                sprites[0].Location == 0xA5 &&
+                sprites[0].Script == 0x2A &&
+                (byte)sprites[1].Id == 0x47 &&
+                sprites[1].Location == 0xBA &&
+                sprites[1].Script == 0x25)
             {
-                Screens[i].Sprites = Screens[i - 1].Sprites;
+                sprites[0].Script = null;
+                sprites[1].Script = null;
             }
-
-            for (int i = 40; i < 61; i++)
-            {
-                Screens[i].Sprites = Screens[i + 1].Sprites;
-            }
-
-            Screens[FortressSpringScreen].Sprites = temp;
         }
 
         public override void GetEnds(ref List<Screen> startScreens, ref List<Screen> endScreens, Random random)
@@ -244,8 +236,8 @@ namespace FaxanaduRando.Randomizer
             }
 
             Screens[55].ScrollData.Down = 60;
-            Screens[60].Sprites[1].SetX(11);
-            Screens[60].Sprites[1].SetY(5);
+            Screens[60].Sprites[0].SetX(11);
+            Screens[60].Sprites[0].SetY(5);
             if (Screens[ForePawRightScreen].ScrollData.Down == 255)
             {
                 Screens[ForePawRightScreen].ScrollData.Down = JokerSpringScreen;

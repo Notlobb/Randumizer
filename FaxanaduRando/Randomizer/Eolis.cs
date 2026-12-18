@@ -18,16 +18,6 @@ namespace FaxanaduRando.Randomizer
             return true;
         }
 
-        public override int GetStartOffset()
-        {
-            return 0x2C242;
-        }
-
-        public override int GetEndOffset()
-        {
-            return 0x2C26F;
-        }
-
         public override bool ShouldRandomizeScreens()
         {
             return Util.EolisScreensRandomized();

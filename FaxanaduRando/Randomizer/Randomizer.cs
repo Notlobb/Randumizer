@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace FaxanaduRando.Randomizer
 {
@@ -342,6 +343,12 @@ namespace FaxanaduRando.Randomizer
                 level.AddToContent(content);
             }
 
+            // write sprite set collections back to rom (1 per world)
+            SpriteSetCollection.Repack(content, levels
+                .OrderBy(level => (int)Door.OtherWorldDict[level.Number])
+                .Select(level => level.SpriteSets)
+                .ToList());
+
             // Update screens: with the screen links and sprites final, the ladders, floors and edges the screen
             // shuffle leaves leading nowhere are filled in, and every screen is written to the ROM
             if (ScreenUpdates.Tilemaps != null)
@@ -567,7 +574,7 @@ namespace FaxanaduRando.Randomizer
 
             if (Util.AllCoreWorldScreensRandomized())
             {
-                var topItem = Level.LevelDict[WorldNumber.Branch].Screens[30].Sprites[2];
+                var topItem = Level.LevelDict[WorldNumber.Branch].Screens[30].Sprites[1];
                 topItem.ShouldBeShuffled = false;
                 topItem.Id = ItemRandomizer.GetRandomItem(random);
             }
@@ -593,7 +600,7 @@ namespace FaxanaduRando.Randomizer
                 (EnemyOptions.EnemySet == EnemyOptions.EnemySetType.NonMixed ||
                  EnemyOptions.EnemySet == EnemyOptions.EnemySetType.Unchanged))
             {
-                SubLevel.SubLevelDict[SubLevel.Id.MasconTower].Screens[0].Sprites[1].RequiresWingBoots = true;
+                SubLevel.SubLevelDict[SubLevel.Id.MasconTower].Screens[0].Sprites[0].RequiresWingBoots = true;
                 SubLevel.SubLevelDict[SubLevel.Id.EvilOnesLair].Screens[14].Sprites[0].RequiresMattock = true;
             }
 
