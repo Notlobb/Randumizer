@@ -32,11 +32,17 @@
         public const ushort XPLowByte = 0x0390;
         public const ushort GoldLowByte = 0x0392;
         public const ushort GoldMiddleByte = 0x0393;
+        public const ushort PlayerMana = 0x039A;
         public const ushort InventoryWeapons = 0x039D;
         public const ushort EquippedWeapon = 0x03BD;
         public const ushort EquippedShield = 0x03BF;
         public const ushort SelectedItem = 0x03C1;
         public const ushort InventoryCounts = 0x03C2;
+        public const ushort Inventory_WeaponsCount = InventoryCounts;
+        public const ushort Inventory_ArmorsCount = 0x03C3;
+        public const ushort Inventory_ShieldsCount = 0x03C4;
+        public const ushort Inventory_MagicsCount = 0x03C5;
+        public const ushort Inventory_ItemsCount = 0x03C6;
         public const ushort World_DefaultMusic = 0x03D1;
         public const ushort DurationOintment = 0x0427;
         public const ushort CurrentDoor_KeyRequirement = 0x042b;
@@ -85,7 +91,7 @@
         public const ushort SpriteInstancePtrTable = 0x8210;
 
         // bank 12 vanilla code addresses (hook sites and callable routines)
-        public const ushort Scripts_Begin = 0x8241;
+        public const ushort Scripts_Begin = 0x8242;
         public const ushort Scripts_InvokeNextAction = 0x826E;
         public const ushort ScriptActionShowMessage_JSR_MsgLoad = 0x82DC;
         public const ushort ScriptActionSetSpawnPoint_CMP_Current = 0x8394;
@@ -186,6 +192,9 @@
         public const ushort Player_UseHourGlass_ReduceHP = 0xC5D8;
         public const ushort WingBootsDurationDecrement = 0xC5AE;
         public const ushort Player_UseMattock_LDA_MetatileID = 0xC637;
+        public const ushort MattockAnimationTable = 0xC68F;
+        public const ushort Player_PickUpBattleSuit_WeaponsCountBug = 0xC6F8;
+        public const ushort Player_PickUpDragonSlayer_ArmoursCountBug = 0xC738;
         public const ushort Player_PickUp = 0xC764;
         public const ushort Player_PickUp_CheckMagicalRod = 0xC768;
         public const ushort Player_PickUp_checkGlove2 = 0xC7A5;

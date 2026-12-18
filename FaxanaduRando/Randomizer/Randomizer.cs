@@ -396,7 +396,7 @@ namespace FaxanaduRando.Randomizer
             }
 
             if (GeneralOptions.PermanentDoorUnlocks)
-                PermaDoors.Install(content, doorRandomizer, alloc);
+                PermaDoors.Install(content, doorRandomizer, alloc, 9);
 
             SramSave.Install(content,
                             keepGoldXpOnSramLoad: false,
@@ -515,6 +515,9 @@ namespace FaxanaduRando.Randomizer
                 }
 #endif
             }
+
+            // useful hacks that don't alter gameplay and straight up bugfixes
+            AsmHacks.UnconditionalHacks(content);
 
             // the finished bank 15 is copied to bank 31, the fixed bank of the second 256 KB block
             AsmHacks.DuplicateStaticBank(content);

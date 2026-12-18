@@ -375,7 +375,8 @@ namespace FaxanaduRando.Randomizer
             hook.FlushToContent(content, 15, ROM.Game_Init_JSR_Game_InitMMCAndBank);
         }
 
-        public static void Install(byte[] content, DoorRandomizer doors, BankAddressAllocator alloc)
+        public static void Install(byte[] content, DoorRandomizer doors, BankAddressAllocator alloc,
+            byte sound = 0xFF)
         {
             // install the door -> RAM bit lookup machinery
             ushort other_bank_main_addr = (ushort)InstallFreeBank(content, DATA_BANK, doors, alloc);
@@ -403,6 +404,11 @@ namespace FaxanaduRando.Randomizer
             code.BEQ("@locked");
 
             // door was unlocked in the past, come on through
+            if (sound != 0xFF)
+            {
+                code.LDA_imm(sound);
+                code.JSR(ROM.Sound_PlayEffect);
+            }
             code.LDA_imm(0x00);
             code.STA_abs(RAM.CurrentDoor_KeyRequirement);
             code.RTS();

@@ -97,7 +97,7 @@ namespace FaxanaduRando.Randomizer
                     reqSection.LDA_imm(0x00); // run script 0 (show message "you're not dressed for work")
                     reqSection.JSR(ROM.MMC1_LoadBankAndJump);
                     reqSection.Db(0x0c);               // inline param: bank 12
-                    reqSection.Dw(ROM.Scripts_Begin); // inline param: script routine address
+                    reqSection.Dw(ROM.Scripts_Begin - 1); // inline param: script routine address
                 }
                 reqSection.RTS();
 
@@ -557,8 +557,12 @@ namespace FaxanaduRando.Randomizer
             newSection.JSR(cpu_addr);
             newSection.FlushToContent(content, 15, ROM.Game_Start_JSR_Game_LoadFirstLevel);
 
-            // start with 1500 gold (256*5+220)
             newSection = new Section();
+
+            // initialize mana before the initial HUD draw
+            newSection.LDA_imm(0x50);
+            newSection.STA_abs(RAM.PlayerMana);
+            // start with 1500 gold (256*5 + 220)
             newSection.LDA_imm(0xDC);
             newSection.STA_abs(RAM.GoldLowByte);
             newSection.LDA_imm(0x05);
@@ -822,6 +826,35 @@ namespace FaxanaduRando.Randomizer
             int bank31_start = header_size + 31 * bank_size;
 
             Array.Copy(content, bank15_start, content, bank31_start, bank_size);
+        }
+
+        public static void UnconditionalHacks(byte[] content)
+        {
+            var code = new Section();
+
+            // fix the inventory count swaps when picking up the battle suit and the dragon slayer
+            code.Dw(RAM.Inventory_WeaponsCount);
+            code.FlushToContent(content, 15, ROM.Player_PickUpDragonSlayer_ArmoursCountBug);
+            code.Dw(RAM.Inventory_ArmorsCount);
+            code.FlushToContent(content, 15, ROM.Player_PickUpBattleSuit_WeaponsCountBug);
+
+            // customize mattock block transition animations
+            byte[] mattockTransitions =
+            {
+                14, 17, 28, 18, // Eolis
+                0x63, 0x85, 0x86, 0x42, // Trunk (vanilla)
+                5, 6, 4, 39, // Mist
+                2, 10, 3, 111, // Towns
+                0x00, 0x00, 0x00, 0x00, // Buildings (can't really decide due to metatile partitioning)
+                52, 92, 90, 17, // Branches
+                29, 28, 27, 14, // Dartmoor
+                29, 28, 27, 33  // Zenis
+            };
+
+            foreach (byte tile in mattockTransitions)
+                code.Db(tile);
+
+            code.FlushToContent(content, 15, ROM.MattockAnimationTable);
         }
 
     }
