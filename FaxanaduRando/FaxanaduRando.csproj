@@ -49,6 +49,7 @@
     <EmbeddedResource Include="Resources\MusicModules\JessicaRobot\zelda-2-temple.json" />
     <!-- Update screens: the edited screens, in Echoes of Eolis tilemap format -->
     <EmbeddedResource Include="Resources\UpdatedScreens.txt" LogicalName="UpdatedScreens.txt" />
+    <EmbeddedResource Include="Resources\CommunityScreens.txt" LogicalName="CommunityScreens.txt" />
   </ItemGroup>
 
   <ItemGroup>

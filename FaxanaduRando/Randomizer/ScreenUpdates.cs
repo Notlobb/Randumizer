@@ -7,7 +7,9 @@ using System.Linq;
 // lists, over the screens as UpdatedScreens left them.
 //
 // The top and bottom, as the left and right edges, are filled only where no screen is linked there
-// (and one was in the original game); an edge that is linked stays as it is.
+// (and one was in the original game); an edge that is linked stays as it is. On the screens in FillAllEdges
+// (the community screens, and those listed there) every edge with no screen linked is filled, whether or not
+// one was linked in the original game.
 //
 // A ladder that runs off the top or bottom of a screen with no screen there has its one block at the
 // edge filled with a solid block, so it no longer leads off the screen; the rest of the ladder stays.
@@ -50,6 +52,19 @@ namespace FaxanaduRando.Randomizer
             [ScreenTables.AreaDartmoor] = 30,
             [ScreenTables.AreaEvilOnesLair] = 30,
         };
+
+        // screens with every edge that leads nowhere filled, not only those that were linked in the original game
+        // (FillsAllEdges): besides the community screens, which are all new, these
+        private static readonly HashSet<(int Area, int Screen)> FillAllEdges = new()
+        {
+            // the final door room, which the screen shuffle links only once
+            (ScreenTables.AreaEvilOnesLair, Zenis.FinalDoorRoom),
+        };
+
+        // whether every edge of a screen that leads nowhere is filled: the community screens (every screen past
+        // the world's screens in the original game) and the screens in FillAllEdges
+        public static bool FillsAllEdges(int area, int screen, int originalCount) =>
+            screen >= originalCount || FillAllEdges.Contains((area, screen));
 
         // the screens being updated in this randomization (null when Update screens is off): the edited screens
         // are put in before the screen shuffle, which connects the lair by them, and written to the ROM after
@@ -152,11 +167,11 @@ namespace FaxanaduRando.Randomizer
             // right; a screen linked there stays as it is. fillable when one was linked in the original game
             bool Dead(int s, bool up) => prg[scroll + s * 4 + (up ? 2 : 3)] >= count;
             bool Fillable(int s, int x, bool up) => Dead(s, up) &&
-                (s >= originalCount || original[originalScroll + s * 4 + (up ? 2 : 3)] < originalCount);
+                (FillsAllEdges(area, s, originalCount) || original[originalScroll + s * 4 + (up ? 2 : 3)] < originalCount);
             // at the left or right edge only where no screen is linked there (a linked edge stays as it is), and one
             // was in the original game
             bool SideFillable(int s, bool left) => prg[scroll + s * 4 + (left ? 0 : 1)] == 0xFF &&
-                (s >= originalCount || original[originalScroll + s * 4 + (left ? 0 : 1)] != 0xFF);
+                (FillsAllEdges(area, s, originalCount) || original[originalScroll + s * 4 + (left ? 0 : 1)] != 0xFF);
             // open space to fill: plain air or background, not a ladder, door or area transition block
             bool Empty(byte block) => Property(block) is Air or Background;
 

@@ -407,7 +407,7 @@ namespace FaxanaduRando.Randomizer
                 return result;
             }
 
-            if (candidates.Count > 15)
+            if (UnplacedCount(candidates) > 15)
             {
                 return false;
             }
@@ -836,7 +836,7 @@ namespace FaxanaduRando.Randomizer
             Screens[PendantScreen].OpenTilesLeft.Add(9);
             Screens[53].Directions.Add(Direction.Right);
             Screens[53].Directions.Add(Direction.Up);
-            //Screens[53].Directions.Add(Direction.Down);
+            Screens[53].Directions.Add(Direction.Down);
             Screens[53].OpenTilesRight.Add(10);
             Screens[53].OpenTilesRight.Add(11);
             Screens[53].OpenTilesUp.Add(2);

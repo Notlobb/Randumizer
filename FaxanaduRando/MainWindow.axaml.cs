@@ -28,11 +28,11 @@ namespace FaxanaduRando
         private static readonly string[] Presets =
             [
                 "38DFFF5AA05k02v1ncoH00", // Beginner
-                "78CFFF5AA2za0cGalcmH00", // Standard
-                "7ECFFF5AA2zc0cFakcmH00", // Race (typical)
+                "78CFFF5AA6za0cGalcmH00", // Standard
+                "7ECFFF5AA6zc0cFakcmH00", // Race (typical)
                 "5808670080Am00a1nmoH00", // Race (classic)
-                "FECC375A22ze0bPakmoH00", // Challenge mode
-                "7ECFFF7EA2ucba0a012bJk", // Chaos mode
+                "FECC375A26ze0bPakmoH00", // Challenge mode
+                "7ECFFF7EA6ucba0a012bJk", // Chaos mode
                 "3ECFFFDAA0Al02v1n2k200", // Extra fast
             ];
 
@@ -119,7 +119,8 @@ namespace FaxanaduRando
                     showExactStatValuesCheckBox,
                     permanentDoorsCheckBox,
                     smoothRoomCheckBox,
-                    updateScreensCheckBox
+                    updateScreensCheckBox,
+                    communityScreensCheckBox
             ];
 
             _comboBoxes = [

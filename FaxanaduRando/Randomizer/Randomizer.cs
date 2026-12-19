@@ -33,6 +33,7 @@ namespace FaxanaduRando.Randomizer
             alloc.AddBank(12, ROM.HackBank12Start);
             alloc.AddBank(14, ROM.HackBank14Start);
             alloc.AddBank(15, ROM.HackBank15Start, ROM.HackBank15End);
+            alloc.AddBank(CommunityScreens.Bank, CommunityScreens.FreeSpaceStart, CommunityScreens.FreeSpaceEnd);
 
 #if !DEBUG
             if (GeneralOptions.GenerateSpoilerLog)
@@ -66,6 +67,12 @@ namespace FaxanaduRando.Randomizer
             ScreenUpdates.Tilemaps = null;
             if (GeneralOptions.RandomizeScreens != GeneralOptions.ScreenRandomization.Unchanged)
             {
+                // the screens' tilemaps, for Update screens and the community screens, written to the ROM after the shuffle
+                if (GeneralOptions.UpdateScreens || GeneralOptions.CommunityScreens)
+                {
+                    ScreenUpdates.Tilemaps = new ScreenTilemaps(content);
+                }
+
                 // Update screens: the edited screens of the worlds being connected anew go in before the screen
                 // shuffle, which connects the Evil One's lair by what can be walked, climbed and jumped in them
                 if (GeneralOptions.UpdateScreens)
@@ -79,8 +86,13 @@ namespace FaxanaduRando.Randomizer
                     {
                         updated.Add(ScreenTables.AreaEvilOnesLair);
                     }
-                    ScreenUpdates.Tilemaps = new ScreenTilemaps(content);
                     screenSpoilers.AddRange(UpdatedScreens.Apply(ScreenUpdates.Tilemaps, updated));
+                }
+
+                // the community screens of the worlds being connected anew join the screen shuffle's pool
+                if (GeneralOptions.CommunityScreens)
+                {
+                    CommunityScreens.Add(content, levels, ScreenUpdates.Tilemaps, alloc);
                 }
 
                 foreach (var level in levels)
@@ -94,6 +106,9 @@ namespace FaxanaduRando.Randomizer
                         throw new RandomizationException("Screen randomization failed");
                     }
                 }
+
+                screenSpoilers.AddRange(CommunityScreens.Spoiler(levels));
+                CommunityScreens.RemoveUnplacedItems(levels);
             }
 
             var segmentRandomizer = new SegmentRandomizer(content);
@@ -351,9 +366,18 @@ namespace FaxanaduRando.Randomizer
 
             // Update screens: with the screen links and sprites final, the ladders, floors and edges the screen
             // shuffle leaves leading nowhere are filled in, and every screen is written to the ROM
+            // (without Update screens, the screens, with the community screens, are only written)
             if (ScreenUpdates.Tilemaps != null)
             {
-                screenSpoilers.AddRange(ScreenUpdates.Apply(content, inputFileContents, ScreenUpdates.Tilemaps));
+                if (GeneralOptions.UpdateScreens)
+                {
+                    screenSpoilers.AddRange(ScreenUpdates.Apply(content, inputFileContents, ScreenUpdates.Tilemaps));
+                }
+                else
+                {
+                    ScreenUpdates.Tilemaps.PatchTilemaps(content);
+                }
+
                 ScreenUpdates.Tilemaps = null;
             }
 

@@ -58,22 +58,77 @@ namespace FaxanaduRando.Randomizer
             return true;
         }
 
+        // how much of the lair (its screens but the Evil One's room and the final door room) the greedy fill reaches
+        // before the final door room is connected (CreateUpdatedSublevel). the ladders down it can hang under are free
+        // only on the screens a round has just reached, and none is left at the end of the fill: at 0.6 it links up in
+        // about 5% of lairs, down 37%, left 36% and right 22%, 4 to 9 links from the entrance
+        private const double FinalDoorRoomShare = 0.6;
+
         // with Update screens: from the entrance, connections are added greedily between all the screens except the
-        // Evil One's room and the final door room, until no more can be added. then the final door room is
-        // connected to one of the screens reached, once only. false when it can't be
+        // Evil One's room and the final door room, until no more can be added. the final door room is connected late
+        // in that, once only: once FinalDoorRoomShare of the lair is reached (or no screen not reached yet can be
+        // connected any more), to one of the screens the last round reached, whose own edges are still free, the
+        // first round one fits; or, if none ever does, to any screen reached once the fill is done. false when it
+        // can't be connected
         private bool CreateUpdatedSublevel(Random random)
         {
             var sublevel = SubLevel.SubLevelDict[SubLevel.Id.EvilOnesLair];
             sublevel.Screens = new List<Screen>();
             sublevel.AddScreen(Screens[ZenisEntrance]);
-            while (AddMoreConnections(sublevel, random))
+            var newest = new List<Screen>(sublevel.Screens);
+            bool connected = false;
+            while (true)
             {
+                if (!connected && (sublevel.Screens.Count >= FinalDoorRoomShare * (Screens.Count - 2) || !CanReachMore(sublevel)))
+                {
+                    connected = ConnectFinalDoorRoom(sublevel, newest, random);
+                }
+
+                int reached = sublevel.Screens.Count;
+                if (!AddMoreConnections(sublevel, random))
+                {
+                    break;
+                }
+
+                newest = sublevel.Screens.GetRange(reached, sublevel.Screens.Count - reached);
             }
 
+            return connected || ConnectFinalDoorRoom(sublevel, sublevel.Screens, random);
+        }
+
+        // whether a screen of the lair's greedy fill not reached yet can still be connected to a free edge of one that is
+        private bool CanReachMore(SubLevel sublevel)
+        {
+            foreach (var candidate in Screens)
+            {
+                if (candidate.Number == EvilOnesRoom || candidate.Number == FinalDoorRoom || sublevel.Screens.Contains(candidate))
+                {
+                    continue;
+                }
+
+                foreach (var screen in sublevel.Screens)
+                {
+                    foreach (var direction in screen.AvailableDirections)
+                    {
+                        if (screen.CanConnect(direction, candidate))
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        // connect the final door room to one of the given screens of the lair, once only: its other edges are closed, so
+        // the greedy fill doesn't go on from it. false when it fits none of them
+        private bool ConnectFinalDoorRoom(SubLevel sublevel, List<Screen> screens, Random random)
+        {
             var finalDoorRoom = Screens[FinalDoorRoom];
             var directions = new List<Direction>(finalDoorRoom.AvailableDirections);
             Util.ShuffleList(directions, 0, directions.Count - 1, random);
-            var reached = new List<Screen>(sublevel.Screens);
+            var reached = new List<Screen>(screens);
             Util.ShuffleList(reached, 0, reached.Count - 1, random);
             foreach (var direction in directions)
             {
@@ -82,6 +137,7 @@ namespace FaxanaduRando.Randomizer
                     if (finalDoorRoom.CanConnect(direction, screen))
                     {
                         finalDoorRoom.Connect(direction, screen);
+                        finalDoorRoom.AvailableDirections.Clear();
                         sublevel.AddScreen(finalDoorRoom);
                         return true;
                     }
@@ -94,7 +150,7 @@ namespace FaxanaduRando.Randomizer
         public bool AddMoreConnections(SubLevel sublevel, Random random)
         {
             bool newConnection = false;
-            var moreScreens = GetCandidates(random);
+            var moreScreens = GetAllCandidates(random);
             var toBeAdded = new HashSet<byte>();
 
             foreach (var screen in sublevel.Screens)

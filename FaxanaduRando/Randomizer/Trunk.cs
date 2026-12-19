@@ -335,7 +335,7 @@ namespace FaxanaduRando.Randomizer
             }
 
             // one more spare screen allowed with Update screens, for the Tower of Trunk's screen 16
-            if (candidates.Count > 10 + (GeneralOptions.UpdateScreens ? 1 : 0))
+            if (UnplacedCount(candidates) > 10 + (GeneralOptions.UpdateScreens ? 1 : 0))
             {
                 return false;
             }

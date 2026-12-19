@@ -125,6 +125,8 @@
 							  ToolTip.Tip="Faster sprite, graphics and message box code in SRAM, for less slowdown. Gameplay is unchanged."/>
 					<CheckBox Name="updateScreensCheckBox" Grid.Column="6" Grid.Row="8" Content="Update screens" Margin="0,1"
 							  ToolTip.Tip="Update screens, for example some ladders will be added for the screen shuffle."/>
+					<CheckBox Name="communityScreensCheckBox" Grid.Column="6" Grid.Row="9" Content="Community screens" Margin="0,1"
+							  ToolTip.Tip="Add new screens made by the community to the screen shuffle. Only does anything when screens are shuffled, and not every community screen is used in every seed."/>
 
 					<!-- Combobox settings -->
 					<TextBlock Grid.Column="3" Grid.Row="12" Text="Hints:" VerticalAlignment="Center" Margin="0,4,8,1"/>

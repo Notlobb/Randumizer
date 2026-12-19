@@ -8,6 +8,9 @@ namespace FaxanaduRando.Randomizer
         public static Dictionary<WorldNumber, Level> LevelDict { get; set; } = new Dictionary<WorldNumber, Level>();
 
         public List<Screen> Screens { get; set; } = new List<Screen>();
+        // the community screens added at the end of this world (CommunityScreens): candidates of the screen shuffle
+        // besides GetCandidates', which it may leave out
+        public List<Screen> CommunityScreens { get; } = new List<Screen>();
         public List<SubLevel> SubLevels { get; set; } = new List<SubLevel>();
         public SpriteSetCollection SpriteSets { get; }
         public WorldNumber Number { get; set; }
@@ -153,6 +156,26 @@ namespace FaxanaduRando.Randomizer
         public abstract void SetupScreens();
         public abstract void GetEnds(ref List<Screen> startScreens, ref List<Screen> endScreens, Random random);
         public abstract List<Screen> GetCandidates(Random random);
+
+        // the screen shuffle's candidates: GetCandidates', and the community screens mixed in among them
+        public List<Screen> GetAllCandidates(Random random)
+        {
+            var candidates = GetCandidates(random);
+            if (CommunityScreens.Count > 0)
+            {
+                candidates.AddRange(CommunityScreens);
+                Util.ShuffleList(candidates, 0, candidates.Count - 1, random);
+            }
+
+            return candidates;
+        }
+
+        // how many of the candidates the screen shuffle left out, not counting the community screens (it may leave
+        // them out)
+        protected int UnplacedCount(List<Screen> candidates)
+        {
+            return candidates.FindAll(screen => !CommunityScreens.Contains(screen)).Count;
+        }
         public abstract List<Screen> GetSpecialScreens(Random random);
         public abstract bool CreateSublevels(List<Screen> startScreens, List<Screen> endScreens,
                                              List<Screen> candidates, List<Screen> specialScreens,
@@ -192,7 +215,7 @@ namespace FaxanaduRando.Randomizer
                     GetEnds(ref startScreens, ref endScreens, random);
                 }
 
-                var candidates = GetCandidates(random);
+                var candidates = GetAllCandidates(random);
                 var specialScreens = GetSpecialScreens(random);
 
                 result = CreateSublevels(startScreens, endScreens, candidates, specialScreens, random, attempts);

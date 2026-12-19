@@ -168,7 +168,7 @@ namespace FaxanaduRando.Randomizer
                 }
             }
 
-            if (candidates.Count > 10)
+            if (UnplacedCount(candidates) > 10)
             {
                 return false;
             }

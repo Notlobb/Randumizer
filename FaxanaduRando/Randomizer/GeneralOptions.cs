@@ -109,6 +109,11 @@ namespace FaxanaduRando.Randomizer
         [Flag(37)]
         public static bool UpdateScreens { get; set; } = false;
 
+        // new screens made by players (CommunityScreens) added to the screen shuffle's pool. only does anything
+        // when screens are shuffled
+        [Flag(38)]
+        public static bool CommunityScreens { get; set; } = false;
+
         [Flag(FlagsCodec.NonBoolFlagBase + 33)]
         public static Hints HintSetting { get; set; } = Hints.Strong;
 
