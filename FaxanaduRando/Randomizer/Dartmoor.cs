@@ -382,10 +382,10 @@ namespace FaxanaduRando.Randomizer
                 Screens[DartmoorExitScreen].OpenTilesLeft.Add(11);
             }
 
-            //Screens[15].Directions.Add(Direction.Up);
+            Screens[15].Directions.Add(Direction.Up);
             Screens[15].Directions.Add(Direction.Down);
             Screens[15].Directions.Add(Direction.Right);
-            //Screens[15].OpenTilesUp.Add(14);
+            Screens[15].OpenTilesUp.Add(14);
             Screens[15].OpenTilesDown.Add(1);
             Screens[15].OpenTilesDown.Add(2);
             Screens[15].OpenTilesRight.Add(4);

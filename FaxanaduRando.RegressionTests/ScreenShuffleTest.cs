@@ -21,6 +21,12 @@ namespace FaxanaduRando.RegressionTests
      *    MinimumSeedsForUsage seeds (the three settings take turns, so 100 seeds
      *    give 65 for the core worlds), else an unused candidate is only a warning.
      *
+     * The community screens (CommunityScreens) are counted as candidates too,
+     * marked "(community)": each in the seeds its world is shuffled with
+     * Community screens on (a random flag here), so their usage is a share of
+     * those seeds. One that is never used is only a warning, as it is player
+     * content rather than a world that can't be connected.
+     *
      * Candidates used rarely are listed too, but don't fail the test, and the
      * RarestCount least used candidates with Update screens on, and then with
      * it off, are shown in tables with their usage with both. Then, for each
@@ -71,6 +77,10 @@ namespace FaxanaduRando.RegressionTests
             public Dictionary<int, List<int>> Candidates { get; } = new();
             public Dictionary<int, Dictionary<int, int>> Used { get; } = Worlds.ToDictionary(w => w.Area, w => new Dictionary<int, int>());
             public Dictionary<int, int> ShuffledSeeds { get; } = Worlds.ToDictionary(w => w.Area, w => 0);
+            // each world's community screens (their screen numbers, after the world's own screens)
+            public Dictionary<int, List<int>> Community { get; } = new();
+            // how many seeds each community screen was in: its world shuffled with Community screens on
+            public Dictionary<int, Dictionary<int, int>> Offered { get; } = Worlds.ToDictionary(w => w.Area, w => new Dictionary<int, int>());
             // the links from the lair's final door room (screen 1), as "down to 6", and how many seeds have each
             public Dictionary<string, int> FinalDoorRoomLinks { get; } = new();
             // the final door room's distance from the entrance (the fewest links between them; -1 when it can't be
@@ -86,7 +96,9 @@ namespace FaxanaduRando.RegressionTests
             Console.WriteLine($"Screen shuffle test using '{romFile}': {count} seeds, meta-seed {metaSeed}");
             byte[] inputRom = File.ReadAllBytes(romFile);
 
-            // each world's candidate screens, from the world itself, for each Update screens setting
+            // each world's candidate screens, from the world itself, for each Update screens setting, and its community
+            // screens, numbered after its own screens as CommunityScreens adds them
+            var originalTilemaps = new ScreenTilemaps(inputRom);
             var usage = new Dictionary<bool, Usage>();
             foreach (bool updateScreens in UpdateScreensSettings)
             {
@@ -97,6 +109,8 @@ namespace FaxanaduRando.RegressionTests
                 {
                     usage[updateScreens].Candidates[world.Area] = world.Create((byte[])inputRom.Clone()).GetCandidates(new Random(0))
                         .Select(s => (int)s.Number).Distinct().OrderBy(n => n).ToList();
+                    usage[updateScreens].Community[world.Area] = Enumerable.Range(originalTilemaps[world.Area].Count,
+                        CommunityScreens.All.Count(c => c.Area == world.Area)).ToList();
                 }
             }
 
@@ -155,6 +169,18 @@ namespace FaxanaduRando.RegressionTests
                             }
                         }
 
+                        if (GeneralOptions.CommunityScreens)
+                        {
+                            foreach (int screen in counts.Community[world.Area])
+                            {
+                                counts.Offered[world.Area][screen] = counts.Offered[world.Area].GetValueOrDefault(screen) + 1;
+                                if (IsLinked(prg, scroll, screens, screen))
+                                {
+                                    counts.Used[world.Area][screen] = counts.Used[world.Area].GetValueOrDefault(screen) + 1;
+                                }
+                            }
+                        }
+
                         if (world.Area == ScreenTables.AreaEvilOnesLair)
                         {
                             for (int direction = 0; direction < 4; direction++)
@@ -175,6 +201,7 @@ namespace FaxanaduRando.RegressionTests
             }
 
             var neverUsed = new List<string>();
+            var communityNeverUsed = new List<string>();
             var unusedTooFewSeeds = new List<string>();
             var rarelyUsed = new List<string>();
             // each candidate's usage (percent) per Update screens setting, for the rarest candidates table
@@ -186,24 +213,29 @@ namespace FaxanaduRando.RegressionTests
                 Console.WriteLine($"Candidate usage with {SettingName(updateScreens)} ({counts.Built} seeds built):");
                 foreach (var world in Worlds)
                 {
-                    int seeds = counts.ShuffledSeeds[world.Area];
-                    var candidates = counts.Candidates[world.Area];
+                    var community = counts.Community[world.Area];
+                    var candidates = counts.Candidates[world.Area].Concat(community).ToList();
                     if (candidates.Count == 0)
                     {
                         continue;
                     }
 
-                    int Percent(int screen) => seeds == 0 ? 0 : 100 * counts.Used[world.Area].GetValueOrDefault(screen) / seeds;
-                    Console.WriteLine($"  {world.Name} (shuffled in {seeds} seeds): " +
-                        string.Join(" ", candidates.Select(s => $"{s}:{Percent(s)}%")));
-                    if (seeds == 0)
+                    // the seeds a candidate could be used in: its world shuffled (and, for a community screen, with
+                    // Community screens on)
+                    int Seeds(int screen) => community.Contains(screen) ? counts.Offered[world.Area].GetValueOrDefault(screen) : counts.ShuffledSeeds[world.Area];
+                    int Percent(int screen) => Seeds(screen) == 0 ? 0 : 100 * counts.Used[world.Area].GetValueOrDefault(screen) / Seeds(screen);
+                    string Name(int screen) => $"{world.Name} {screen}{(community.Contains(screen) ? " (community)" : "")}";
+                    string line = $"  {world.Name} (shuffled in {counts.ShuffledSeeds[world.Area]} seeds): " +
+                        string.Join(" ", counts.Candidates[world.Area].Select(s => $"{s}:{Percent(s)}%"));
+                    if (community.Count > 0)
                     {
-                        continue;
+                        line += $"; community (in {Seeds(community[0])} seeds): " + string.Join(" ", community.Select(s => $"{s}:{Percent(s)}%"));
                     }
+                    Console.WriteLine(line);
 
-                    foreach (int screen in candidates)
+                    foreach (int screen in candidates.Where(s => Seeds(s) > 0))
                     {
-                        string screenName = $"{world.Name} {screen}";
+                        string screenName = Name(screen);
                         if (!percentages.TryGetValue(screenName, out var byUpdateScreens))
                         {
                             percentages[screenName] = byUpdateScreens = new Dictionary<bool, int>();
@@ -212,12 +244,12 @@ namespace FaxanaduRando.RegressionTests
                         byUpdateScreens[updateScreens] = Percent(screen);
                     }
 
-                    foreach (int screen in candidates)
+                    foreach (int screen in candidates.Where(s => Seeds(s) > 0))
                     {
-                        string label = $"{world.Name} {screen} ({SettingName(updateScreens)})";
+                        string label = $"{Name(screen)} ({SettingName(updateScreens)})";
                         if (!counts.Used[world.Area].ContainsKey(screen))
                         {
-                            (seeds >= MinimumSeedsForUsage ? neverUsed : unusedTooFewSeeds).Add(label);
+                            (Seeds(screen) < MinimumSeedsForUsage ? unusedTooFewSeeds : community.Contains(screen) ? communityNeverUsed : neverUsed).Add(label);
                         }
                         else if (Percent(screen) < RarelyUsedPercent)
                         {
@@ -240,6 +272,11 @@ namespace FaxanaduRando.RegressionTests
             if (rarelyUsed.Count > 0)
             {
                 Console.WriteLine($"Rarely used candidates (under {RarelyUsedPercent}%): {string.Join(", ", rarelyUsed)}");
+            }
+
+            if (communityNeverUsed.Count > 0)
+            {
+                Console.WriteLine($"Community screens never used (not counted against the screens): {string.Join(", ", communityNeverUsed)}");
             }
 
             if (unusedTooFewSeeds.Count > 0)
