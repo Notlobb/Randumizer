@@ -236,6 +236,10 @@ namespace FaxanaduRando.Randomizer
 
         public override void SetupScreens()
         {
+            // the screens the shuffle doesn't connect by their edges; every other screen without connections below gets
+            // them from ScreenReach (Level.PrepareScreens)
+            UnconnectedScreens.UnionWith(new byte[] { 3, 21 });
+
             startToSpecial[16] = FraternalScreen;
 
             Screens[GrieveScreen].FriendConnections[Direction.Down] = Screens[26];
@@ -244,18 +248,6 @@ namespace FaxanaduRando.Randomizer
             Screens[4].FriendConnections[Direction.Up] = Screens[DartmoorCityLeftScreen];
             Screens[DartmoorCityLeftScreen].FriendConnections[Direction.Up] = Screens[1];
 
-            Screens[DartmoorEntrance].Directions.Add(Direction.Left);
-            Screens[DartmoorEntrance].Directions.Add(Direction.Right);
-            Screens[DartmoorEntrance].OpenTilesLeft.Add(2);
-            Screens[DartmoorEntrance].OpenTilesLeft.Add(3);
-            Screens[DartmoorEntrance].OpenTilesLeft.Add(4);
-            Screens[DartmoorEntrance].OpenTilesLeft.Add(5);
-            Screens[DartmoorEntrance].OpenTilesLeft.Add(8);
-            Screens[DartmoorEntrance].OpenTilesLeft.Add(9);
-            Screens[DartmoorEntrance].OpenTilesLeft.Add(10);
-            Screens[DartmoorEntrance].OpenTilesLeft.Add(11);
-            Screens[DartmoorEntrance].OpenTilesRight.Add(10);
-            Screens[DartmoorEntrance].OpenTilesRight.Add(11);
             Screens[1].Directions.Add(Direction.Left);
             Screens[1].Directions.Add(Direction.Right);
             Screens[1].OpenTilesLeft.Add(2);
@@ -269,15 +261,6 @@ namespace FaxanaduRando.Randomizer
             Screens[1].OpenTilesRight.Add(3);
             Screens[1].OpenTilesRight.Add(4);
             Screens[1].OpenTilesRight.Add(5);
-            Screens[2].Directions.Add(Direction.Right);
-            Screens[2].OpenTilesRight.Add(2);
-            Screens[2].OpenTilesRight.Add(3);
-            Screens[2].OpenTilesRight.Add(4);
-            Screens[2].OpenTilesRight.Add(5);
-            Screens[2].OpenTilesRight.Add(8);
-            Screens[2].OpenTilesRight.Add(9);
-            Screens[2].OpenTilesRight.Add(10);
-            Screens[2].OpenTilesRight.Add(11);
             //Screens[DartmoorCityLeftScreen].Directions.Add(Direction.Up);
             //Screens[DartmoorCityLeftScreen].Directions.Add(Direction.Down);
             //Screens[DartmoorCityLeftScreen].OpenTilesUp.Add(2);
@@ -289,56 +272,17 @@ namespace FaxanaduRando.Randomizer
             Screens[4].OpenTilesLeft.Add(4);
             Screens[4].OpenTilesLeft.Add(5);
             Screens[4].OpenTilesUp.Add(5);
-            Screens[5].Directions.Add(Direction.Right);
-            Screens[5].Directions.Add(Direction.Down);
-            Screens[5].OpenTilesRight.Add(2);
-            Screens[5].OpenTilesRight.Add(3);
-            Screens[5].OpenTilesRight.Add(4);
-            Screens[5].OpenTilesRight.Add(5);
-            Screens[5].OpenTilesDown.Add(2);
-            if (GeneralOptions.UpdateScreens)
-            {
-                Screens[5].OpenTilesRight.Add(8);
-                Screens[5].OpenTilesRight.Add(9);
-                Screens[5].OpenTilesRight.Add(10);
-            }
 
-            Screens[6].Directions.Add(Direction.Left);
-            Screens[6].Directions.Add(Direction.Right);
-            Screens[6].Directions.Add(Direction.Up);
-            Screens[6].OpenTilesLeft.Add(2);
-            Screens[6].OpenTilesLeft.Add(3);
-            Screens[6].OpenTilesLeft.Add(4);
-            Screens[6].OpenTilesLeft.Add(5);
-            Screens[6].OpenTilesRight.Add(9);
-            Screens[6].OpenTilesRight.Add(10);
-            Screens[6].OpenTilesRight.Add(11);
-            Screens[6].OpenTilesUp.Add(2);
-            Screens[7].Directions.Add(Direction.Left);
-            Screens[7].Directions.Add(Direction.Right);
-            Screens[7].OpenTilesLeft.Add(2);
-            Screens[7].OpenTilesLeft.Add(3);
-            Screens[7].OpenTilesLeft.Add(4);
-            Screens[7].OpenTilesLeft.Add(5);
-            Screens[7].OpenTilesRight.Add(4);
-            Screens[7].OpenTilesRight.Add(5);
-            Screens[8].Directions.Add(Direction.Right);
-            Screens[8].OpenTilesRight.Add(2);
-            Screens[8].OpenTilesRight.Add(3);
-            Screens[8].OpenTilesRight.Add(4);
-            Screens[8].OpenTilesRight.Add(5);
-            Screens[9].Directions.Add(Direction.Left);
-            Screens[9].Directions.Add(Direction.Down);
-            Screens[9].OpenTilesLeft.Add(1);
-            Screens[9].OpenTilesLeft.Add(2);
-            Screens[9].OpenTilesLeft.Add(3);
-            Screens[9].OpenTilesDown.Add(13);
-            Screens[10].Directions.Add(Direction.Right);
-            Screens[10].Directions.Add(Direction.Down);
-            Screens[10].OpenTilesRight.Add(1);
-            Screens[10].OpenTilesRight.Add(2);
-            Screens[10].OpenTilesRight.Add(3);
-            Screens[10].OpenTilesDown.Add(2);
+            // without Update screens only: with them, ScreenReach works out the same from the updated tiles
+            if (!GeneralOptions.UpdateScreens)
+            {
+                Screens[9].Directions.Add(Direction.Left);
+                Screens[9].Directions.Add(Direction.Down);
+                Screens[9].OpenTilesLeft.Add(1);
+                Screens[9].OpenTilesLeft.Add(2);
+                Screens[9].OpenTilesLeft.Add(3);
+                Screens[9].OpenTilesDown.Add(13);
+            }
             Screens[11].Directions.Add(Direction.Left);
             Screens[11].Directions.Add(Direction.Right);
             Screens[11].OpenTilesLeft.Add(9);
@@ -350,91 +294,55 @@ namespace FaxanaduRando.Randomizer
             Screens[11].OpenTilesRight.Add(9);
             Screens[11].OpenTilesRight.Add(10);
             Screens[11].OpenTilesRight.Add(11);
-            Screens[FraternalScreen].Directions.Add(Direction.Left);
-            Screens[FraternalScreen].Directions.Add(Direction.Up);
-            Screens[FraternalScreen].OpenTilesLeft.Add(6);
-            Screens[FraternalScreen].OpenTilesLeft.Add(7);
-            Screens[FraternalScreen].OpenTilesLeft.Add(8);
-            Screens[FraternalScreen].OpenTilesLeft.Add(9);
-            Screens[FraternalScreen].OpenTilesUp.Add(13);
-            Screens[13].Directions.Add(Direction.Left);
-            Screens[13].Directions.Add(Direction.Right);
-            Screens[13].Directions.Add(Direction.Up);
-            Screens[13].OpenTilesLeft.Add(2);
-            Screens[13].OpenTilesLeft.Add(3);
-            Screens[13].OpenTilesRight.Add(5);
-            Screens[13].OpenTilesRight.Add(6);
-            Screens[13].OpenTilesRight.Add(7);
-            Screens[13].OpenTilesRight.Add(8);
-            Screens[13].OpenTilesUp.Add(2);
-            Screens[DartmoorExitScreen].Directions.Add(Direction.Left);
-            Screens[DartmoorExitScreen].Directions.Add(Direction.Right);
-            Screens[DartmoorExitScreen].OpenTilesLeft.Add(3);
-            Screens[DartmoorExitScreen].OpenTilesLeft.Add(4);
-            Screens[DartmoorExitScreen].OpenTilesLeft.Add(5);
-            Screens[DartmoorExitScreen].OpenTilesLeft.Add(6);
-            Screens[DartmoorExitScreen].OpenTilesRight.Add(2);
-            Screens[DartmoorExitScreen].OpenTilesRight.Add(3);
-            if (GeneralOptions.UpdateScreens)
+            // without Update screens only: with them, ScreenReach works out the same from the updated tiles
+            if (!GeneralOptions.UpdateScreens)
             {
-                Screens[DartmoorExitScreen].OpenTilesLeft.Add(9);
-                Screens[DartmoorExitScreen].OpenTilesLeft.Add(10);
-                Screens[DartmoorExitScreen].OpenTilesLeft.Add(11);
+                Screens[FraternalScreen].Directions.Add(Direction.Left);
+                Screens[FraternalScreen].Directions.Add(Direction.Up);
+                Screens[FraternalScreen].OpenTilesLeft.Add(6);
+                Screens[FraternalScreen].OpenTilesLeft.Add(7);
+                Screens[FraternalScreen].OpenTilesLeft.Add(8);
+                Screens[FraternalScreen].OpenTilesLeft.Add(9);
+                Screens[FraternalScreen].OpenTilesUp.Add(13);
+            }
+            // without Update screens only: with them, ScreenReach works out the same from the updated tiles
+            if (!GeneralOptions.UpdateScreens)
+            {
+                Screens[13].Directions.Add(Direction.Left);
+                Screens[13].Directions.Add(Direction.Right);
+                Screens[13].Directions.Add(Direction.Up);
+                Screens[13].OpenTilesLeft.Add(2);
+                Screens[13].OpenTilesLeft.Add(3);
+                Screens[13].OpenTilesRight.Add(5);
+                Screens[13].OpenTilesRight.Add(6);
+                Screens[13].OpenTilesRight.Add(7);
+                Screens[13].OpenTilesRight.Add(8);
+                Screens[13].OpenTilesUp.Add(2);
             }
 
-            Screens[15].Directions.Add(Direction.Up);
-            Screens[15].Directions.Add(Direction.Down);
-            Screens[15].Directions.Add(Direction.Right);
-            Screens[15].OpenTilesUp.Add(14);
-            Screens[15].OpenTilesDown.Add(1);
-            Screens[15].OpenTilesDown.Add(2);
-            Screens[15].OpenTilesRight.Add(4);
-            Screens[15].OpenTilesRight.Add(5);
-            Screens[15].OpenTilesRight.Add(6);
-            Screens[FraternalEntranceScreen].Directions.Add(Direction.Left);
-            Screens[FraternalEntranceScreen].Directions.Add(Direction.Right);
-            Screens[FraternalEntranceScreen].OpenTilesLeft.Add(7);
-            Screens[FraternalEntranceScreen].OpenTilesLeft.Add(8);
-            Screens[FraternalEntranceScreen].OpenTilesLeft.Add(9);
-            Screens[FraternalEntranceScreen].OpenTilesLeft.Add(10);
-            Screens[FraternalEntranceScreen].OpenTilesRight.Add(2);
-            Screens[FraternalEntranceScreen].OpenTilesRight.Add(3);
-            if (GeneralOptions.UpdateScreens)
+            // without Update screens only: with them, ScreenReach works out the same from the updated tiles
+            if (!GeneralOptions.UpdateScreens)
             {
-                Screens[FraternalEntranceScreen].OpenTilesRight.Add(7);
-                Screens[FraternalEntranceScreen].OpenTilesRight.Add(8);
-                Screens[FraternalEntranceScreen].OpenTilesRight.Add(9);
-                Screens[FraternalEntranceScreen].OpenTilesRight.Add(10);
-                Screens[FraternalEntranceScreen].Directions.Add(Direction.Down);
-                Screens[FraternalEntranceScreen].OpenTilesDown.Add(14);
+                Screens[15].Directions.Add(Direction.Up);
+                Screens[15].Directions.Add(Direction.Down);
+                Screens[15].Directions.Add(Direction.Right);
+                Screens[15].OpenTilesUp.Add(14);
+                Screens[15].OpenTilesDown.Add(1);
+                Screens[15].OpenTilesDown.Add(2);
+                Screens[15].OpenTilesRight.Add(4);
+                Screens[15].OpenTilesRight.Add(5);
+                Screens[15].OpenTilesRight.Add(6);
             }
-            Screens[17].Directions.Add(Direction.Left);
-            Screens[17].Directions.Add(Direction.Down);
-            Screens[17].OpenTilesLeft.Add(1);
-            Screens[17].OpenTilesLeft.Add(2);
-            Screens[17].OpenTilesLeft.Add(3);
-            Screens[17].OpenTilesLeft.Add(7);
-            Screens[17].OpenTilesLeft.Add(8);
-            Screens[17].OpenTilesLeft.Add(9);
-            Screens[17].OpenTilesLeft.Add(10);
-            Screens[17].OpenTilesDown.Add(7);
-            if (GeneralOptions.UpdateScreens)
+            // without Update screens only: with them, ScreenReach works out the same from the updated tiles
+            if (!GeneralOptions.UpdateScreens)
             {
-                Screens[17].Directions.Add(Direction.Right);
-                Screens[17].OpenTilesRight.Add(1);
-                Screens[17].OpenTilesRight.Add(2);
-                Screens[17].OpenTilesRight.Add(3);
+                Screens[19].Directions.Add(Direction.Right);
+                //Screens[19].Directions.Add(Direction.Down);
+                Screens[19].OpenTilesRight.Add(1);
+                Screens[19].OpenTilesRight.Add(2);
+                Screens[19].OpenTilesRight.Add(3);
+                //Screens[19].OpenTilesDown.Add(9);
             }
-            Screens[18].Directions.Add(Direction.Left);
-            Screens[18].OpenTilesLeft.Add(1);
-            Screens[18].OpenTilesLeft.Add(2);
-            Screens[18].OpenTilesLeft.Add(3);
-            Screens[19].Directions.Add(Direction.Right);
-            //Screens[19].Directions.Add(Direction.Down);
-            Screens[19].OpenTilesRight.Add(1);
-            Screens[19].OpenTilesRight.Add(2);
-            Screens[19].OpenTilesRight.Add(3);
-            //Screens[19].OpenTilesDown.Add(9);
             Screens[GrieveScreen].Directions.Add(Direction.Left);
             //Screens[GrieveScreen].Directions.Add(Direction.Down);
             Screens[GrieveScreen].OpenTilesLeft.Add(1);
@@ -452,37 +360,7 @@ namespace FaxanaduRando.Randomizer
             Screens[SecondGrieveScreen].OpenTilesLeft.Add(8);
             Screens[SecondGrieveScreen].OpenTilesLeft.Add(9);
             Screens[SecondGrieveScreen].OpenTilesLeft.Add(10);
-            Screens[23].Directions.Add(Direction.Right);
-            Screens[23].Directions.Add(Direction.Up);
-            Screens[23].OpenTilesRight.Add(8);
-            Screens[23].OpenTilesRight.Add(9);
-            Screens[23].OpenTilesRight.Add(10);
-            Screens[23].OpenTilesRight.Add(11);
-            Screens[23].OpenTilesUp.Add(7);
-            if (GeneralOptions.UpdateScreens)
-            {
-                Screens[23].Directions.Add(Direction.Left);
-                Screens[23].OpenTilesLeft.Add(2);
-                Screens[23].OpenTilesLeft.Add(3);
-                Screens[23].OpenTilesLeft.Add(4);
-                Screens[23].OpenTilesLeft.Add(5);
-            }
 
-            Screens[24].Directions.Add(Direction.Left);
-            Screens[24].Directions.Add(Direction.Right);
-            Screens[24].Directions.Add(Direction.Up);
-            Screens[24].OpenTilesLeft.Add(8);
-            Screens[24].OpenTilesLeft.Add(9);
-            Screens[24].OpenTilesLeft.Add(10);
-            Screens[24].OpenTilesLeft.Add(11);
-            Screens[24].OpenTilesRight.Add(2);
-            Screens[24].OpenTilesRight.Add(3);
-            Screens[24].OpenTilesRight.Add(4);
-            Screens[24].OpenTilesRight.Add(5);
-            Screens[24].OpenTilesRight.Add(9);
-            Screens[24].OpenTilesRight.Add(10);
-            Screens[24].OpenTilesRight.Add(11);
-            Screens[24].OpenTilesUp.Add(2);
             Screens[25].Directions.Add(Direction.Left);
             Screens[25].Directions.Add(Direction.Right);
             Screens[25].OpenTilesLeft.Add(8);
@@ -522,18 +400,22 @@ namespace FaxanaduRando.Randomizer
             Screens[26].OpenTilesRight.Add(4);
             Screens[26].OpenTilesRight.Add(5);
             Screens[26].OpenTilesUp.Add(6);
-            Screens[27].Directions.Add(Direction.Left);
-            Screens[27].Directions.Add(Direction.Right);
-            Screens[27].Directions.Add(Direction.Down);
-            Screens[27].OpenTilesLeft.Add(2);
-            Screens[27].OpenTilesLeft.Add(3);
-            Screens[27].OpenTilesLeft.Add(4);
-            Screens[27].OpenTilesLeft.Add(5);
-            Screens[27].OpenTilesRight.Add(2);
-            Screens[27].OpenTilesRight.Add(3);
-            Screens[27].OpenTilesRight.Add(4);
-            Screens[27].OpenTilesRight.Add(5);
-            Screens[27].OpenTilesDown.Add(2);
+            // without Update screens only: with them, ScreenReach works out the same from the updated tiles
+            if (!GeneralOptions.UpdateScreens)
+            {
+                Screens[27].Directions.Add(Direction.Left);
+                Screens[27].Directions.Add(Direction.Right);
+                Screens[27].Directions.Add(Direction.Down);
+                Screens[27].OpenTilesLeft.Add(2);
+                Screens[27].OpenTilesLeft.Add(3);
+                Screens[27].OpenTilesLeft.Add(4);
+                Screens[27].OpenTilesLeft.Add(5);
+                Screens[27].OpenTilesRight.Add(2);
+                Screens[27].OpenTilesRight.Add(3);
+                Screens[27].OpenTilesRight.Add(4);
+                Screens[27].OpenTilesRight.Add(5);
+                Screens[27].OpenTilesDown.Add(2);
+            }
             Screens[28].Directions.Add(Direction.Left);
             Screens[28].Directions.Add(Direction.Right);
             Screens[28].OpenTilesLeft.Add(2);
@@ -550,30 +432,6 @@ namespace FaxanaduRando.Randomizer
             Screens[28].OpenTilesRight.Add(9);
             Screens[28].OpenTilesRight.Add(10);
             Screens[28].OpenTilesRight.Add(11);
-            Screens[29].Directions.Add(Direction.Left);
-            Screens[29].Directions.Add(Direction.Right);
-            Screens[29].Directions.Add(Direction.Up);
-            Screens[29].OpenTilesLeft.Add(8);
-            Screens[29].OpenTilesLeft.Add(9);
-            Screens[29].OpenTilesLeft.Add(10);
-            Screens[29].OpenTilesLeft.Add(11);
-            Screens[29].OpenTilesRight.Add(2);
-            Screens[29].OpenTilesRight.Add(3);
-            Screens[29].OpenTilesRight.Add(4);
-            Screens[29].OpenTilesRight.Add(5);
-            if (GeneralOptions.UpdateScreens)
-            {
-                Screens[29].OpenTilesLeft.Add(2);
-                Screens[29].OpenTilesLeft.Add(3);
-                Screens[29].OpenTilesLeft.Add(4);
-                Screens[29].OpenTilesLeft.Add(5);
-            }
-
-            Screens[29].OpenTilesUp.Add(7);
-            Screens[30].Directions.Add(Direction.Up);
-            Screens[30].OpenTilesUp.Add(14);
-            Screens[31].Directions.Add(Direction.Up);
-            Screens[31].OpenTilesUp.Add(2);
         }
     }
 }

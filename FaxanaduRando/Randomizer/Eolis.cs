@@ -46,6 +46,10 @@ namespace FaxanaduRando.Randomizer
 
         public override void SetupScreens()
         {
+            // the screens the shuffle doesn't connect by their edges; every other screen without connections below gets
+            // them from ScreenReach (Level.PrepareScreens)
+            UnconnectedScreens.UnionWith(new byte[] { 0 });
+
             Screens[7].Directions.Add(Direction.Right);
             Screens[EolisExit].Directions.Add(Direction.Left);
 

@@ -213,11 +213,10 @@ namespace FaxanaduRando.Randomizer
 
         public override void SetupScreens()
         {
-            Screens[1].Directions.Add(Direction.Left);
-            Screens[1].Directions.Add(Direction.Down);
-            Screens[1].OpenTilesLeft.Add(6);
-            Screens[1].OpenTilesLeft.Add(7);
-            Screens[1].OpenTilesDown.Add(2);
+            // the screens the shuffle doesn't connect by their edges; every other screen without connections below gets
+            // them from ScreenReach (Level.PrepareScreens)
+            UnconnectedScreens.UnionWith(new byte[] { 0 });
+
             Screens[2].Directions.Add(Direction.Left);
             Screens[2].Directions.Add(Direction.Right);
             Screens[2].Directions.Add(Direction.Up);

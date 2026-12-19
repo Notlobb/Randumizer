@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace FaxanaduRando.Randomizer
 {
@@ -18,10 +19,17 @@ namespace FaxanaduRando.Randomizer
 
         protected Dictionary<byte, byte> startToSpecial = new Dictionary<byte, byte>();
 
+        // the screens SetupScreens leaves without connections on purpose: the screen shuffle doesn't connect them
+        // by their edges, so ConnectByReach leaves them alone too
+        protected HashSet<byte> UnconnectedScreens { get; } = new HashSet<byte>();
+
+        private readonly byte[] content;
+
         public Level(WorldNumber number, byte[] content)
         {
             Number = number;
             AdjustedNumber = Number;
+            this.content = content;
 
             SpriteSets = new SpriteSetCollection(content, (int)Door.OtherWorldDict[Number]);
             AddScreens();
@@ -154,6 +162,57 @@ namespace FaxanaduRando.Randomizer
         public const uint MaxScreenAttempts = 1000000;
 
         public abstract void SetupScreens();
+
+        // the screen shuffle's connection data: the hard-coded connections of SetupScreens, and for every other
+        // screen, the connections ScreenReach works out from its tiles
+        public void PrepareScreens()
+        {
+            SetupScreens();
+            ConnectByReach();
+        }
+
+        // gives each screen without hard-coded connections (and not left unconnected on purpose) the edges the
+        // hero can walk, climb and jump between, all of them both ways (and its door, if it has one), from its
+        // tiles: the updated ones with Update screens
+        private void ConnectByReach()
+        {
+            int area = (int)Door.OtherWorldDict[Number];
+            ScreenTilemaps tilemaps = null;
+            byte[] prg = null;
+            foreach (var screen in Screens)
+            {
+                if (UnconnectedScreens.Contains(screen.Number) || HasConnections(screen))
+                {
+                    continue;
+                }
+
+                tilemaps ??= ScreenUpdates.Tilemaps ?? new ScreenTilemaps(content);
+                prg ??= ScreenTables.Prg(content);
+                if (screen.Number >= tilemaps[area].Count)
+                {
+                    continue;
+                }
+
+                ScreenReach.Connected(ScreenText.Rows(tilemaps[area][screen.Number], prg, area),
+                    ScreenText.Door(prg, area, screen.Number)).ApplyTo(screen);
+                // in the order the hard-coded connections list them: the shuffle tries a screen's directions in order
+                screen.Directions = new HashSet<Direction>(screen.Directions.OrderBy(d => d));
+            }
+        }
+
+        private static bool HasConnections(Screen screen)
+        {
+            foreach (Direction direction in Enum.GetValues(typeof(Direction)))
+            {
+                if (screen.GetTiles(direction).Count > 0 || screen.GetSecondTiles(direction).Count > 0)
+                {
+                    return true;
+                }
+            }
+
+            return screen.Directions.Count > 0;
+        }
+
         public abstract void GetEnds(ref List<Screen> startScreens, ref List<Screen> endScreens, Random random);
         public abstract List<Screen> GetCandidates(Random random);
 
@@ -188,7 +247,7 @@ namespace FaxanaduRando.Randomizer
                 return true;
             }
 
-            SetupScreens();
+            PrepareScreens();
             var startScreens = new List<Screen>();
             var endScreens = new List<Screen>();
             GetEnds(ref startScreens, ref endScreens, random);
